@@ -56,9 +56,7 @@ async function run() {
   assert.equal(isolated.errorName, "Error");
 
   const job = readFileSync(resolve(process.cwd(), "server/services/publishShowResultsJob.service.ts"), "utf8");
-  assert.match(job, /process\.env\.SHOW_CALENDAR_SUMMARY_REFRESH_ENABLED === "true"/);
-  assert.ok(job.indexOf("safelyRunScheduledCalendarCountRefresh({") > job.indexOf("const annualScheduleResume ="));
-  assert.match(job, /show calendar summary refresh failed/);
+  assert.doesNotMatch(job, /safelyRunScheduledCalendarCountRefresh/);
   console.log("Scheduled ShowDay calendar refresh mocked checks passed.");
 }
 void run().catch((error) => { console.error(error); process.exitCode = 1; });

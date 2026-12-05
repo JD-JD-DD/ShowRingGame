@@ -2,7 +2,6 @@ import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
 import { join } from "node:path";
 import { visibleShowAwardWhere, visibleShowBlockWhere, visibleShowResultWhere } from "../server/services/showResultsVisibility";
-import { getShowCalendarResultLabel } from "../lib/showCalendarDisplay";
 
 // Evaluate the small subset of Prisma predicates used by these visibility rules.
 function matches(value: unknown, condition: unknown): boolean {
@@ -36,8 +35,6 @@ for (const awardGroup of ["GROUP", "BEST_IN_SHOW"]) {
 assert.equal(matches({ ...result("JUDGING", "RESULTS_PUBLISHED"), awardGroup: "BREED" }, visibleShowAwardWhere), true);
 assert.equal(matches({ ...result("JUDGING", "JUDGING"), awardGroup: "BREED" }, visibleShowAwardWhere), false);
 assert.equal([].some((item) => matches(item, visibleShowResultWhere)), false, "empty and published-zero days have no result rows");
-assert.equal(getShowCalendarResultLabel(false, 500), null, "stale count cannot make results available");
-assert.equal(getShowCalendarResultLabel(true, 0), "Results available", "stale zero does not hide published partial results");
 
 const root = process.cwd();
 const calendar = readFileSync(join(root, "app/shows/page.tsx"), "utf8");

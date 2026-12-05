@@ -7,20 +7,12 @@ type CalendarCluster = {
   showDays: Array<{ scheduledEpoch: number; status: string; publishedAtEpoch: number | null }>;
 };
 
-export function getShowCalendarResultLabel(hasCurrentResults: boolean, informationalResultCount: number): string | null {
-  if (!hasCurrentResults) return null;
-  return informationalResultCount > 0
-    ? `${informationalResultCount} result${informationalResultCount === 1 ? "" : "s"}`
-    : "Results available";
-}
-
 /** Current existence signals must come from live data, never prepared counts. */
 export function getShowCalendarDisplay(args: {
   cluster: CalendarCluster;
   currentEpoch: number;
   showDetailQuery: string;
   current: { hasEntries: boolean; hasResults: boolean };
-  informational: { entryCount: number; resultCount: number };
 }) {
   const { cluster, current, currentEpoch } = args;
   const hasJudgingActivity = current.hasResults || cluster.showDays.some(
@@ -40,7 +32,6 @@ export function getShowCalendarDisplay(args: {
   });
   const canEnterShow = playerStatus === "OPEN";
   return {
-    ...args.informational,
     hasCurrentResults: current.hasResults,
     hasJudgingActivity, playerStatus, countdowns, canEnterShow,
     clusterHref: canEnterShow ? `/shows/${cluster.id}${args.showDetailQuery}` : `/shows/${cluster.id}/results`,

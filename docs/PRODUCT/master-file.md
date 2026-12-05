@@ -680,6 +680,8 @@ Show clusters/days establish event context; entry validates eligibility and capt
 
 - Calendar is deterministic and schedule history is preserved.
 - Entries close; pre-judging entries are hidden; published results are permanent.
+- The Shows calendar uses standard theme-defined button styling; button colors do not reveal entry counts or competition activity.
+- The Shows calendar displays no numerical entry or result counts for regular or invitational competitions, including completed competitions. A partially published competition may show “Results available.” Completed competition facts remain immutable.
 - Travel, handler logistics, fees, capacity, fatigue, age, health, and biology should be natural constraints.
 - A dog may be entered only once per weekend across shows in that weekend where the planned weekend model is activated.
 

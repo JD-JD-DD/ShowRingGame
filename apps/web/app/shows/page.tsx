@@ -5,7 +5,7 @@ import { db } from "@/lib/db";
 import { epochToDate, getCurrentEpoch } from "@/lib/gameClock";
 import { formatUtcDateTime } from "@/lib/gameTimeFormat";
 import { estimateJsonSizeBytes } from "@/lib/perf";
-import { getShowCalendarDisplay, getShowCalendarResultLabel } from "@/lib/showCalendarDisplay";
+import { getShowCalendarDisplay } from "@/lib/showCalendarDisplay";
 import { getSessionUserId } from "@/lib/session";
 import {
   getAnnualShowCalendarTemplatesForYear,
@@ -16,7 +16,6 @@ import {
 import type { ShowDisplayStatus } from "@/server/services/showAvailability.service";
 import { getClubStewardingClaimedClusterIds } from "@/server/services/kennelService.service";
 import { getRepresentedShowClusterIds } from "@/server/services/showCalendarBadge.service";
-import { getHybridCalendarCounts } from "@/server/services/showCalendarHybridCounts.service";
 import { visibleShowResultWhere } from "@/server/services/showResultsVisibility";
 import {
   getShowDistrictRegionName,
@@ -70,41 +69,6 @@ function derivedStatusTone(
       return "theme-pill";
     case "JUDGING_OPENS":
       return "theme-neutral-badge";
-  }
-}
-
-type EntryActivityLevel = "NONE" | "LOW" | "MODERATE" | "HEAVY";
-
-type EntryActivity = {
-  level: EntryActivityLevel;
-};
-
-function getEntryActivity(entryCount: number): EntryActivity {
-  if (entryCount <= 0) {
-    return { level: "NONE" };
-  }
-
-  if (entryCount <= 100) {
-    return { level: "LOW" };
-  }
-
-  if (entryCount <= 999) {
-    return { level: "MODERATE" };
-  }
-
-  return { level: "HEAVY" };
-}
-
-function entryActivityButtonTone(level: EntryActivityLevel): string {
-  switch (level) {
-    case "NONE":
-      return "theme-secondary-button";
-    case "LOW":
-      return "theme-secondary-button";
-    case "MODERATE":
-      return "theme-status-info hover:opacity-90";
-    case "HEAVY":
-      return "theme-primary-button";
   }
 }
 
@@ -170,7 +134,6 @@ export default async function ShowsPage({
     ? `?dogIds=${encodeURIComponent(selectedDogIdsQuery)}`
     : "";
   const currentEpoch = getCurrentEpoch();
-  const summaryReadEnabled = process.env.SHOW_CALENDAR_SUMMARY_READ_ENABLED === "true";
   const currentCalendarPosition = getCurrentCalendarPosition(currentEpoch);
   const calendarDisplayStartEpoch =
     (currentCalendarPosition.year - 1) * SHOW_YEAR_HOURS;
@@ -202,20 +165,6 @@ export default async function ShowsPage({
         include: {
           showDays: {
             orderBy: [{ dayIndex: "asc" }],
-            include: {
-              _count: !summaryReadEnabled && {
-                select: {
-                  showEntries: {
-                    where: {
-                      entryStatus: {
-                        in: ["ENTERED", "JUDGED"],
-                      },
-                    },
-                  },
-                  showResults: { where: visibleShowResultWhere },
-                },
-              },
-            },
           },
         },
       })
@@ -223,19 +172,7 @@ export default async function ShowsPage({
   ).filter((cluster) => !isArchivedYear13LegacyRepairCluster(cluster));
   const displayedClusterIds = clusters.map((cluster) => cluster.id);
   const displayedShowDayIds = clusters.flatMap((cluster) => cluster.showDays.map((day) => day.id));
-  const hybrid = summaryReadEnabled ? await getHybridCalendarCounts({
-    client: db, currentEpoch,
-    days: clusters.flatMap((cluster) => cluster.showDays.map((day) => ({ ...day, cluster }))),
-  }) : null;
-  const countsByDay = hybrid?.counts ?? new Map(clusters.flatMap((cluster) => cluster.showDays.map((day) => [day.id, day._count] as const)));
-  const countForDay = (id: string) => {
-    const counts = countsByDay.get(id);
-    if (!counts) throw new Error("Missing displayed ShowDay calendar counts.");
-    return counts;
-  };
-  const clusterEntryCount = (cluster: { showDays: { id: string }[] }) => cluster.showDays.reduce((total, day) => total + countForDay(day.id).showEntries, 0);
-  const clusterResultCount = (cluster: { showDays: { id: string }[] }) => cluster.showDays.reduce((total, day) => total + countForDay(day.id).showResults, 0);
-  const entryAvailability = summaryReadEnabled && displayedShowDayIds.length
+  const entryAvailability = displayedShowDayIds.length
     ? runPhase("entryAvailabilityQueryMs", () => db.showDay.findMany({ where: { id: { in: displayedShowDayIds }, showEntries: { some: { entryStatus: { in: ["ENTERED", "JUDGED"] } } } }, select: { id: true } }))
     : Promise.resolve([]);
   const resultAvailability = runPhase("resultAvailabilityQueryMs", () => displayedShowDayIds.length
@@ -276,14 +213,6 @@ export default async function ShowsPage({
       (total, cluster) => total + cluster.showDays.length,
       0
     ),
-    displayedEntryCount: clusters.reduce(
-      (total, cluster) => total + clusterEntryCount(cluster),
-      0
-    ),
-    displayedResultCount: clusters.reduce(
-      (total, cluster) => total + clusterResultCount(cluster),
-      0
-    ),
     coverageCheckMs: phaseDurationsMs.coverageCheckMs,
     repairCheckMs: phaseDurationsMs.repairCheckMs,
     ensureScheduleMs: phaseDurationsMs.ensureScheduleMs,
@@ -293,30 +222,23 @@ export default async function ShowsPage({
     stewardingBadgeQueryMs: phaseDurationsMs.stewardingBadgeQueryMs,
     resultAvailabilityQueryMs: phaseDurationsMs.resultAvailabilityQueryMs,
     entryAvailabilityQueryMs: phaseDurationsMs.entryAvailabilityQueryMs,
-    summaryReadEnabled,
-    ...(hybrid?.metrics ?? { summaryHits: 0, liveFallbackDays: 0, missingSummaries: 0, expiredSummaries: 0, invalidSummaries: 0, visibilityFallbackDays: 0, summaryRetrievalMs: 0, liveFallbackQueryMs: 0, summaryRetrievalFailed: false }),
     payloadSizeBytes: estimateJsonSizeBytes(clusters),
     totalMs,
   });
   const clusterDisplayById = new Map(
     clusters.map((cluster) => {
-      const resultCount = clusterResultCount(cluster);
-      const entryCount = clusterEntryCount(cluster);
       const display = getShowCalendarDisplay({
         cluster, currentEpoch, showDetailQuery,
         current: {
-          hasEntries: cluster.showDays.some((day) => summaryReadEnabled ? entryDayIds.has(day.id) : countForDay(day.id).showEntries > 0),
+          hasEntries: cluster.showDays.some((day) => entryDayIds.has(day.id)),
           hasResults: cluster.showDays.some((day) => visibleResultDayIds.has(day.id)),
         },
-        informational: { entryCount, resultCount },
       });
-      const entryActivity = getEntryActivity(entryCount);
 
       return [
         cluster.id,
         {
           ...display,
-          entryActivity,
         },
       ] as const;
     })
@@ -413,9 +335,6 @@ export default async function ShowsPage({
         <p className="theme-copy mt-2 max-w-3xl text-sm leading-6">
           Week 52 is reserved for the invitational show.
         </p>
-        <div className="theme-card theme-copy mt-3 rounded-xl px-3 py-2 text-xs">
-          Entry activity is shown by Enter button color intensity.
-        </div>
       </section>
 
       {selectedDogIdsQuery ? (
@@ -595,12 +514,10 @@ export default async function ShowsPage({
                         }
 
                         const {
-                          resultCount,
                           hasCurrentResults,
                           hasJudgingActivity,
                           playerStatus,
                           countdowns,
-                          entryActivity,
                           canEnterShow,
                           clusterHref,
                         } = clusterDisplay;
@@ -647,7 +564,7 @@ export default async function ShowsPage({
                               ) : null}
                               {hasCurrentResults ? (
                                 <span className="theme-accent-link ml-2">
-                                  {getShowCalendarResultLabel(hasCurrentResults, resultCount)}
+                                  Results available
                                 </span>
                               ) : hasJudgingActivity &&
                                 !countdowns.rowMetaLabel ? (
@@ -660,7 +577,7 @@ export default async function ShowsPage({
                             {canEnterShow ? (
                               <Link
                                 href={`/shows/${cluster.id}${showDetailQuery}`}
-                                className={`rounded-lg border px-2.5 py-1 text-xs font-semibold transition ${entryActivityButtonTone(entryActivity.level)}`}
+                                className="theme-secondary-button rounded-lg border px-2.5 py-1 text-xs font-semibold transition"
                               >
                                 Enter
                               </Link>
@@ -721,9 +638,7 @@ export default async function ShowsPage({
                     }
 
                     const {
-                      resultCount,
                       hasCurrentResults,
-                      entryCount,
                       playerStatus,
                       countdowns,
                     } = clusterDisplay;
@@ -760,13 +675,9 @@ export default async function ShowsPage({
                             STEWARDING
                           </span>
                         ) : null}
-                        <span className="theme-copy ml-2">
-                          {entryCount} invitation
-                          {entryCount === 1 ? "" : "s"}
-                        </span>
                         {hasCurrentResults ? (
                           <span className="theme-accent-link ml-2">
-                            {getShowCalendarResultLabel(hasCurrentResults, resultCount)}
+                            Results available
                           </span>
                         ) : null}
                       </Link>
