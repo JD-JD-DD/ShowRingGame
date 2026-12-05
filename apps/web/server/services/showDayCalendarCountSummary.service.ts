@@ -21,7 +21,9 @@ export async function refreshShowDayCalendarCountSummary(args: {
         (SELECT count(*)::integer FROM "ShowEntry" e
           WHERE e."showDayId" = d."id" AND e."entryStatus" IN ('ENTERED', 'JUDGED')) AS "qualifyingEntryCount",
         (SELECT count(*)::integer FROM "ShowResult" r
-          WHERE r."showDayId" = d."id") AS "resultCount",
+          LEFT JOIN "ShowJudgingBlock" b ON b."id" = r."judgingBlockId"
+          WHERE r."showDayId" = d."id"
+            AND (d."status" = 'RESULTS_PUBLISHED' OR b."status" = 'RESULTS_PUBLISHED')) AS "resultCount",
         statement_timestamp() AS "calculatedAt"
       FROM "ShowDay" d WHERE d."id" = ${args.showDayId}
     ), published AS (

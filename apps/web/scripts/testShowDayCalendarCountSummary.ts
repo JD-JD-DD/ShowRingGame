@@ -3,6 +3,7 @@ import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { Prisma, type PrismaClient } from "@prisma/client";
 import { refreshShowDayCalendarCountSummary } from "../server/services/showDayCalendarCountSummary.service";
+import { visibleShowResultWhere } from "../server/services/showResultsVisibility";
 
 async function run() {
   const queries: Prisma.Sql[] = [];
@@ -22,11 +23,35 @@ async function run() {
   const sql = queries[0].strings.join("?");
   assert.match(sql, /FROM "ShowEntry" e[\s\S]*e\."entryStatus" IN \('ENTERED', 'JUDGED'\)/);
   assert.match(sql, /SELECT count\(\*\)::integer FROM "ShowResult" r/);
+  assert.match(sql, /LEFT JOIN "ShowJudgingBlock" b ON b\."id" = r\."judgingBlockId"/);
+  assert.match(sql, /r\."showDayId" = d\."id"\s+AND \(d\."status" = 'RESULTS_PUBLISHED' OR b\."status" = 'RESULTS_PUBLISHED'\)/);
   assert.match(sql, /statement_timestamp\(\)/);
   assert.match(sql, /FROM "ShowDay" d WHERE d\."id" = \?/);
   assert.match(sql, /ON CONFLICT \("showDayId"\) DO UPDATE/);
   assert.match(sql, /existing\."calculatedAt" < EXCLUDED\."calculatedAt"/);
   assert.doesNotMatch(sql, /(?:UPDATE|DELETE FROM|INSERT INTO)\s+"(?:ShowDay|ShowEntry|ShowResult)"/);
+
+  // Compare the live Prisma predicate with the SQL condition on representative
+  // records. This checks the modeled semantics, not PostgreSQL execution.
+  const resultFixtures = [
+    { day: "JUDGING", block: "JUDGING" },
+    { day: "JUDGING", block: "RESULTS_PUBLISHED" },
+    { day: "CANCELLED", block: "RESULTS_PUBLISHED" },
+    { day: "CANCELLED", block: null },
+    { day: "RESULTS_PUBLISHED", block: null },
+    { day: "RESULTS_PUBLISHED", block: "JUDGING" },
+  ];
+  const [dayRule, blockRule] = visibleShowResultWhere.OR as [
+    { showDay: { status: string } },
+    { judgingBlock: { is: { status: string } } },
+  ];
+  for (const fixture of resultFixtures) {
+    const liveVisible = fixture.day === dayRule.showDay.status || fixture.block === blockRule.judgingBlock.is.status;
+    const summaryVisible = fixture.day === "RESULTS_PUBLISHED" || fixture.block === "RESULTS_PUBLISHED";
+    assert.equal(summaryVisible, liveVisible, JSON.stringify(fixture));
+  }
+  assert.equal(resultFixtures.filter((r) => r.day === "RESULTS_PUBLISHED" || r.block === "RESULTS_PUBLISHED").length, 4);
+  assert.equal(resultFixtures.filter((r) => r.day === "SCHEDULED").length, 0, "zero-result day");
 
   // This model exercises the requested outcomes; it does not execute the SQL.
   const entries = ["ENTERED", "JUDGED", "ABSENT", "INELIGIBLE"];
