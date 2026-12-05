@@ -5,7 +5,7 @@ import { db } from "@/lib/db";
 import { epochToDate, getCurrentEpoch } from "@/lib/gameClock";
 import { formatUtcDateTime } from "@/lib/gameTimeFormat";
 import { estimateJsonSizeBytes } from "@/lib/perf";
-import { buildShowCountdowns } from "@/lib/showCountdowns";
+import { getShowCalendarDisplay, getShowCalendarResultLabel } from "@/lib/showCalendarDisplay";
 import { getSessionUserId } from "@/lib/session";
 import {
   getAnnualShowCalendarTemplatesForYear,
@@ -13,10 +13,7 @@ import {
   isArchivedYear13LegacyRepairCluster,
   type RuntimeShowClusterTemplate,
 } from "@/server/services/annualShowSchedule.service";
-import {
-  getShowClusterDisplayStatus,
-  type ShowDisplayStatus,
-} from "@/server/services/showAvailability.service";
+import type { ShowDisplayStatus } from "@/server/services/showAvailability.service";
 import { getClubStewardingClaimedClusterIds } from "@/server/services/kennelService.service";
 import { getRepresentedShowClusterIds } from "@/server/services/showCalendarBadge.service";
 import {
@@ -297,52 +294,21 @@ export default async function ShowsPage({
     clusters.map((cluster) => {
       const resultCount = clusterResultCount(cluster);
       const entryCount = clusterEntryCount(cluster);
-      const hasJudgingActivity =
-        resultCount > 0 ||
-        cluster.showDays.some(
-          (day) =>
-            day.status === "JUDGING" || day.status === "RESULTS_PUBLISHED"
-        );
-      const playerStatus = getShowClusterDisplayStatus({
-        cluster,
-        hasJudgingActivity,
-        currentEpoch,
-        entryCount,
-        resultCount,
-      });
-      const countdowns = buildShowCountdowns({
-        currentEpoch,
-        clusterId: cluster.id,
-        clusterStatus: cluster.status,
-        displayStatus: playerStatus,
-        entryOpenEpoch: cluster.entryOpenEpoch,
-        entryCloseEpoch: cluster.entryCloseEpoch,
-        startEpoch: cluster.startEpoch,
-        resultCount,
-        hasJudgingActivity,
-        showDays: cluster.showDays.map((day) => ({
-          scheduledEpoch: day.scheduledEpoch,
-          status: day.status,
-          publishedAtEpoch: day.publishedAtEpoch,
-        })),
+      const display = getShowCalendarDisplay({
+        cluster, currentEpoch, showDetailQuery,
+        current: {
+          hasEntries: cluster.showDays.some((day) => day._count.showEntries > 0),
+          hasResults: cluster.showDays.some((day) => day._count.showResults > 0),
+        },
+        informational: { entryCount, resultCount },
       });
       const entryActivity = getEntryActivity(entryCount);
-      const canEnterShow = playerStatus === "OPEN";
-      const clusterHref = canEnterShow
-        ? `/shows/${cluster.id}${showDetailQuery}`
-        : `/shows/${cluster.id}/results`;
 
       return [
         cluster.id,
         {
-          resultCount,
-          entryCount,
-          hasJudgingActivity,
-          playerStatus,
-          countdowns,
+          ...display,
           entryActivity,
-          canEnterShow,
-          clusterHref,
         },
       ] as const;
     })
@@ -622,6 +588,7 @@ export default async function ShowsPage({
 
                         const {
                           resultCount,
+                          hasCurrentResults,
                           hasJudgingActivity,
                           playerStatus,
                           countdowns,
@@ -670,10 +637,9 @@ export default async function ShowsPage({
                                   STEWARDING
                                 </span>
                               ) : null}
-                              {resultCount > 0 ? (
+                              {hasCurrentResults ? (
                                 <span className="theme-accent-link ml-2">
-                                  {resultCount} result
-                                  {resultCount === 1 ? "" : "s"}
+                                  {getShowCalendarResultLabel(hasCurrentResults, resultCount)}
                                 </span>
                               ) : hasJudgingActivity &&
                                 !countdowns.rowMetaLabel ? (
@@ -748,6 +714,7 @@ export default async function ShowsPage({
 
                     const {
                       resultCount,
+                      hasCurrentResults,
                       entryCount,
                       playerStatus,
                       countdowns,
@@ -789,10 +756,9 @@ export default async function ShowsPage({
                           {entryCount} invitation
                           {entryCount === 1 ? "" : "s"}
                         </span>
-                        {resultCount > 0 ? (
+                        {hasCurrentResults ? (
                           <span className="theme-accent-link ml-2">
-                            {resultCount} result
-                            {resultCount === 1 ? "" : "s"}
+                            {getShowCalendarResultLabel(hasCurrentResults, resultCount)}
                           </span>
                         ) : null}
                       </Link>
