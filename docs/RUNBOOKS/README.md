@@ -18,7 +18,7 @@ Future runbooks use this structure:
 
 See [Database connection deployment](database-connections.md) for the pooled runtime and direct migration configuration.
 
-See [ShowDay calendar count population](show-day-calendar-count-population.md) for bounded, explicitly invoked derived-summary population.
+The [former ShowDay calendar count population runbook](show-day-calendar-count-population.md) is retired and retained as historical context.
 
 The Year 13 regular-show repair CLI is inspection-only: its default `--mode=dry-run` retains the historical plan, while `--mode=execute` and the service execute entry point are retired under historical permanence. The plan describes former proposed actions, not permission to modify historical records. External scripts and older deployed versions require separate operational verification.
 

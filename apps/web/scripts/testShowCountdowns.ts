@@ -220,8 +220,7 @@ const cancelled = buildShowCountdowns(
   })
 );
 
-// The calendar's cluster result count is the sum of its non-negative per-day
-// counts. Supplying those same day counts again cannot change its countdowns.
+// Equivalent cluster and per-day result existence signals produce the same countdowns.
 for (const displayStatus of ["SCHEDULED", "OPEN", "CLOSED", "AWAITING JUDGING", "JUDGING", "JUDGED", "CANCELLED"] as const) {
   for (const [status, publishedAtEpoch, counts] of [
     ["SCHEDULED", null, [0, 0]],
