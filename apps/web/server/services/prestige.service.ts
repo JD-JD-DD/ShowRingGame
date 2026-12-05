@@ -185,6 +185,13 @@ export async function refreshPrestigeStatsForShowDay(args: {
   showDayId: string;
   currentEpoch: number;
 }) {
+  const currentDay = await args.tx.showDay.findUnique({
+    where: { id: args.showDayId },
+    select: { status: true },
+  });
+  if (!currentDay) throw new Error("Show day not found.");
+  if (currentDay.status === "RESULTS_PUBLISHED") return;
+
   const showDay = await args.tx.showDay.findUnique({
     where: { id: args.showDayId },
     select: {
