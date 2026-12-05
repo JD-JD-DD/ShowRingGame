@@ -34,15 +34,23 @@ For meaningful work, in order:
 10. Identify proportionate affected consumers before changing shared semantics: pages, routes, services, jobs, providers, bulk/admin/historical paths, and focused tests.
 11. Check [architecture regression guardrails](architecture-regression-guardrails.md) and run or extend relevant protection only when the boundary is affected.
 
+For performance, persistence, caching, aggregation, background processing, and architectural changes, a **consumer necessity assessment is mandatory before implementation**. Establish the actual player-facing or operational requirement; the authorized consumers of each relevant value; and the lifecycle states in which each consumer needs it. For each use, determine whether an exact value, existence signal, status, or navigation destination is sufficient; whether the computation can be eliminated; and whether existing authoritative data already satisfies it. Identify recurring work and maintenance introduced by the proposal, and whether demonstrated demand justifies its complexity. Existing code, DTO fields, and queries are evidence of current behavior, not proof of product necessity. Scope the assessment to the affected consumers and decision; do not turn a localized change into a general audit.
+
+For performance investigations, establish a measurable baseline, relevant workload characteristics, the expected outcome, and proportionate stop criteria before implementation. Use existing measurements or instrumentation where practical; no new measurement infrastructure is required. If a reliable baseline or workload evidence is unavailable, state the limitation and avoid claiming a measured improvement.
+
 ## 5. Pre-Implementation Summary
 
 Before editing, Codex should be able to state: owning domain; canonical rule and service; persistence/history boundary; relevant precedent; affected consumers; relevant guardrails; debt/legacy constraints; and the minimal implementation boundary. Do not create a separate artifact for this summary.
+
+For the changes covered by the consumer necessity assessment, include its conclusion, expected workload and maintenance tradeoffs, and any required owner approval in that summary. Obtain explicit owner approval **before changing a player-facing requirement or introducing substantial architectural complexity**; an explicit approval already given for the concrete change satisfies this gate. If approval is missing, complete independent reviewable preparation and stop the dependent implementation.
 
 ## 6. Implementation Standard
 
 Prefer a One-Line Change or Minimal Change: one objective per stage, canonical reuse, intentional-variant preservation, hidden/public safety, historical preservation, batching, transaction boundaries, server-authoritative validation, accessible player feedback, and focused regression. Avoid unrelated cleanup.
 
 If a canonical rule or service exists, consume or extend it rather than recreate its semantics locally. If repository evidence materially contradicts the documented path, stop the assumption and report the discrepancy; do not silently choose one or churn documentation merely because a path moved.
+
+For optimization, follow this order: (a) confirm the functional requirement; (b) eliminate unnecessary work; (c) reuse existing canonical information; (d) optimize remaining necessary computation; (e) introduce derived persistence or caching only when justified; and (f) introduce recurring maintenance only when necessary. Apply the order with the required assessment, preserving authorization, accessibility, localization readiness, and historical/publication boundaries. Legitimate derived reads and caches remain available when supported by evidence and appropriate approval.
 
 ## 7. Cross-Domain Rules
 
@@ -66,7 +74,9 @@ Meaningful work normally runs the smallest focused feature regression plus relev
 
 ## 11. Validation
 
-Implement narrowly, run focused tests, inspect the diff, run applicable guardrails, and run `git diff --check`. Use `pnpm run build` from `apps/web` when the change warrants a full build; do not substitute direct Prisma commands. If local pnpm state attempts a dependency purge/reinstall, do not allow it—use the established local `tsx.cmd` focused-test pattern and report the limitation.
+Implement narrowly, run focused tests, inspect the diff, run applicable guardrails, and run `git diff --check`. Use `pnpm run build` from `apps/web` when the change warrants a full build and its database target is explicitly verified as authorized and non-production; this build deploys migrations and must never run against production. Do not substitute direct Prisma commands. If a safe target is unavailable, report the build limitation. If local pnpm state attempts a dependency purge/reinstall, do not allow it—use the established local `tsx.cmd` focused-test pattern and report the limitation.
+
+For changes covered by the consumer necessity assessment, implementation reports must distinguish work eliminated, work optimized, work displaced elsewhere, and new maintenance obligations. Separate measured improvements, with their workload and measurement limitations, from unverified expectations; report unmet stop criteria or unavailable baselines.
 
 ## 12. Documentation Change Rules
 
@@ -95,6 +105,8 @@ Use this guidance proportionately; trivial prompts need not contain every headin
 
 Stop the implementation assumption and report before broadening scope if the Master File conflicts with the request; canonical services disagree; docs materially contradict production code; the work changes history, extends legacy, resolves a TBD, creates competing semantics, unexpectedly crosses bounded debt, requires an unscoped migration/backfill, or broadens provider/economic side effects. Continue obvious safe portions where possible; do not silently solve the architecture question inside a feature patch.
 
+Also stop dependent implementation when the consumer requirement is unverified, or the owner approval required by Section 5 is absent; report the specific uncertainty and continue independent work where possible.
+
 ## 15. Examples
 
 **A. Minimal UI change:** correct a label locally after confirming it has no state/rule impact; preserve existing semantic status text and run the focused UI check if present.
@@ -102,3 +114,13 @@ Stop the implementation assumption and report before broadening scope if the Mas
 **B. Canonical mutation:** add a Show-entry route option by resolving kennel context and delegating to `showEntry.service`; preserve server revalidation and run the Show-entry guardrail.
 
 **C. Bounded cross-domain question:** add a monetary feature only after inspecting the Economy/Ledger audit and nearest transaction writer; preserve ledger invariants locally without proposing a universal Economy service.
+
+## 16. Repository Control and Deployment Authority
+
+**Mandatory for all work, including abbreviated tasks:** the owner exclusively performs all Git commits, pushes, merges, and deployments. Codex must never create Git commits; push to any remote; merge branches or pull requests; create or modify remote branches or tags; initiate deployments; modify production environment variables or configuration; or execute production database migrations or mutations.
+
+Codex may read repository files and Git history, inspect status, diffs, and existing branches, modify local files within approved task scope, create local migration files when explicitly required by an approved task, and run authorized local tests, builds, and validation. Local validation must respect the production restrictions above. Codex reports implementation results and leaves changes in the local working tree for owner review.
+
+GitHub is the canonical source of committed source code and architecture documentation. The owner holds product authority and implementation approval, and controls repository version control, production configuration, and deployment. ChatGPT has read-only GitHub access for repository inspection, architecture consultation, requirements development, Codex prompt preparation, and implementation review. Codex performs authorized local implementation, repository inspection, testing, and validation.
+
+Every Codex implementation report must confirm that changes remain available in the local working tree, no commits were created, no changes were pushed, and no deployment was initiated.

@@ -50,6 +50,8 @@ Mortality and account-closure entry mutations now exclude `RESULTS_PUBLISHED` da
 
 **Read-scalability history:** A per-day calendar count summary with bounded staleness was implemented as replaceable presentation data. The product subsequently removed numerical counts from the calendar, and its application services were retired; the table remains pending separate database housekeeping. Current publication state and existing visibility rules remain authoritative. This change does not establish finalized-day immutability or resolve publication/writer coordination; prepared published-results read models remain a separate question.
 
+**Deferred housekeeping:** The retired summary table and Prisma relation remain. Before a forward-only removal migration, verify that older deployments, in-flight jobs, manual scripts, and external consumers have stopped accessing the table. Preserve the original applied migration and historical competition facts; table removal is not part of the calendar simplification.
+
 **Required future regressions:** finalized-day immutability; complete pre-publication entry reconciliation; concurrent writer/finalizer coordination; idempotent retries; hidden and unpublished information boundaries; and derived summary parity. Existing guardrails cover portions only; they do not establish these complete protections.
 
 ## 4. Search Coverage

@@ -10,6 +10,8 @@ The [Codex Development Protocol](codex-development-protocol.md) requires meaning
 
 A guardrail protects at least one authority boundary, hidden-data boundary, historical invariant, cross-domain prohibition, transaction invariant, idempotency invariant, or canonical semantic contract.
 
+For affected performance or read paths, select focused regressions that protect the verified consumer requirement and relevant lifecycle, visibility, and navigation boundaries. Where applicable, assert elimination of unnecessary aggregation or recurring work as well as required behavior; do not treat a pre-existing DTO field, query, or decorative computation as a requirement. Keep checks proportionate and avoid implementation-mirroring tests or universal frameworks. Consumer necessity and complexity approval remain review requirements, not claims that a test alone can prove demand.
+
 ## 3. Guardrail Registry
 
 | ID | Invariant | Authority/source | Regression script(s) | Technique | Failure means | Status |
