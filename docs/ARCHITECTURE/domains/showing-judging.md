@@ -37,6 +37,8 @@ Entry-time and judging-time checks are intentional variants: eligibility may cha
 
 Cluster identity, entries, captured context, published results, and awards are historical facts. Never rebuild or rerate published results because later rules, breed groups, ownership, or title state changes.
 
+`ShowDayCalendarCountSummary` is replaceable, non-authoritative derived presentation data. `refreshShowDayCalendarCountSummary` calculates one requested day's qualifying entry and result counts in a single PostgreSQL statement and publishes only a newer statement timestamp. It requires a standalone Read Committed client; it is not yet called by calendar reads or scheduled jobs, and no summaries are populated by its migration. Missing or stale summaries will require an appropriate live fallback in any future reader. See [ARCH-DEBT-008](../architecture-debt-register.md#arch-debt-008--finalized-show-publication-integrity-and-read-scale).
+
 ## ShowDay Transaction Coordination
 
 `lockShowDaysInTransaction(tx, showDayIds)` is the narrow shared coordination primitive for a future ShowDay-scoped writer. It issues parameterized `SELECT ... FOR UPDATE` using the supplied transaction, returns `UNFINISHED`, `RESULTS_PUBLISHED`, or `MISSING` for each requested ID, and never creates its own transaction or applies a business rule. `UNFINISHED` means an existing day that is not `RESULTS_PUBLISHED`; its exact status remains available so callers retain cancellation and other business-rule authority.

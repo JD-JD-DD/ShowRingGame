@@ -324,7 +324,6 @@ export default async function ShowsPage({
           scheduledEpoch: day.scheduledEpoch,
           status: day.status,
           publishedAtEpoch: day.publishedAtEpoch,
-          resultCount: day._count.showResults,
         })),
       });
       const entryActivity = getEntryActivity(entryCount);

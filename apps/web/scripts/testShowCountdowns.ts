@@ -220,6 +220,31 @@ const cancelled = buildShowCountdowns(
   })
 );
 
+// The calendar's cluster result count is the sum of its non-negative per-day
+// counts. Supplying those same day counts again cannot change its countdowns.
+for (const displayStatus of ["SCHEDULED", "OPEN", "CLOSED", "AWAITING JUDGING", "JUDGING", "JUDGED", "CANCELLED"] as const) {
+  for (const [status, publishedAtEpoch, counts] of [
+    ["SCHEDULED", null, [0, 0]],
+    ["JUDGING", null, [0, 2]],
+    ["RESULTS_PUBLISHED", currentEpoch - 1, [1, 2]],
+    ["RESULTS_PUBLISHED", currentEpoch - 1, [0, 0]],
+    ["CANCELLED", null, [0, 0]],
+  ] as const) {
+    const showDays = counts.map((resultCount, index) => ({
+      scheduledEpoch: currentEpoch + index,
+      status,
+      publishedAtEpoch,
+      resultCount,
+    }));
+    const input = buildInput({ displayStatus, resultCount: counts[0] + counts[1], showDays });
+    assert.deepEqual(
+      buildShowCountdowns({ ...input, showDays: showDays.map(({ scheduledEpoch, status, publishedAtEpoch }) => ({ scheduledEpoch, status, publishedAtEpoch })) }),
+      buildShowCountdowns(input),
+      `calendar countdown parity for ${displayStatus} / ${status}`
+    );
+  }
+}
+
 assert.equal(
   cancelled.entryClose.value,
   "Show cancelled.",

@@ -1461,11 +1461,22 @@ model ShowDay {
   prestigeCredits               DogShowPrestigeCredit[]
   judgingBlocks                 ShowJudgingBlock[]
   groupJudgeAssignments         ShowDayGroupJudgeAssignment[]
+  calendarCountSummary          ShowDayCalendarCountSummary?
 
   @@unique([clusterId, dayIndex])
   @@index([judgeId])
   @@index([scheduledEpoch])
   @@index([status])
+}
+
+/// Replaceable informational counts derived from one ShowDay's stored records.
+model ShowDayCalendarCountSummary {
+  showDayId            String   @id
+  qualifyingEntryCount Int
+  resultCount          Int
+  calculatedAt         DateTime @db.Timestamptz(6)
+
+  showDay ShowDay @relation(fields: [showDayId], references: [id], onDelete: Cascade, onUpdate: Cascade)
 }
 
 /// The authoritative scheduled judge for one canonical group on one ShowDay.
