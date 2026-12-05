@@ -3,7 +3,7 @@ import { getCurrentEpoch } from "@/lib/gameClock";
 import { estimateJsonSizeBytes } from "@/lib/perf";
 import type { SupportPresentationTierValue } from "@/lib/supportPresentation";
 import { createKennelNotice } from "@/server/services/kennelNotice.service";
-import { getKennelPrestigeSummaries } from "@/server/services/kennelPrestige.service";
+import { listPublishedOverallKennelPrestigeForKennels } from "@/server/services/kennelPrestigeLeaderboard.service";
 import { getCommunitySupporterBadgePresentations } from "@/server/services/communitySupporterBadge.service";
 import { Prisma } from "@prisma/client";
 import { randomUUID } from "node:crypto";
@@ -61,7 +61,7 @@ type ThreadListRecord = {
 export type KennelPrestigeBadges = {
   prestigeScore: number;
   prestigeRank: string;
-};
+} | null;
 
 export type BulletinThreadListItem = {
   id: string;
@@ -310,27 +310,17 @@ async function badgesForKennels(
   const uniqueKennelIds = [...new Set(kennelIds)].filter(Boolean);
   const result = new Map<string, KennelPrestigeBadges>();
 
-  for (const kennelId of uniqueKennelIds) {
-    result.set(kennelId, {
-      prestigeScore: 0,
-      prestigeRank: "New Kennel",
-    });
-  }
-
-  const prestigeByKennelId = await getKennelPrestigeSummaries(uniqueKennelIds);
-
-  for (const kennelId of uniqueKennelIds) {
-    const prestige = prestigeByKennelId.get(kennelId);
-    if (!prestige) continue;
-
-    result.set(kennelId, {
-      prestigeScore: prestige.score,
-      prestigeRank: prestige.tier.label,
+  const rows = await listPublishedOverallKennelPrestigeForKennels({ kennelIds: uniqueKennelIds });
+  for (const row of rows) {
+    result.set(row.kennelId, {
+      prestigeScore: row.prestigeScore,
+      prestigeRank: row.tierLabel,
     });
   }
   console.info("service-perf", {
     route: "service:bulletin.badgesForKennels",
     kennelCount: uniqueKennelIds.length,
+    publishedBadgeCount: rows.length,
     totalServerDurationMs: Date.now() - startedAtMs,
   });
 
@@ -364,12 +354,7 @@ function mapThreadListItem(
       slug: thread.kennel.slug,
       displayName: thread.kennel.user?.displayName ?? null,
     },
-    badges:
-      badgesByKennelId.get(thread.kennel.id) ??
-      {
-        prestigeScore: 0,
-        prestigeRank: "New Kennel",
-      },
+    badges: badgesByKennelId.get(thread.kennel.id) ?? null,
     supporterTier: thread.kennel.userId
       ? supporterBadgesByUserId.get(thread.kennel.userId)?.tier ?? null
       : null,
@@ -822,12 +807,7 @@ export async function getBulletinThread(
         slug: post.kennel.slug,
         displayName: post.kennel.user?.displayName ?? null,
       },
-      badges:
-        badgesByKennelId.get(post.kennel.id) ??
-        {
-          prestigeScore: 0,
-        prestigeRank: "New Kennel",
-        },
+      badges: badgesByKennelId.get(post.kennel.id) ?? null,
       supporterTier: post.kennel.userId
         ? supporterBadgesByUserId.get(post.kennel.userId)?.tier ?? null
         : null,

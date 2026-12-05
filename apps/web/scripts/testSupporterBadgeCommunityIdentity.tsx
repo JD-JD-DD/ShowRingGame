@@ -47,12 +47,23 @@ const hiddenMarkup = renderToStaticMarkup(
 assert.match(hiddenMarkup, /Hallmark/);
 assert.doesNotMatch(hiddenMarkup, /href="\/support"/);
 
+const missingPrestigeMarkup = renderToStaticMarkup(
+  <CommunityAuthor kennel={{ id: "northwind", name: "Northwind Kennel", slug: "northwind" }}
+    badges={null} supporterTier="GOLD" currentKennelId="other-kennel" sourceType="PLAYER" />
+);
+assert.doesNotMatch(missingPrestigeMarkup, /New Kennel|Hallmark/);
+assert.match(missingPrestigeMarkup, /Gold Supporter/);
+assert.match(missingPrestigeMarkup, /href="\/kennels\/northwind"/);
+
 assert.match(bulletin, /getCommunitySupporterBadgePresentations/);
 assert.match(bulletin, /userId: true/);
 assert.match(bulletin, /supporterTier: SupportPresentationTierValue \| null/);
 assert.match(bulletin, /supporterTier: thread\.kennel\.userId/);
 assert.match(bulletin, /supporterTier: post\.kennel\.userId/);
 assert.match(bulletin, /badgesForKennels\(authorKennelIds\)/);
+assert.doesNotMatch(bulletin, /getKennelPrestigeSummaries|kennelPrestige\.service/);
+assert.match(bulletin, /listPublishedOverallKennelPrestigeForKennels/);
+assert.match(bulletin, /badgesByKennelId\.get\(post\.kennel\.id\) \?\? null/);
 assert.match(bulletin, /thread\.kennel\.userId,\s*\.\.\.thread\.posts\.map/);
 assert.equal(
   (bulletin.match(/getCommunitySupporterBadgePresentations\(/g) ?? []).length,

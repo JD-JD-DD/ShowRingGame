@@ -8,9 +8,8 @@ import {
   listBulletinThreads,
 } from "@/server/services/bulletin.service";
 import {
-  getKennelPrestigeSummaries,
-  getKennelPrestigeSummary,
-} from "@/server/services/kennelPrestige.service";
+  listPublishedOverallKennelPrestigeForKennels,
+} from "@/server/services/kennelPrestigeLeaderboard.service";
 
 async function assertOverviewMatchesIndependentLists(args: {
   includeInactive?: boolean;
@@ -93,40 +92,25 @@ async function main() {
   assert.equal(failureContext.errorCode, "P2024", "Prisma-style error code is recorded");
   assert.equal(failureContext.error, failure, "original error object is logged");
 
-  const communityAuthors = await db.bulletinThread.findMany({
-    where: { status: { in: ["OPEN", "LOCKED"] } },
-    orderBy: [{ pinned: "desc" }, { lastActivityEpoch: "desc" }],
-    take: 8,
-    select: { kennelId: true },
-  });
-  const kennelIds = [...new Set(communityAuthors.map((thread) => thread.kennelId))];
-  const batched = await getKennelPrestigeSummaries([
-    ...kennelIds,
-    ...kennelIds,
-    "missing-community-kennel",
+  let queries = 0;
+  const client = { kennelPrestigeLeaderboardEntry: { findMany: async (query: unknown) => {
+    queries++;
+    assert.deepEqual(query, {
+      where: { leaderboardStateId: 1, scope: "OVERALL", breedCode2: null, kennelId: { in: ["positive", "zero", "missing"] } },
+      select: { kennelId: true, prestigeScore: true, tierLabel: true },
+    });
+    return [
+      { kennelId: "positive", prestigeScore: 300, tierLabel: "Established Kennel" },
+      { kennelId: "zero", prestigeScore: 0, tierLabel: "New Kennel" },
+    ];
+  } } };
+  const rows = await listPublishedOverallKennelPrestigeForKennels({ kennelIds: ["positive", "zero", "positive", "missing"], client: client as never });
+  assert.deepEqual(rows, [
+    { kennelId: "positive", prestigeScore: 300, tierLabel: "Established Kennel" },
+    { kennelId: "zero", prestigeScore: 0, tierLabel: "New Kennel" },
   ]);
-
-  assert.equal(
-    batched.size,
-    kennelIds.length + 1,
-    "batching deduplicates requested kennel IDs and tolerates missing IDs"
-  );
-  const missing = batched.get("missing-community-kennel");
-  assert.equal(missing?.score, 0, "missing IDs retain the zero-prestige fallback");
-  assert.equal(missing?.tier.label, "New Kennel", "missing IDs retain the default badge tier");
-  assert.equal(
-    (await getKennelPrestigeSummaries([])).size,
-    0,
-    "empty author sets do not issue prestige reads"
-  );
-
-  for (const kennelId of kennelIds) {
-    assert.deepEqual(
-      batched.get(kennelId),
-      await getKennelPrestigeSummary(kennelId),
-      "batched prestige matches the existing single-kennel calculation"
-    );
-  }
+  assert.deepEqual(await listPublishedOverallKennelPrestigeForKennels({ kennelIds: [], client: client as never }), []);
+  assert.equal(queries, 1, "deduplicated authors use one query; empty input uses none");
 
   await assertOverviewMatchesIndependentLists({});
   await assertOverviewMatchesIndependentLists({

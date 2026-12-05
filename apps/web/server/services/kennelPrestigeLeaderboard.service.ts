@@ -93,6 +93,28 @@ export async function getCurrentKennelPrestigeLeaderboardState(
   });
 }
 
+export async function listPublishedOverallKennelPrestigeForKennels(args: {
+  kennelIds: string[];
+  client?: Pick<typeof db, "kennelPrestigeLeaderboardEntry">;
+}) {
+  const kennelIds = [...new Set(args.kennelIds)].filter(Boolean);
+  if (kennelIds.length === 0) return [];
+  const perf = createPerfTimer({ route: "service:kennelPrestigeLeaderboard.communityLookup" });
+  const rows = await perf.measure("publishedLookupMs", () =>
+    (args.client ?? db).kennelPrestigeLeaderboardEntry.findMany({
+      where: {
+        leaderboardStateId: CURRENT_KENNEL_PRESTIGE_LEADERBOARD_ID,
+        scope: "OVERALL",
+        breedCode2: null,
+        kennelId: { in: kennelIds },
+      },
+      select: { kennelId: true, prestigeScore: true, tierLabel: true },
+    })
+  );
+  perf.log({ requestedKennelCount: kennelIds.length, returnedRowCount: rows.length });
+  return rows;
+}
+
 export async function listCurrentKennelPrestigeLeaderboardEntries(args: {
   scope: "OVERALL" | "BREED";
   breedCode2?: string;

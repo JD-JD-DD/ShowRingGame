@@ -39,7 +39,7 @@ export default function CommunityAuthor({
           Message Player
         </Link>
       ) : null}
-      <span className="theme-copy text-sm" aria-hidden="true">·</span>
+      {badges ? <span className="theme-copy text-sm" aria-hidden="true">·</span> : null}
       <BulletinBadges badges={badges} />
       {supporterTier ? <SupporterBadge tier={supporterTier} /> : null}
     </div>
