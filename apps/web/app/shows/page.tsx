@@ -18,6 +18,7 @@ import {
   type ShowDisplayStatus,
 } from "@/server/services/showAvailability.service";
 import { getClubStewardingClaimedClusterIds } from "@/server/services/kennelService.service";
+import { getRepresentedShowClusterIds } from "@/server/services/showCalendarBadge.service";
 import {
   getShowDistrictRegionName,
   SHOW_INSTANCE_GENERATION_HORIZON_HOURS,
@@ -175,6 +176,8 @@ export default async function ShowsPage({
     ensureScheduleMs: 0,
     clusterQueryMs: 0,
     badgeQueryMs: 0,
+    representedBadgeQueryMs: 0,
+    stewardingBadgeQueryMs: 0,
   };
   const runPhase = async <T,>(
     phaseName: keyof typeof phaseDurationsMs,
@@ -243,39 +246,22 @@ export default async function ShowsPage({
     )
   ).filter((cluster) => !isArchivedYear13LegacyRepairCluster(cluster));
   const displayedClusterIds = clusters.map((cluster) => cluster.id);
-  const [enteredClusters, stewardedClusterIds] = await runPhase(
+  const [enteredClusterIds, stewardedClusterIds] = await runPhase(
     "badgeQueryMs",
     () =>
       currentKennel
         ? Promise.all([
-            displayedClusterIds.length > 0
-              ? db.showCluster.findMany({
-                  where: {
-                    id: {
-                      in: displayedClusterIds,
-                    },
-                    showDays: {
-                      some: {
-                        showEntries: {
-                          some: {
-                            kennelId: currentKennel.id,
-                            entryStatus: {
-                              in: ["ENTERED", "JUDGED"],
-                            },
-                          },
-                        },
-                      },
-                    },
-                  },
-                  select: { id: true },
-                })
-              : Promise.resolve([]),
-            getClubStewardingClaimedClusterIds({
+            runPhase("representedBadgeQueryMs", () => getRepresentedShowClusterIds({
+              client: db,
+              kennelId: currentKennel.id,
+              clusters,
+            })),
+            runPhase("stewardingBadgeQueryMs", () => getClubStewardingClaimedClusterIds({
               kennelId: currentKennel.id,
               showClusterIds: displayedClusterIds,
-            }),
+            })),
           ])
-        : Promise.resolve([[], new Set<string>()])
+        : Promise.resolve([new Set<string>(), new Set<string>()])
   );
   const totalMs = Date.now() - pageStartedAtMs;
 
@@ -302,10 +288,11 @@ export default async function ShowsPage({
     ensureScheduleMs: phaseDurationsMs.ensureScheduleMs,
     clusterQueryMs: phaseDurationsMs.clusterQueryMs,
     badgeQueryMs: phaseDurationsMs.badgeQueryMs,
+    representedBadgeQueryMs: phaseDurationsMs.representedBadgeQueryMs,
+    stewardingBadgeQueryMs: phaseDurationsMs.stewardingBadgeQueryMs,
     payloadSizeBytes: estimateJsonSizeBytes(clusters),
     totalMs,
   });
-  const enteredClusterIds = new Set(enteredClusters.map((cluster) => cluster.id));
   const clusterDisplayById = new Map(
     clusters.map((cluster) => {
       const resultCount = clusterResultCount(cluster);
