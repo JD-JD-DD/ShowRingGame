@@ -74,13 +74,19 @@ Meaningful work normally runs the smallest focused feature regression plus relev
 
 ## 11. Validation
 
-Implement narrowly, run focused tests, inspect the diff, run applicable guardrails, and run `git diff --check`. Use `pnpm run build` from `apps/web` when the change warrants a full build and its database target is explicitly verified as authorized and non-production; this build deploys migrations and must never run against production. Do not substitute direct Prisma commands. If a safe target is unavailable, report the build limitation. If local pnpm state attempts a dependency purge/reinstall, do not allow it—use the established local `tsx.cmd` focused-test pattern and report the limitation.
+Implement narrowly, run focused tests, inspect the diff, run applicable guardrails, and run `git diff --check` when appropriate. ShowRing is an active alpha with an informed testing population. The owner authorizes the existing production dataset for owner-directed development and focused validation; separate staging or non-production infrastructure is not required. Data preservation remains desirable, with safeguards proportionate to alpha risk and development cost. This authorization does not authorize unrestricted database mutations, migrations, or deployment. Preserve historical semantics, transactional integrity, authorization, and privacy.
+
+Use the [development environment runbook](../RUNBOOKS/development-environment.md) for established working methods and build side effects. Codex may run focused validation within the authorized task scope using those methods. The web build deploys migrations: Codex must not run it against production because production migration execution remains owner-only. Do not substitute direct Prisma commands to bypass that boundary.
+
+Execution limitations do not prevent independent source implementation. If an established method fails, make at most one proportionate recovery attempt, subject to platform permissions and the task's scope. If it also fails, report the blocker and give the owner the exact command to execute. Do not repeatedly troubleshoot known restrictions or retry a previously unsuccessful approach unless relevant conditions have changed. Do not introduce alternative infrastructure solely for routine validation.
 
 For changes covered by the consumer necessity assessment, implementation reports must distinguish work eliminated, work optimized, work displaced elsewhere, and new maintenance obligations. Separate measured improvements, with their workload and measurement limitations, from unverified expectations; report unmet stop criteria or unavailable baselines.
 
 ## 12. Documentation Change Rules
 
 Update architecture documentation only when domain ownership, canonical rule/service authority, persistence ownership/type, history semantics, established pattern, dependency, guardrail invariant, or durable decision genuinely changes. Update the Master File for deliberate design changes; ADRs for durable choices with meaningful alternatives; runbooks for operational procedures. Ordinary localized work should not churn documentation. Apply the proportional thresholds in [Documentation Maintenance](documentation-maintenance.md).
+
+Maintain the [development environment runbook](../RUNBOOKS/development-environment.md): record newly verified execution methods and confirmed incompatibilities, and update affected procedures when the environment materially changes. Do not record secrets.
 
 ## 13. Standard Codex Prompt Shape
 
@@ -117,9 +123,9 @@ Also stop dependent implementation when the consumer requirement is unverified, 
 
 ## 16. Repository Control and Deployment Authority
 
-**Mandatory for all work, including abbreviated tasks:** the owner exclusively performs all Git commits, pushes, merges, and deployments. Codex must never create Git commits; push to any remote; merge branches or pull requests; create or modify remote branches or tags; initiate deployments; modify production environment variables or configuration; or execute production database migrations or mutations.
+**Mandatory for all work, including abbreviated tasks:** the owner exclusively performs all Git commits, pushes, merges, deployments, and production database migrations. Codex must never create Git commits; push to any remote; merge branches or pull requests; create or modify remote branches or tags; initiate deployments; modify production environment variables or configuration; or execute production database migrations. Production dataset access for owner-directed development and validation does not itself authorize unrestricted mutations: any production mutation must be specifically within the owner's task authorization and preserve the applicable historical and transactional rules.
 
-Codex may read repository files and Git history, inspect status, diffs, and existing branches, modify local files within approved task scope, create local migration files when explicitly required by an approved task, and run authorized local tests, builds, and validation. Local validation must respect the production restrictions above. Codex reports implementation results and leaves changes in the local working tree for owner review.
+Codex may read repository files and Git history, inspect status, diffs, and existing branches, modify local files within approved task scope, create local migration files when explicitly required by an approved task, and run authorized tests and validation against the configured dataset. Builds and other commands must respect the production migration and deployment boundaries above. Codex reports implementation results and leaves changes in the local working tree for owner review.
 
 GitHub is the canonical source of committed source code and architecture documentation. The owner holds product authority and implementation approval, and controls repository version control, production configuration, and deployment. ChatGPT has read-only GitHub access for repository inspection, architecture consultation, requirements development, Codex prompt preparation, and implementation review. Codex performs authorized local implementation, repository inspection, testing, and validation.
 

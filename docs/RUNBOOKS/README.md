@@ -16,7 +16,7 @@ Future runbooks use this structure:
 ## Related architecture/design references
 ```
 
-See [Database connection deployment](database-connections.md) for the pooled runtime and direct migration configuration.
+See [Development environment](development-environment.md) for the canonical development execution workflow and [Database connection deployment](database-connections.md) for pooled runtime and direct migration configuration.
 
 The [former ShowDay calendar count population runbook](show-day-calendar-count-population.md) is retired and retained as historical context.
 
