@@ -13,6 +13,7 @@ import {
   type KennelPrestigeLeaderboardEntryInput,
 } from "../server/services/kennelPrestigeLeaderboard.service";
 import type { KennelPrestigeLeaderboardRow } from "../server/services/kennelPrestige.service";
+import { rankKennelPrestigeRows } from "../server/services/kennelPrestige.service";
 
 type State = {
   id: number;
@@ -128,17 +129,20 @@ function fixtureDatabase() {
     },
     kennelPrestigeLeaderboardEntry: {
       findMany: async ({
-        where,
+        where, take,
       }: {
-        where: { scope: string; breedCode2: string | null };
+        where: { scope: string; breedCode2: string | null; prestigeScore?: { gte: number } };
+        take?: number;
       }) =>
         entries
           .filter(
             (candidate) =>
               candidate.scope === where.scope &&
-              candidate.breedCode2 === where.breedCode2
+              candidate.breedCode2 === where.breedCode2 &&
+              (where.prestigeScore === undefined || candidate.prestigeScore >= where.prestigeScore.gte)
           )
-          .sort((left, right) => left.rank - right.rank),
+          .sort((left, right) => left.rank - right.rank)
+          .slice(0, take),
       deleteMany: async () => {
         entries = [];
       },
@@ -365,6 +369,10 @@ async function main() {
     /must be unique/
   );
   assert.throws(
+    () => assertValidKennelPrestigeLeaderboardEntries([entry(), entry({ rank: 2 })]),
+    /kennel IDs must be unique/
+  );
+  assert.throws(
     () =>
       assertValidKennelPrestigeLeaderboardEntries([
         entry({ scope: "OVERALL", breedCode2: "GR" }),
@@ -378,6 +386,39 @@ async function main() {
       ]),
     /require a breed code/
   );
+
+  const allRows = Array.from({ length: 14 }, (_, index) => ({
+    kennel: { id: `kennel-${index}`, name: `Kennel ${String(index).padStart(2, "0")}`, slug: `kennel-${index}` },
+    prestige: {
+      ...canonicalRow().prestige,
+      score: index < 12 ? 100 : 0,
+      categories: { breeding: index === 2 ? 20 : 10, show: index === 3 ? 20 : 10, legacy: 0, care: 0 },
+    },
+  }));
+  const rankedAll = rankKennelPrestigeRows(allRows, { includeAll: true });
+  const originalTopTen = rankKennelPrestigeRows(allRows);
+  assert.equal(rankedAll.length, 14, "every eligible kennel, including zero scores, is retained");
+  assert.deepEqual(rankedAll.slice(0, 3).map((row) => row.kennel.id), ["kennel-2", "kennel-3", "kennel-0"], "ties use breeding, show, then kennel name");
+  assert.deepEqual(rankedAll.slice(0, 10), originalTopTen, "complete publication preserves existing top ten");
+  assert.deepEqual(rankedAll.slice(12).map((row) => row.rank), [13, 14], "zero-score storage positions follow positive ranks");
+  const completeFixture = fixtureDatabase();
+  await publishCurrentOverallKennelPrestigeLeaderboard({
+    database: completeFixture.database as never,
+    calculateLeaderboard: async () => rankedAll,
+  });
+  assert.equal(completeFixture.entries().length, 14, "publication persists the full calculated population");
+  assert.deepEqual(
+    (await listCurrentKennelPrestigeLeaderboardEntries({ scope: "OVERALL", client: completeFixture.client as never })).map((row) => row.kennelId),
+    originalTopTen.map((row) => row.kennel.id),
+    "reader returns only the canonical top ten"
+  );
+  const fewFixture = fixtureDatabase();
+  await publishCurrentOverallKennelPrestigeLeaderboard({
+    database: fewFixture.database as never,
+    calculateLeaderboard: async () => rankKennelPrestigeRows([allRows[0], allRows[1], allRows[12]], { includeAll: true }),
+  });
+  assert.equal(fewFixture.entries().length, 3);
+  assert.equal((await listCurrentKennelPrestigeLeaderboardEntries({ scope: "OVERALL", client: fewFixture.client as never })).length, 2, "zero scores never fill empty top ten places");
 
   const publicationFixture = fixtureDatabase();
   await replaceCurrentKennelPrestigeLeaderboard({
@@ -411,7 +452,7 @@ async function main() {
     database: publicationFixture.database as never,
     calculateLeaderboard: async (args) => {
       canonicalCalls += 1;
-      assert.deepEqual(args, { take: 10 });
+      assert.deepEqual(args, { includeAll: true });
       return canonicalRows;
     },
     currentEpoch: () => 8123,
@@ -512,6 +553,15 @@ async function main() {
     "invalid mapped entries do not start a replacement"
   );
 
+  await assert.rejects(
+    () => publishCurrentOverallKennelPrestigeLeaderboard({
+      database: publicationFixture.database as never,
+      calculateLeaderboard: async () => [canonicalRow({ rank: 1 }), canonicalRow({ rank: 2 })],
+    }),
+    /kennel IDs must be unique/
+  );
+  assert.deepEqual(publicationFixture.entries(), beforeFailedCalculation, "duplicate kennels leave the publication intact");
+
   publicationFixture.setFailCreateMany(true);
   await assert.rejects(
     () =>
@@ -537,7 +587,7 @@ async function main() {
     stateClient: initialRefreshFixture.client as never,
     calculateLeaderboard: async (args) => {
       initialRefreshCalculations += 1;
-      assert.deepEqual(args, { take: 10 });
+      assert.deepEqual(args, { includeAll: true });
       return [canonicalRow()];
     },
     currentEpoch: () => 9001,

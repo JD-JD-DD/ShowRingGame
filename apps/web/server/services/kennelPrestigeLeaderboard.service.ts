@@ -56,6 +56,7 @@ export function assertValidKennelPrestigeLeaderboardEntries(
   entries: KennelPrestigeLeaderboardEntryInput[]
 ): void {
   const keys = new Set<string>();
+  const overallKennels = new Set<string>();
 
   for (const entry of entries) {
     if (!Number.isInteger(entry.rank) || entry.rank < 1) {
@@ -64,6 +65,12 @@ export function assertValidKennelPrestigeLeaderboardEntries(
 
     if (entry.scope === "OVERALL" && entry.breedCode2 !== null) {
       throw new Error("Overall leaderboard entries cannot declare a breed.");
+    }
+    if (entry.scope === "OVERALL") {
+      if (overallKennels.has(entry.kennelId)) {
+        throw new Error("Overall leaderboard kennel IDs must be unique.");
+      }
+      overallKennels.add(entry.kennelId);
     }
 
     if (entry.scope === "BREED" && !entry.breedCode2) {
@@ -100,8 +107,10 @@ export async function listCurrentKennelPrestigeLeaderboardEntries(args: {
       leaderboardStateId: CURRENT_KENNEL_PRESTIGE_LEADERBOARD_ID,
       scope: args.scope,
       breedCode2: args.scope === "BREED" ? args.breedCode2 : null,
+      ...(args.scope === "OVERALL" ? { prestigeScore: { gte: 1 } } : {}),
     },
     orderBy: { rank: "asc" },
+    ...(args.scope === "OVERALL" ? { take: 10 } : {}),
   });
 }
 
@@ -171,9 +180,9 @@ export async function replaceCurrentKennelPrestigeLeaderboard(args: {
 }
 
 /**
- * Calculates and publishes the current Overall Top Ten as one replacement
- * publication. This is intentionally callable by a future scheduled worker;
- * it does not schedule itself or serve player requests.
+ * Calculates and publishes all eligible Overall kennels as one replacement
+ * publication. The scheduled refresh calls this; it does not schedule itself
+ * or serve player requests.
  */
 export async function publishCurrentOverallKennelPrestigeLeaderboard(
   args: {
@@ -181,6 +190,7 @@ export async function publishCurrentOverallKennelPrestigeLeaderboard(
     calculateLeaderboard?: (args: {
       take?: number;
       breedCode2?: string | null;
+      includeAll?: boolean;
     }) => Promise<KennelPrestigeLeaderboardRow[]>;
     currentEpoch?: () => number;
     now?: () => Date;
@@ -191,7 +201,7 @@ export async function publishCurrentOverallKennelPrestigeLeaderboard(
   } = {}
 ) {
   const rows = await (args.calculateLeaderboard ?? getKennelPrestigeLeaderboard)(
-    { take: 10 }
+    { includeAll: true }
   );
   const calculatedAt = (args.now ?? (() => new Date()))();
 
@@ -300,6 +310,7 @@ export async function refreshDueOverallKennelPrestigeLeaderboard(
     calculateLeaderboard?: (args: {
       take?: number;
       breedCode2?: string | null;
+      includeAll?: boolean;
     }) => Promise<KennelPrestigeLeaderboardRow[]>;
     currentEpoch?: () => number;
     now?: () => Date;

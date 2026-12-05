@@ -989,10 +989,31 @@ export async function getKennelPrestigeSummaries(
   return summaries;
 }
 
+export function rankKennelPrestigeRows(
+  rows: Array<{ kennel: KennelMeta; prestige: KennelPrestigeSummary }>,
+  options: { includeAll?: boolean; take?: number } = {}
+): KennelPrestigeLeaderboardRow[] {
+  return rows
+    .filter((row) => options.includeAll || row.prestige.score >= 1)
+    .sort(
+      (a, b) =>
+        b.prestige.score - a.prestige.score ||
+        b.prestige.categories.breeding - a.prestige.categories.breeding ||
+        b.prestige.categories.show - a.prestige.categories.show ||
+        a.kennel.name.localeCompare(b.kennel.name)
+    )
+    .slice(0, options.includeAll ? undefined : options.take ?? 10)
+    .map((row, index) => ({ ...row, rank: index + 1 }));
+}
+
 export async function getKennelPrestigeLeaderboard(args: {
   breedCode2?: string | null;
   take?: number;
+  includeAll?: boolean;
 } = {}): Promise<KennelPrestigeLeaderboardRow[]> {
+  if (args.includeAll && args.breedCode2?.trim()) {
+    throw new Error("Complete publication is only supported for overall prestige.");
+  }
   const take = args.take ?? 10;
   const perf = createPerfTimer({ route: "service:kennelPrestige.leaderboard" });
   const { currentYear, kennelMetaById, summariesByKennelId, performance } =
@@ -1020,28 +1041,16 @@ export async function getKennelPrestigeLeaderboard(args: {
         kennel: KennelMeta;
         prestige: KennelPrestigeSummary;
       } => Boolean(row)
-    )
-    .filter((row) => row.prestige.score >= 1);
+    );
 
-    return rows
-      .sort(
-        (a, b) =>
-          b.prestige.score - a.prestige.score ||
-          b.prestige.categories.breeding - a.prestige.categories.breeding ||
-          b.prestige.categories.show - a.prestige.categories.show ||
-          a.kennel.name.localeCompare(b.kennel.name)
-      )
-      .slice(0, take)
-      .map((row, index) => ({
-        ...row,
-        rank: index + 1,
-      }));
+    return rankKennelPrestigeRows(rows, { includeAll: args.includeAll, take });
   });
 
   perf.log({
     operation: "leaderboard",
     breedFilterApplied: Boolean(args.breedCode2?.trim()),
-    requestedTake: take,
+    requestedTake: args.includeAll ? null : take,
+    includeAll: Boolean(args.includeAll),
     returnedLeaderboardRowCount: leaderboard.length,
     ...performance,
   });
