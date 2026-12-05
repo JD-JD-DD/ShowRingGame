@@ -821,7 +821,7 @@ async function getAlreadyPublishedBlockResult(
     async (tx) => ({
       judgingBlockId: block.id,
       showDayId: block.showDayId,
-      status: ShowJudgingBlockStatus.RESULTS_PUBLISHED,
+      status: block.status,
       alreadyPublished: true,
       eligibleEntryCount: block.showEntries.filter(
         (entry) => entry.entryStatus === "JUDGED"
@@ -871,7 +871,7 @@ async function maybePublishShowDay(args: {
     select: { clusterId: true, status: true },
   });
 
-  if (!showDay || showDay.status === "CANCELLED") {
+  if (!showDay || showDay.status === "CANCELLED" || showDay.status === "RESULTS_PUBLISHED") {
     return;
   }
 
@@ -913,14 +913,14 @@ export async function judgeShowBlock(args: {
   const { judgingBlockId, currentEpoch } = args;
   const initialBlock = await db.showJudgingBlock.findUnique({
     where: { id: judgingBlockId },
-    select: { status: true },
+    select: { status: true, showDay: { select: { status: true } } },
   });
 
   if (!initialBlock) {
     throw new Error("Show judging block not found.");
   }
 
-  if (initialBlock.status === "RESULTS_PUBLISHED") {
+  if (initialBlock.status === "RESULTS_PUBLISHED" || initialBlock.showDay.status === "RESULTS_PUBLISHED") {
     const publishedBlock = await db.showJudgingBlock.findUnique({
       where: { id: judgingBlockId },
       ...showBlockForJudgingArgs,
@@ -1400,6 +1400,10 @@ export async function judgeShowDay(args: {
     throw new Error("Show day not found.");
   }
 
+  if (showDay.status === "RESULTS_PUBLISHED" && showDay.judgingBlocks.length === 0) {
+    return { showDayId, status: showDay.status, blocks: [] };
+  }
+
   if (showDay.judgingBlocks.length === 0) {
     throw new Error("Show day has no judging blocks.");
   }
@@ -1525,6 +1529,18 @@ export async function judgeShowDayBreed(args: {
   breedCode2: string;
   currentEpoch: number;
 }): Promise<JudgeShowBlockDto> {
+  const showDay = await db.showDay.findUnique({
+    where: { id: args.showDayId },
+    select: { status: true },
+  });
+  if (showDay?.status === "RESULTS_PUBLISHED") {
+    const block = await db.showJudgingBlock.findFirst({
+      where: { showDayId: args.showDayId, breedCode2: args.breedCode2.trim().toUpperCase() },
+      ...showBlockForJudgingArgs,
+    });
+    if (!block) throw new Error("No judging block exists for this breed on this finalized show day.");
+    return getAlreadyPublishedBlockResult(block);
+  }
   const judgingBlockId = await ensureShowDayBreedBlock({
     showDayId: args.showDayId,
     breedCode2: args.breedCode2.trim().toUpperCase(),
@@ -2267,6 +2283,7 @@ export async function publishReadyShowDayResults(args: {
   }
 
   if (
+    showDay.status === "RESULTS_PUBLISHED" ||
     showDay.status === "CANCELLED" ||
     showDay.cluster.status === "CANCELLED" ||
     args.currentEpoch < showDay.scheduledEpoch
@@ -2335,6 +2352,20 @@ export async function finalizeReadyShowDayResults(args: {
 
   if (!showDay) {
     throw new Error("Show day not found.");
+  }
+
+  if (showDay.status === "RESULTS_PUBLISHED") {
+    return {
+      showDayId: args.showDayId,
+      readyToFinalize: true,
+      groupAwardsCreated: 0,
+      bestInShowAwardsCreated: 0,
+      finalsTitleProgress: { dogsRecalculated: 0, pointAwardCount: 0 },
+      grandChampionProcessing: skippedGrandChampionProcessing({
+        showDayId: args.showDayId,
+        skippedReason: "show day already published",
+      }),
+    };
   }
 
   if (
