@@ -1,13 +1,18 @@
 import assert from "node:assert/strict";
+import { spawnSync } from "node:child_process";
+import { resolve } from "node:path";
 
-import { LedgerTransactionType, ShowEntryStatus } from "@prisma/client";
+import { LedgerTransactionType, ShowEntryStatus, type PrismaClient } from "@prisma/client";
 
 import {
   buildYear13RegularShowRepairPlan,
+  executeYear13RegularShowRepair,
   getExecuteAuthorizationBlockers,
+  getYear13RegularShowRepairPlan,
   prepareCorrectedReplacementClusterCreateRows,
   prepareYear13RepairRefundWrites,
   type Year13RepairClusterInput,
+  YEAR_13_REPAIR_RETIRED_MESSAGE,
 } from "../server/services/year13RegularShowRepair.service";
 import {
   getYear13CorrectedRegularShowClusterId,
@@ -394,7 +399,7 @@ assert.deepEqual(
     executeSecret: "a",
     jobSecret: "a",
   }),
-  ["Execute mode requires --confirm=YEAR_13_REPAIR_EXECUTE."]
+  [YEAR_13_REPAIR_RETIRED_MESSAGE]
 );
 assert.deepEqual(
   getExecuteAuthorizationBlockers({
@@ -403,8 +408,36 @@ assert.deepEqual(
     executeSecret: "a",
     jobSecret: "b",
   }),
-  ["YEAR_13_REPAIR_EXECUTE_SECRET does not match job secret."]
+  [YEAR_13_REPAIR_RETIRED_MESSAGE]
 );
+
+assert.deepEqual(getExecuteAuthorizationBlockers({ mode: "dry-run" }), []);
+async function testRetirement() {
+  let reads = 0;
+  const readOnlyClient = {
+    showCluster: { findMany: async () => { reads += 1; return []; } },
+  } as unknown as PrismaClient;
+  const inspection = await getYear13RegularShowRepairPlan(readOnlyClient);
+  assert.equal(reads, 2, "inspection still reads both cluster sets");
+  assert.equal(inspection.executeWouldBeAllowed, false);
+  assert.ok(inspection.blockers.includes(YEAR_13_REPAIR_RETIRED_MESSAGE));
+  await assert.rejects(
+    executeYear13RegularShowRepair({
+      confirmation: "YEAR_13_REPAIR_EXECUTE",
+      executeSecret: "matching-secret",
+      jobSecret: "matching-secret",
+    }),
+    /retired under the historical permanence contract/
+  );
+  const cliPath = resolve(__dirname, "repairYear13RegularShows.ts");
+  const cli = spawnSync(process.execPath, ["--import", "tsx", cliPath, "--mode=execute", "--confirm=YEAR_13_REPAIR_EXECUTE"], {
+    encoding: "utf8",
+    env: { ...process.env, DATABASE_URL: "postgresql://invalid:invalid@127.0.0.1:1/invalid", YEAR_13_REPAIR_EXECUTE_SECRET: "same", SHOWRING_JOBS_SECRET: "same" },
+  });
+  assert.equal(cli.status, 1);
+  assert.ok(cli.stderr.includes(YEAR_13_REPAIR_RETIRED_MESSAGE));
+  console.log("Year 13 regular-show repair checks passed.");
+}
 
 assert.throws(() => {
   validateAnnualShowScheduleRows(
@@ -415,4 +448,4 @@ assert.throws(() => {
   );
 }, /Invalid annual show schedule CSV/);
 
-console.log("Year 13 regular-show repair checks passed.");
+void testRetirement();

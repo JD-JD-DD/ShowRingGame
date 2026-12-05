@@ -7,17 +7,14 @@ import {
   ShowClusterStatus,
   ShowDayStatus,
   ShowEntryStatus,
-  ShowJudgingBlockStatus,
   type PrismaClient,
 } from "@prisma/client";
 import { SHOW_WEEK_HOURS, SHOW_YEAR_HOURS } from "@showring/rules";
 
 import { db } from "../../lib/db";
-import { getCurrentEpoch } from "../../lib/gameClock";
 import {
   getYear13CorrectedRegularShowClusterId,
   isYear13RegularShowPaused,
-  isLegacyYear13RegularShowClusterId,
 } from "./showScheduleMigration.service";
 import {
   parseAnnualShowScheduleCsv,
@@ -26,7 +23,6 @@ import {
 } from "../../../../packages/rules/src/showScheduleCsv";
 
 const YEAR_13 = 13;
-const EXECUTE_CONFIRMATION = "YEAR_13_REPAIR_EXECUTE";
 const ENTRY_REPAIR_STATUS: ShowEntryStatus = ShowEntryStatus.INELIGIBLE;
 const REFUND_MEMO_PREFIX = "Year 13 schedule correction refund";
 const ALLOWED_REFUND_SOURCE_TYPES = new Set<LedgerTransactionType>([
@@ -852,38 +848,6 @@ export function prepareCorrectedReplacementClusterCreateRows(args: {
   return { clusterRows, showDayRows };
 }
 
-async function createCorrectedReplacementClusters(args: {
-  client: Prisma.TransactionClient;
-  targetRows: AnnualShowScheduleRow[];
-  existingCorrectedReplacementClusterIds: Set<string>;
-}): Promise<number> {
-  const judges = await args.client.judge.findMany({
-    where: { isActive: true },
-    orderBy: [{ judgeCode: "asc" }, { name: "asc" }],
-    select: { id: true },
-  });
-  const { clusterRows, showDayRows } = prepareCorrectedReplacementClusterCreateRows({
-    targetRows: args.targetRows,
-    existingCorrectedReplacementClusterIds: args.existingCorrectedReplacementClusterIds,
-    judgeIds: judges.map((judge) => judge.id),
-  });
-
-  if (clusterRows.length === 0) {
-    return 0;
-  }
-
-  const createdClusters = await args.client.showCluster.createMany({
-    data: clusterRows,
-  });
-
-  if (showDayRows.length > 0) {
-    await args.client.showDay.createMany({
-      data: showDayRows,
-    });
-  }
-
-  return createdClusters.count;
-}
 
 export async function getYear13RegularShowRepairPlan(
   client: DbClient = db
@@ -894,7 +858,7 @@ export async function getYear13RegularShowRepairPlan(
     getExistingCorrectedReplacementClusterIds(client),
   ]);
 
-  return buildYear13RegularShowRepairPlan({
+  const plan = buildYear13RegularShowRepairPlan({
     targetRows: schedule.regularRows,
     reservedRows: schedule.reservedRows,
     clusters,
@@ -904,7 +868,15 @@ export async function getYear13RegularShowRepairPlan(
       year: YEAR_13,
     }),
   });
+  return {
+    ...plan,
+    blockers: [...plan.blockers, YEAR_13_REPAIR_RETIRED_MESSAGE],
+    executeWouldBeAllowed: false,
+  };
 }
+
+export const YEAR_13_REPAIR_RETIRED_MESSAGE =
+  "Year 13 historical repair execution has been retired under the historical permanence contract; historical modification is not permitted.";
 
 export function getExecuteAuthorizationBlockers(args: {
   mode: "dry-run" | "execute";
@@ -912,191 +884,15 @@ export function getExecuteAuthorizationBlockers(args: {
   executeSecret?: string;
   jobSecret?: string;
 }): string[] {
-  if (args.mode !== "execute") {
-    return [];
-  }
-
-  const blockers: string[] = [];
-
-  if (args.confirmation !== EXECUTE_CONFIRMATION) {
-    blockers.push(`Execute mode requires --confirm=${EXECUTE_CONFIRMATION}.`);
-  }
-
-  if (!args.jobSecret) {
-    blockers.push("SHOWRING_JOBS_SECRET is required for execute mode.");
-  }
-
-  if (!args.executeSecret) {
-    blockers.push("YEAR_13_REPAIR_EXECUTE_SECRET is required for execute mode.");
-  }
-
-  if (
-    args.jobSecret &&
-    args.executeSecret &&
-    args.jobSecret !== args.executeSecret
-  ) {
-    blockers.push("YEAR_13_REPAIR_EXECUTE_SECRET does not match job secret.");
-  }
-
-  return blockers;
+  return args.mode === "execute" ? [YEAR_13_REPAIR_RETIRED_MESSAGE] : [];
 }
 
-export async function executeYear13RegularShowRepair(args: {
+/** Retained as a fail-closed compatibility entry point for existing callers. */
+export async function executeYear13RegularShowRepair(_args: {
   confirmation?: string;
   executeSecret?: string;
   jobSecret?: string;
-}): Promise<{
-  plan: Year13RepairPlan;
-  refundedAmount: number;
-  archivedClusterCount: number;
-  createdReplacementClusterCount: number;
-}> {
-  const authBlockers = getExecuteAuthorizationBlockers({
-    mode: "execute",
-    confirmation: args.confirmation,
-    executeSecret: args.executeSecret,
-    jobSecret: args.jobSecret,
-  });
-
-  if (authBlockers.length > 0) {
-    throw new Error(authBlockers.join(" "));
-  }
-
-  return db.$transaction(async (tx) => {
-    const schedule = loadValidatedTargetSchedule();
-    const existingCorrectedReplacementClusterIds =
-      await getExistingCorrectedReplacementClusterIds(tx);
-    const clusters = await getRepairClusters(tx);
-    const plan = buildYear13RegularShowRepairPlan({
-      targetRows: schedule.regularRows,
-      reservedRows: schedule.reservedRows,
-      clusters,
-      existingCorrectedReplacementClusterIds,
-      pauseActive: isYear13RegularShowPaused({
-        id: "generated-year-13-week-1-slot-1",
-        year: YEAR_13,
-      }),
-    });
-
-    if (!plan.executeWouldBeAllowed) {
-      throw new Error(`Execute blocked: ${plan.blockers.join(" ")}`);
-    }
-
-    if (
-      clusters.some((cluster) => !isLegacyYear13RegularShowClusterId(cluster.id))
-    ) {
-      throw new Error("Execute target contains a non-legacy Year 13 cluster.");
-    }
-
-    const entryIds = clusters.flatMap((cluster) =>
-      cluster.showDays.flatMap((showDay) =>
-        showDay.showEntries
-          .filter((entry) => entry.entryStatus === ShowEntryStatus.ENTERED)
-          .map((entry) => entry.id)
-      )
-    );
-    const weekendPlanIds = clusters.flatMap((cluster) =>
-      cluster.primaryWeekendPlans.map((plan) => plan.id)
-    );
-    const debitLedgers: RefundSourceLedger[] = clusters.flatMap((cluster) =>
-      cluster.ledgerTransactions
-        .filter(
-          (transaction) =>
-            transaction.amount < 0 &&
-            ALLOWED_REFUND_SOURCE_TYPES.has(transaction.transactionType)
-        )
-        .map((transaction) => ({
-          ...transaction,
-          showClusterId: cluster.id,
-        }))
-    ).sort(
-      (a, b) =>
-        a.kennelId.localeCompare(b.kennelId) ||
-        a.occurredAtEpoch - b.occurredAtEpoch ||
-        a.id.localeCompare(b.id)
-    );
-
-    const currentEpoch = getCurrentEpoch();
-    const kennelIds = [...new Set(debitLedgers.map((ledger) => ledger.kennelId))];
-    const kennels = await tx.kennel.findMany({
-      where: { id: { in: kennelIds } },
-      select: { id: true, balance: true },
-    });
-    const refundWrites = prepareYear13RepairRefundWrites({
-      debitLedgers,
-      kennelBalances: new Map(
-        kennels.map((kennel) => [kennel.id, kennel.balance])
-      ),
-      currentEpoch,
-    });
-
-    if (refundWrites.ledgerRows.length > 0) {
-      await tx.ledgerTransaction.createMany({
-        data: refundWrites.ledgerRows,
-      });
-    }
-
-    for (const update of refundWrites.balanceUpdates) {
-      await tx.kennel.update({
-        where: { id: update.kennelId },
-        data: { balance: update.balance },
-      });
-    }
-
-    if (entryIds.length > 0) {
-      await tx.showEntry.updateMany({
-        where: { id: { in: entryIds }, entryStatus: ShowEntryStatus.ENTERED },
-        data: { entryStatus: ENTRY_REPAIR_STATUS },
-      });
-    }
-
-    if (weekendPlanIds.length > 0) {
-      await tx.kennelShowWeekendPlan.deleteMany({
-        where: { id: { in: weekendPlanIds } },
-      });
-    }
-
-    const oldClusterIds = clusters.map((cluster) => cluster.id);
-    const oldShowDayIds = clusters.flatMap((cluster) =>
-      cluster.showDays.map((showDay) => showDay.id)
-    );
-
-    if (oldShowDayIds.length > 0) {
-      await tx.showJudgingBlock.updateMany({
-        where: { showDayId: { in: oldShowDayIds } },
-        data: { status: ShowJudgingBlockStatus.CANCELLED },
-      });
-      await tx.showDay.updateMany({
-        where: { id: { in: oldShowDayIds } },
-        data: { status: ShowDayStatus.CANCELLED },
-      });
-    }
-
-    let archivedClusterCount = 0;
-
-    if (oldClusterIds.length > 0) {
-      const update = await tx.showCluster.updateMany({
-        where: { id: { in: oldClusterIds } },
-        data: { status: ShowClusterStatus.CANCELLED },
-      });
-      archivedClusterCount = update.count;
-    }
-
-    const createdReplacementClusterCount =
-      await createCorrectedReplacementClusters({
-        client: tx,
-        targetRows: schedule.regularRows,
-        existingCorrectedReplacementClusterIds,
-      });
-
-    return {
-      plan,
-      refundedAmount: refundWrites.refundedAmount,
-      archivedClusterCount,
-      createdReplacementClusterCount,
-    };
-  }, {
-    maxWait: 10_000,
-    timeout: 60_000,
-  });
+}): Promise<never> {
+  void _args;
+  throw new Error(YEAR_13_REPAIR_RETIRED_MESSAGE);
 }

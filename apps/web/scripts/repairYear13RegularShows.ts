@@ -1,5 +1,4 @@
 import {
-  executeYear13RegularShowRepair,
   getExecuteAuthorizationBlockers,
   getYear13RegularShowRepairPlan,
 } from "../server/services/year13RegularShowRepair.service";
@@ -31,6 +30,7 @@ function summarizePlan(plan: Awaited<ReturnType<typeof getYear13RegularShowRepai
     refundByKennel: plan.refundByKennel,
     repairActions: plan.repairActions,
     blockers: plan.blockers,
+    executionRetired: true,
     executeWouldBeAllowed: plan.executeWouldBeAllowed,
     clustersRecommendedForArchiveBeforeReplacement: plan.clusters.map((cluster) => ({
       id: cluster.id,
@@ -58,27 +58,7 @@ async function main() {
       throw new Error(authBlockers.join(" "));
     }
 
-    const result = await executeYear13RegularShowRepair({
-      confirmation: argValue("confirm"),
-      executeSecret: process.env.YEAR_13_REPAIR_EXECUTE_SECRET,
-      jobSecret: process.env.SHOWRING_JOBS_SECRET,
-    });
-
-    console.log(
-      JSON.stringify(
-        {
-          mode,
-          executed: true,
-          refundedAmount: result.refundedAmount,
-          archivedClusterCount: result.archivedClusterCount,
-          createdReplacementClusterCount: result.createdReplacementClusterCount,
-          plan: summarizePlan(result.plan),
-        },
-        null,
-        2
-      )
-    );
-    return;
+    throw new Error("Year 13 historical repair execution is retired.");
   }
 
   const plan = await getYear13RegularShowRepairPlan();
