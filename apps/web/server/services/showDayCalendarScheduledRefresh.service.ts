@@ -13,7 +13,7 @@ const candidateSelect = Prisma.validator<Prisma.ShowDaySelect>()({
 type Candidate = Prisma.ShowDayGetPayload<{ select: typeof candidateSelect }>;
 type Client = Pick<PrismaClient, "showDay" | "$queryRaw">;
 
-export function calendarSummaryMaxAgeMs(day: Candidate, currentEpoch: number): number {
+export function calendarSummaryMaxAgeMs(day: Pick<Candidate, "status" | "scheduledEpoch" | "cluster">, currentEpoch: number): number {
   if (day.status === "RESULTS_PUBLISHED") return 24 * 60 * MINUTE;
   if (day.status === "CANCELLED") return 60 * MINUTE;
   if (day.status === "JUDGING") return MINUTE;

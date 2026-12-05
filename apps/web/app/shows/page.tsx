@@ -16,6 +16,7 @@ import {
 import type { ShowDisplayStatus } from "@/server/services/showAvailability.service";
 import { getClubStewardingClaimedClusterIds } from "@/server/services/kennelService.service";
 import { getRepresentedShowClusterIds } from "@/server/services/showCalendarBadge.service";
+import { getHybridCalendarCounts } from "@/server/services/showCalendarHybridCounts.service";
 import { visibleShowResultWhere } from "@/server/services/showResultsVisibility";
 import {
   getShowDistrictRegionName,
@@ -128,32 +129,6 @@ function getCurrentCalendarPosition(currentEpoch: number): {
   };
 }
 
-function clusterResultCount(cluster: {
-  showDays: Array<{
-    _count: {
-      showResults: number;
-    };
-  }>;
-}): number {
-  return cluster.showDays.reduce(
-    (total, day) => total + day._count.showResults,
-    0
-  );
-}
-
-function clusterEntryCount(cluster: {
-  showDays: Array<{
-    _count: {
-      showEntries: number;
-    };
-  }>;
-}): number {
-  return cluster.showDays.reduce(
-    (total, day) => total + day._count.showEntries,
-    0
-  );
-}
-
 export default async function ShowsPage({
   searchParams,
 }: {
@@ -177,6 +152,7 @@ export default async function ShowsPage({
     representedBadgeQueryMs: 0,
     stewardingBadgeQueryMs: 0,
     resultAvailabilityQueryMs: 0,
+    entryAvailabilityQueryMs: 0,
   };
   const runPhase = async <T,>(
     phaseName: keyof typeof phaseDurationsMs,
@@ -194,6 +170,7 @@ export default async function ShowsPage({
     ? `?dogIds=${encodeURIComponent(selectedDogIdsQuery)}`
     : "";
   const currentEpoch = getCurrentEpoch();
+  const summaryReadEnabled = process.env.SHOW_CALENDAR_SUMMARY_READ_ENABLED === "true";
   const currentCalendarPosition = getCurrentCalendarPosition(currentEpoch);
   const calendarDisplayStartEpoch =
     (currentCalendarPosition.year - 1) * SHOW_YEAR_HOURS;
@@ -226,7 +203,7 @@ export default async function ShowsPage({
           showDays: {
             orderBy: [{ dayIndex: "asc" }],
             include: {
-              _count: {
+              _count: !summaryReadEnabled && {
                 select: {
                   showEntries: {
                     where: {
@@ -246,13 +223,28 @@ export default async function ShowsPage({
   ).filter((cluster) => !isArchivedYear13LegacyRepairCluster(cluster));
   const displayedClusterIds = clusters.map((cluster) => cluster.id);
   const displayedShowDayIds = clusters.flatMap((cluster) => cluster.showDays.map((day) => day.id));
+  const hybrid = summaryReadEnabled ? await getHybridCalendarCounts({
+    client: db, currentEpoch,
+    days: clusters.flatMap((cluster) => cluster.showDays.map((day) => ({ ...day, cluster }))),
+  }) : null;
+  const countsByDay = hybrid?.counts ?? new Map(clusters.flatMap((cluster) => cluster.showDays.map((day) => [day.id, day._count] as const)));
+  const countForDay = (id: string) => {
+    const counts = countsByDay.get(id);
+    if (!counts) throw new Error("Missing displayed ShowDay calendar counts.");
+    return counts;
+  };
+  const clusterEntryCount = (cluster: { showDays: { id: string }[] }) => cluster.showDays.reduce((total, day) => total + countForDay(day.id).showEntries, 0);
+  const clusterResultCount = (cluster: { showDays: { id: string }[] }) => cluster.showDays.reduce((total, day) => total + countForDay(day.id).showResults, 0);
+  const entryAvailability = summaryReadEnabled && displayedShowDayIds.length
+    ? runPhase("entryAvailabilityQueryMs", () => db.showDay.findMany({ where: { id: { in: displayedShowDayIds }, showEntries: { some: { entryStatus: { in: ["ENTERED", "JUDGED"] } } } }, select: { id: true } }))
+    : Promise.resolve([]);
   const resultAvailability = runPhase("resultAvailabilityQueryMs", () => displayedShowDayIds.length
     ? db.showDay.findMany({
         where: { id: { in: displayedShowDayIds }, showResults: { some: visibleShowResultWhere } },
         select: { id: true },
       })
     : Promise.resolve([]));
-  const [badgeSets, availableResultDays] = await Promise.all([runPhase(
+  const [badgeSets, availableResultDays, availableEntryDays] = await Promise.all([runPhase(
     "badgeQueryMs",
     () =>
       currentKennel
@@ -268,9 +260,10 @@ export default async function ShowsPage({
             })),
           ])
         : Promise.resolve([new Set<string>(), new Set<string>()])
-  ), resultAvailability]);
+  ), resultAvailability, entryAvailability]);
   const [enteredClusterIds, stewardedClusterIds] = badgeSets;
   const visibleResultDayIds = new Set(availableResultDays.map((day) => day.id));
+  const entryDayIds = new Set(availableEntryDays.map((day) => day.id));
   const totalMs = Date.now() - pageStartedAtMs;
 
   console.info("shows page timing", {
@@ -299,6 +292,9 @@ export default async function ShowsPage({
     representedBadgeQueryMs: phaseDurationsMs.representedBadgeQueryMs,
     stewardingBadgeQueryMs: phaseDurationsMs.stewardingBadgeQueryMs,
     resultAvailabilityQueryMs: phaseDurationsMs.resultAvailabilityQueryMs,
+    entryAvailabilityQueryMs: phaseDurationsMs.entryAvailabilityQueryMs,
+    summaryReadEnabled,
+    ...(hybrid?.metrics ?? { summaryHits: 0, liveFallbackDays: 0, missingSummaries: 0, expiredSummaries: 0, invalidSummaries: 0, visibilityFallbackDays: 0, summaryRetrievalMs: 0, liveFallbackQueryMs: 0, summaryRetrievalFailed: false }),
     payloadSizeBytes: estimateJsonSizeBytes(clusters),
     totalMs,
   });
@@ -309,7 +305,7 @@ export default async function ShowsPage({
       const display = getShowCalendarDisplay({
         cluster, currentEpoch, showDetailQuery,
         current: {
-          hasEntries: cluster.showDays.some((day) => day._count.showEntries > 0),
+          hasEntries: cluster.showDays.some((day) => summaryReadEnabled ? entryDayIds.has(day.id) : countForDay(day.id).showEntries > 0),
           hasResults: cluster.showDays.some((day) => visibleResultDayIds.has(day.id)),
         },
         informational: { entryCount, resultCount },
