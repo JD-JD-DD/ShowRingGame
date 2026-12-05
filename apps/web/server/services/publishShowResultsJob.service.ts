@@ -13,6 +13,7 @@ import {
 } from "@/server/services/judging.service";
 import { Prisma } from "@prisma/client";
 import { SHOW_YEAR_HOURS } from "@showring/rules";
+import { safelyRunScheduledCalendarCountRefresh } from "@/server/services/showDayCalendarScheduledRefresh.service";
 
 export const DEFAULT_BLOCK_BATCH_SIZE = 2;
 export const MAX_BLOCK_BATCH_SIZE = 12;
@@ -524,6 +525,25 @@ export async function runPublishShowResultsJob(args: {
         )
       )
     : null;
+  // Derived counts are best-effort and run only after canonical work. Leave a
+  // margin for the existing job budget; no summary failure changes job success.
+  if (process.env.SHOW_CALENDAR_SUMMARY_REFRESH_ENABLED === "true") {
+    const refreshDeadlineMs = Math.min(Date.now() + 5_000, jobStartedAtMs + (maxRuntimeMs ?? 110_000) - 15_000);
+    if (Date.now() < refreshDeadlineMs) {
+      const calendarRefresh = await safelyRunScheduledCalendarCountRefresh({
+          client: db, currentEpoch, deadlineMs: refreshDeadlineMs,
+          affectedDayIds: [
+            ...emptyClosed.closedShowDayIds,
+            ...processedBlocks.filter((block) => !block.result.alreadyPublished).map((block) => block.showDayId),
+            ...finalized.filter((day) => day.result.readyToFinalize && day.result.grandChampionProcessing.status === "EXECUTED").map((day) => day.showDayId),
+          ],
+      });
+      if (calendarRefresh.result) console.info("show calendar summary refresh", { trigger, ...calendarRefresh.result });
+      else console.error("show calendar summary refresh failed", { trigger, failures: 1, elapsedMs: calendarRefresh.elapsedMs, errorName: calendarRefresh.errorName });
+    } else {
+      console.info("show calendar summary refresh", { trigger, skipped: "runtime_budget" });
+    }
+  }
   const jobDurationMs = Date.now() - jobStartedAtMs;
   const blockFailureCount = errors.filter((error) => "judgingBlockId" in error)
     .length;

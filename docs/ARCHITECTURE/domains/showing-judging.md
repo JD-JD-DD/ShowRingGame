@@ -37,7 +37,7 @@ Entry-time and judging-time checks are intentional variants: eligibility may cha
 
 Cluster identity, entries, captured context, published results, and awards are historical facts. Never rebuild or rerate published results because later rules, breed groups, ownership, or title state changes.
 
-`ShowDayCalendarCountSummary` is replaceable, non-authoritative derived presentation data. `refreshShowDayCalendarCountSummary` calculates one requested day's qualifying entry and result counts in a single PostgreSQL statement and publishes only a newer statement timestamp. It requires a standalone Read Committed client; it is not yet called by calendar reads or scheduled jobs, and no summaries are populated by its migration. Missing or stale summaries will require an appropriate live fallback in any future reader. See [ARCH-DEBT-008](../architecture-debt-register.md#arch-debt-008--finalized-show-publication-integrity-and-read-scale).
+`ShowDayCalendarCountSummary` is replaceable, non-authoritative derived presentation data. `refreshShowDayCalendarCountSummary` calculates one requested day's qualifying entry and result counts in a single PostgreSQL statement and publishes only a newer statement timestamp. It requires a standalone Read Committed client. The publish-results job can run a bounded, best-effort refresh only behind an opt-in flag that defaults off; the calendar reader does not yet consume summaries, and the migration does not populate them. Missing or stale summaries will require an appropriate live fallback in any future reader. See [ARCH-DEBT-008](../architecture-debt-register.md#arch-debt-008--finalized-show-publication-integrity-and-read-scale).
 
 ## ShowDay Transaction Coordination
 
