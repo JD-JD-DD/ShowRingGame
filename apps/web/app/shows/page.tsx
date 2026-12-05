@@ -16,6 +16,7 @@ import {
 import type { ShowDisplayStatus } from "@/server/services/showAvailability.service";
 import { getClubStewardingClaimedClusterIds } from "@/server/services/kennelService.service";
 import { getRepresentedShowClusterIds } from "@/server/services/showCalendarBadge.service";
+import { visibleShowResultWhere } from "@/server/services/showResultsVisibility";
 import {
   getShowDistrictRegionName,
   SHOW_INSTANCE_GENERATION_HORIZON_HOURS,
@@ -175,6 +176,7 @@ export default async function ShowsPage({
     badgeQueryMs: 0,
     representedBadgeQueryMs: 0,
     stewardingBadgeQueryMs: 0,
+    resultAvailabilityQueryMs: 0,
   };
   const runPhase = async <T,>(
     phaseName: keyof typeof phaseDurationsMs,
@@ -233,7 +235,7 @@ export default async function ShowsPage({
                       },
                     },
                   },
-                  showResults: true,
+                  showResults: { where: visibleShowResultWhere },
                 },
               },
             },
@@ -243,7 +245,14 @@ export default async function ShowsPage({
     )
   ).filter((cluster) => !isArchivedYear13LegacyRepairCluster(cluster));
   const displayedClusterIds = clusters.map((cluster) => cluster.id);
-  const [enteredClusterIds, stewardedClusterIds] = await runPhase(
+  const displayedShowDayIds = clusters.flatMap((cluster) => cluster.showDays.map((day) => day.id));
+  const resultAvailability = runPhase("resultAvailabilityQueryMs", () => displayedShowDayIds.length
+    ? db.showDay.findMany({
+        where: { id: { in: displayedShowDayIds }, showResults: { some: visibleShowResultWhere } },
+        select: { id: true },
+      })
+    : Promise.resolve([]));
+  const [badgeSets, availableResultDays] = await Promise.all([runPhase(
     "badgeQueryMs",
     () =>
       currentKennel
@@ -259,7 +268,9 @@ export default async function ShowsPage({
             })),
           ])
         : Promise.resolve([new Set<string>(), new Set<string>()])
-  );
+  ), resultAvailability]);
+  const [enteredClusterIds, stewardedClusterIds] = badgeSets;
+  const visibleResultDayIds = new Set(availableResultDays.map((day) => day.id));
   const totalMs = Date.now() - pageStartedAtMs;
 
   console.info("shows page timing", {
@@ -287,6 +298,7 @@ export default async function ShowsPage({
     badgeQueryMs: phaseDurationsMs.badgeQueryMs,
     representedBadgeQueryMs: phaseDurationsMs.representedBadgeQueryMs,
     stewardingBadgeQueryMs: phaseDurationsMs.stewardingBadgeQueryMs,
+    resultAvailabilityQueryMs: phaseDurationsMs.resultAvailabilityQueryMs,
     payloadSizeBytes: estimateJsonSizeBytes(clusters),
     totalMs,
   });
@@ -298,7 +310,7 @@ export default async function ShowsPage({
         cluster, currentEpoch, showDetailQuery,
         current: {
           hasEntries: cluster.showDays.some((day) => day._count.showEntries > 0),
-          hasResults: cluster.showDays.some((day) => day._count.showResults > 0),
+          hasResults: cluster.showDays.some((day) => visibleResultDayIds.has(day.id)),
         },
         informational: { entryCount, resultCount },
       });

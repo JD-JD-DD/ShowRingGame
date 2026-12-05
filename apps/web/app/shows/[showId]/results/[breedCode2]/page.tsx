@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
+import { visibleShowAwardWhere, visibleShowBlockWhere, visibleShowResultWhere } from "@/server/services/showResultsVisibility";
 
 import { db } from "@/lib/db";
 import { formatDogDisplayName } from "@/lib/dogNames";
@@ -356,7 +357,7 @@ export default async function BreedResultsPage({
         orderBy: [{ dayIndex: "asc" }],
         include: {
           judgingBlocks: {
-            where: { breedCode2: normalizedBreedCode },
+            where: { breedCode2: normalizedBreedCode, ...visibleShowBlockWhere },
             orderBy: [
               { startEpoch: "asc" },
               { ringNumber: "asc" },
@@ -368,7 +369,7 @@ export default async function BreedResultsPage({
               _count: {
                 select: {
                   showEntries: true,
-                  showResults: true,
+                  showResults: { where: visibleShowResultWhere },
                 },
               },
               showEntries: {
@@ -387,8 +388,10 @@ export default async function BreedResultsPage({
                   },
                   kennel: { select: { name: true, slug: true, moderationStatus: true } },
                   showResult: {
+                    where: visibleShowResultWhere,
                     include: {
                       showAwards: {
+                        where: visibleShowAwardWhere,
                         select: {
                           awardCode: true,
                           awardGroup: true,
@@ -403,6 +406,7 @@ export default async function BreedResultsPage({
                 },
               },
               showResults: {
+                where: visibleShowResultWhere,
                 orderBy: [{ finalRank: "asc" }, { finalScore: "desc" }],
                 include: {
                   dog: {
@@ -422,6 +426,7 @@ export default async function BreedResultsPage({
                     },
                   },
                   showAwards: {
+                    where: visibleShowAwardWhere,
                     select: {
                       awardCode: true,
                       awardGroup: true,

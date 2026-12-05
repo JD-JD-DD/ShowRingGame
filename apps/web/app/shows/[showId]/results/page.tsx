@@ -5,6 +5,7 @@ import { db } from "@/lib/db";
 import { formatDogDisplayName } from "@/lib/dogNames";
 import { formatShowCalendarLabel } from "@/lib/showCalendarLabels";
 import { getShowDistrictRegionName } from "@showring/rules";
+import { visibleShowBlockWhere, visibleShowResultWhere } from "@/server/services/showResultsVisibility";
 
 function normalizeGroupName(groupName: string | null): string {
   return groupName?.trim() || "Other Breeds";
@@ -67,6 +68,7 @@ export default async function ShowResultsIndexPage({
         orderBy: [{ dayIndex: "asc" }],
         include: {
           judgingBlocks: {
+            where: visibleShowBlockWhere,
             orderBy: [
               { startEpoch: "asc" },
               { ringNumber: "asc" },
@@ -77,14 +79,15 @@ export default async function ShowResultsIndexPage({
               _count: {
                 select: {
                   showEntries: true,
-                  showResults: true,
+                  showResults: { where: visibleShowResultWhere },
                 },
               },
             },
           },
-          _count: { select: { showResults: true } },
+          _count: { select: { showResults: { where: visibleShowResultWhere } } },
           showAwards: {
             where: {
+              showDay: { status: "RESULTS_PUBLISHED" },
               awardGroup: {
                 in: ["GROUP", "BEST_IN_SHOW"],
               },
