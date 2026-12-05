@@ -386,6 +386,7 @@ export async function markDogDeceased(args: {
       dogId,
       entryStatus: "ENTERED",
       showDay: {
+        status: { not: "RESULTS_PUBLISHED" },
         scheduledEpoch: {
           gte: deathEpoch,
         },

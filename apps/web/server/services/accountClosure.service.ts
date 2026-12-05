@@ -111,7 +111,7 @@ export async function closeUserAccountForKennel(args: {
         select: { id: true },
       }),
       tx.showEntry.findMany({
-        where: { dogId: { in: ownedDogIds }, entryStatus: "ENTERED", showResult: null, showDay: { scheduledEpoch: { gte: currentEpoch } } },
+        where: { dogId: { in: ownedDogIds }, entryStatus: "ENTERED", showResult: null, showDay: { scheduledEpoch: { gte: currentEpoch }, status: { not: "RESULTS_PUBLISHED" } } },
         select: { id: true },
       }),
     ]);
@@ -124,7 +124,7 @@ export async function closeUserAccountForKennel(args: {
     }
     if (futureEntries.length > 0) {
       await tx.showEntry.updateMany({
-        where: { id: { in: futureEntries.map((entry) => entry.id) } },
+        where: { id: { in: futureEntries.map((entry) => entry.id) }, dogId: { in: ownedDogIds }, entryStatus: "ENTERED", showResult: null, showDay: { scheduledEpoch: { gte: currentEpoch }, status: { not: "RESULTS_PUBLISHED" } } },
         data: { entryStatus: "INELIGIBLE", absenceReason: null },
       });
     }
