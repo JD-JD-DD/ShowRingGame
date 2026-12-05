@@ -27,6 +27,8 @@ A guardrail protects at least one authority boundary, hidden-data boundary, hist
 
 - `testFinalizerConcurrencySafety.ts` and `testJudgingPublicationClaim.ts` protect durable publication/finalization identity and rerun safety.
 - `testGrandChampionHistoricalImmutability.ts` protects completed show-credit history from normal mutable rewrites.
+- **Required future protection, not yet established:** published-day competition fact and publication immutability; complete day-wide entry reconciliation before publication; concurrent writer/finalizer coordination; retry idempotency; hidden/unpublished boundaries; and historical summary parity. The existing checks above cover only portions of these requirements. See [ARCH-DEBT-008](architecture-debt-register.md#arch-debt-008--finalized-show-publication-integrity-and-read-scale).
+- **Cross-domain requirement, not yet established:** protect completed simulation outcomes and event-time snapshots across domain-specific completion boundaries, including prospective rule changes and accurate derived rebuilds. Identify appropriate tests after the inventory in [ARCH-DEBT-009](architecture-debt-register.md#arch-debt-009--cross-domain-temporal-integrity); do not assume existing show checks cover other domains.
 - `testBulkBrucellosisExecution.ts` protects Health transaction, debit, ledger, and bulk persistence shape.
 - `testSupportPaidThroughExpiration.ts`, `testCommunitySupporterBadgeMap.ts`, and `testCommunityReadPerformance.ts` protect the Support current-state and no-N+1 Community boundary.
 - `testReproductiveEmergencyEligibility.ts` and `testGameTimeFormat.ts` protect the Stage 10 canonical duration consumers.

@@ -4,6 +4,8 @@
 
 This Stage 3 persistence audit records where durable game truth currently lives. It does not define every canonical business-rule helper or decide whether duplicate reads/writes should be consolidated. It distinguishes persistence authority from implementation authority (what production executes), design authority (the Master File), and presentation authority (DTO/UI labels). The Master File remains design authority.
 
+The approved governing [Temporal Integrity and Historical Permanence](../PRODUCT/master-file.md#temporal-integrity-and-historical-permanence) principle applies across simulation domains. Classifications below describe observed storage, not proof that every event boundary or writer enforces that principle; see [ARCH-DEBT-009](architecture-debt-register.md#arch-debt-009--cross-domain-temporal-integrity).
+
 ## 2. Persistence Ownership Standard
 
 ### Persistence authority
@@ -290,6 +292,8 @@ Stores scheduled show identity and state, event entries with entry-time snapshot
 ### Identity / immutable fields
 
 Show IDs and cluster/day/entry uniqueness keys are stable identities. Published result/award field immutability is **UNKNOWN** as a global enforcement claim, but scores, awards, competition counts, judge/profile versions, and published timing are high-risk historical fields.
+
+**Approved target:** finalized day competition facts and publication state are permanently immutable as defined in the Master File, including entries, dispositions and judge assignments. Existing global enforcement is not established. Derived summaries and prepared presentation data are replaceable derived representations, not authority to alter or reinterpret the underlying event. Missing derived information may be backfilled without changing historical facts; see [ARCH-DEBT-008](architecture-debt-register.md#arch-debt-008--finalized-show-publication-integrity-and-read-scale).
 
 ### Stored versus derived state
 
@@ -803,7 +807,7 @@ Breed → Dogs, show records, profiles/background, annual schedules, art campaig
 - Dog COI/title/producer and yearly prestige fields may be persisted caches; synchronization/rebuild authority needs Stage 4 inspection.
 - Health-condition truth may be derived from genetics/rules but is persisted; cache source and invalidation are unresolved.
 - The full balance/ledger reconciliation and append-only guarantees are not established.
-- Published result/award update or correction policy is not established from static inspection.
+- Static inspection has not established global enforcement of the approved permanent finalized-show policy; see ARCH-DEBT-008.
 - Legacy PLAYER_STUD listing/attempt linkage remains historically preserved; current read authority needs focused audit.
 - Support current-subscription resolution cannot be inferred from a status row alone.
 - Some contract, event, and payment retention semantics depend on relation policies and code paths not exhaustively traced.

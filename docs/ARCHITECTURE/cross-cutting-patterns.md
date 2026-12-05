@@ -200,6 +200,10 @@ Avoid exposing genotype/hidden traits, internal judge/RNG data, provider identif
 
 Presentation enrichment must not mutate domain truth or change base collection ranking/order unless the owning gameplay domain says so. Current snapshots remain historical inputs, not display-only substitutes.
 
+### Approved read scalability principles
+
+Freshness does not require repeated calculation. Calculate on change where practical; prepare expensive shared information outside player-facing requests when justified, publish once and serve many, and reuse immutable history. Avoid repeated historical aggregation on navigation and refresh: unrelated accumulated history should not make historical retrieval progressively more expensive. Persist derived summaries or prepared read models and use shared caching when justified by cost. Separate shared information from personalized player information while preserving current-state freshness and hidden-data/publication boundaries. Neither cached data nor derived reads replace authoritative mutation validation. These principles prescribe no universal cache, read service, or read-model implementation; legitimate domain-specific variants remain valid. See [ADR-0008](../ADR/0008-scalable-derived-reads.md).
+
 ### Localization/accessibility implications
 
 Prefer locale-aware `Intl`/shared formatters where an existing helper fits; distinguish game epoch/calendar labels from real `createdAt` timestamps. Keep labels, errors, and status semantic and not color-only. Existing scattered player copy is **INCONSISTENT**.
@@ -276,6 +280,8 @@ Inspect bounded parallelism use before making it a required pattern.
 ### Problem solved
 
 Keeps multi-record changes coherent and preserves event-time context needed after current state/rules change.
+
+The governing [Temporal Integrity and Historical Permanence](../PRODUCT/master-file.md#temporal-integrity-and-historical-permanence) principle applies across simulation domains. Existing patterns below describe observed implementations, not comprehensive enforcement. Domain-specific completion boundaries and unresolved in-progress transitions require scoped review (ARCH-DEBT-009).
 
 ### Applies to
 

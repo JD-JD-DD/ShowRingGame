@@ -30,6 +30,16 @@ For design questions, read this file. For implementation location and ownership,
 - Preserve player trust through auditable history and server-authoritative irreversible actions.
 - Preserve meaningful uncertainty without making breeding or showing opaque. Hidden simulation truth and player-visible evaluation are separate layers.
 
+### Temporal Integrity and Historical Permanence
+
+**LOCKED DESIGN:** ShowRing is a persistent life simulation. Time advances in one direction: the past is immutable; only the future can be changed. Changes to simulation engines, rules, formulas, calibration, probabilities, and gameplay mechanics apply prospectively. Completed simulation events are permanent facts, including outcomes produced by defects, unintended behavior, or superseded rules. There is no historical correction exception.
+
+Mutable current state may evolve through subsequent authorized events. Unresolved or in-progress events retain their domain-specific transition boundaries; where those boundaries or the effect of a change during an event are unresolved, they require scoped review. Completed historical events and their event-time snapshots must not be rewritten to produce different outcomes. Simulation engines determine new outcomes; persisted historical records establish what occurred. Historical reads consume recorded outcomes, not simulation engines rerun under current rules.
+
+Derived historical summaries, indexes, caches, and presentation read models are distinct from historical facts. They may be created, rebuilt, or corrected to accurately represent unchanged records, without modifying, deleting, reinterpreting, or retrospectively recalculating underlying outcomes. Player-facing presentation may evolve within the applicable visibility and historical-truth boundaries.
+
+This principle governs all simulation domains, including genetics and inheritance, breeding and litters, health and care, lifecycle and mortality, showing and judging, championships, titles and prestige, economy and transactions, ownership and transfer history, and professional services.
+
 ## Time and Game Calendar
 
 ### Status
@@ -761,7 +771,9 @@ Judging determines placements and feeds awards/titles while preserving enough ev
 - Breed baseline emphasis combines with judge preference and is normalized within a fixed conformation budget; Conditioning & Handling remains separate.
 - Small ring/day variance is appropriate; it must not erase informed strategy.
 - Hidden genotype, hidden raw traits, exact preference internals, and unjudged competitor entries stay private.
-- Published results are permanent and never silently rerated under later rules.
+- A `ShowDay` reaching `RESULTS_PUBLISHED` is permanently finalized. Its entries and dispositions, event-time competition context, judge assignments, results, placements, awards, points, majors, competition counts, judging audit context, publication state and epoch are immutable.
+- No gameplay, administration, job, maintenance, recovery, reconciliation, repair, or retry may change those facts or reverse publication. Defects, judging or calculation errors, calibration issues, and unintended advantages do not create an exception; corrections apply prospectively.
+- Breed-block publication and final day publication are distinct. Required competition processing and entry disposition reconciliation finish before or atomically with final day publication.
 
 ### Rules
 
@@ -1258,19 +1270,19 @@ Architecture: `system-map.md`, `cross-cutting-patterns.md`, `architecture-debt-r
 
 ### Status
 
-**LOCKED DESIGN; CURRENTLY IMPLEMENTED IN DISTRIBUTED DOMAINS.**
+**LOCKED DESIGN; DISTRIBUTED IMPLEMENTATION; FINALIZED SHOW ENFORCEMENT HAS OPEN GAPS.**
 
 ### Description
 
-ShowRing is a historical simulation. A later rule, release, ownership change, or presentation improvement must not silently rewrite what happened.
+ShowRing is a historical simulation. A later rule, release, ownership change, or presentation improvement must not rewrite what happened.
 
 ### Locked Design
 
-Preserve unless an explicitly scoped migration states otherwise: dog identity/registration/pedigree; breeder and ownership history; kennel runs; names; known phenotype and genotype/version data; breeding/litter/health/reproductive history; show schedule/entries/published results/awards; title and championship history; ledger/economy history; market/ownership; stud contracts; supporter history; and player-written content.
+Preserve: dog identity/registration/pedigree; breeder and ownership history; kennel runs; names; known phenotype and genotype/version data; breeding/litter/health/reproductive history; show schedule/entries/published results/awards; title and championship history; ledger/economy history; market/ownership; stud contracts; supporter history; and player-written content. A scoped migration cannot override the permanent finalized-show contract in Judging, Results, and Historical Transparency.
 
 ### Rules
 
-**LOCKED:** published results are not recalculated under later rules. **LOCKED:** legacy migrations preserve known phenotype numeric value and historical awards/credits. **TBD:** any exceptional correction process must be explicitly designed before it changes historical records.
+**LOCKED:** the governing [Temporal Integrity and Historical Permanence](#temporal-integrity-and-historical-permanence) principle applies to all completed simulation events. Legacy migrations preserve known phenotype numeric value and historical awards/credits. In-progress event boundaries remain domain-specific and unresolved transitions require scoped review.
 
 ### Current Implementation Reference
 

@@ -79,9 +79,14 @@ assertIncludes(
   "Prisma schema adds the nullable absenceReason field to ShowEntry"
 );
 assertIncludes(
-  source("apps/web/app/my-results/page.tsx"),
+  source("apps/web/app/my-results/MyResultsAccordion.tsx"),
   "formatShowEntryAbsenceReason(entry.absenceReason)",
   "My Results renders the stored absence reason"
+);
+assertIncludes(
+  source("apps/web/app/my-results/myResults.loader.ts"),
+  "absenceReason: entry.absenceReason",
+  "My Results carries the stored absence reason into its presentation"
 );
 assertIncludes(
   source("apps/web/app/shows/[showId]/results/[breedCode2]/page.tsx"),

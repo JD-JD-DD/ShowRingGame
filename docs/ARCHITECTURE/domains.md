@@ -522,6 +522,8 @@ Manages show schedule/event structure, availability, entries, event orchestratio
 
 Showing is distinct from Judging: entry/schedule services and models are separate from judging engines/result production. Calendar remains a consumed cross-cutting boundary.
 
+The approved finalized-day immutability and publication target applies to Showing's entries and dispositions; enforcement gaps are tracked in [ARCH-DEBT-008](architecture-debt-register.md#arch-debt-008--finalized-show-publication-integrity-and-read-scale).
+
 ### Legitimate dependents and dependencies that should not exist
 
 - Judging may consume eligible event/entry context; UI may consume availability. Showing should not depend on title-display presentation to create entries; TENTATIVE.
@@ -559,6 +561,8 @@ Evaluates show competition and produces judged results, judge assignments/panels
 ### Boundary notes
 
 Judging imports annual point schedule, title-progress, prestige, grand-champion, and notice services during result processing. This is an observed orchestration edge requiring later cycle/ownership audit; it does not erase the distinct competition-evaluation boundary.
+
+Breed-block publication is distinct from irreversible final day publication. The target integrity contract and existing enforcement gaps are documented in [canonical services](canonical-services.md#show-schedule-entry-judging-and-results) and ARCH-DEBT-008.
 
 ### Legitimate dependents and dependencies that should not exist
 

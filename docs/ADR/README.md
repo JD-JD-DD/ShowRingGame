@@ -19,6 +19,7 @@ Stage 8 established this framework. The accepted decisions below are the initial
 | [ADR-0005](0005-canonical-support-subscription-resolution.md) | Current Support state uses canonical lifecycle semantics. | External subscription lifecycle |
 | [ADR-0006](0006-versioned-championship-point-schedules.md) | Championship point schedules are versioned persisted domain rules. | Competition-rule ownership |
 | [ADR-0007](0007-separate-biological-breeding-and-stud-contract-authority.md) | Biological breeding and commercial stud contracts remain separate authorities. | Domain boundaries |
+| [ADR-0008](0008-scalable-derived-reads.md) | Prepare costly shared reads where justified while preserving authoritative truth and freshness. | Read scalability |
 
 ## Candidate Decisions Not Yet ADRs
 

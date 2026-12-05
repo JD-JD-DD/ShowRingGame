@@ -16,6 +16,7 @@ See [domains.md](../domains.md) for the complete boundary map.
 
 - **Rules:** `packages/rules/eligibility/showEligibility.ts`; judging/title helpers in `packages/rules`.
 - **Services:** `showSchedule.service.ts`, `showEntry.service.ts`, `judging.service.ts`.
+- **ShowDay coordination primitive:** `showDayLock.service.ts:lockShowDaysInTransaction` locks existing ShowDay rows and reads their authoritative publication status through a caller-owned Prisma transaction. It is not yet wired into production writers.
 - **Persistence:** `ShowCluster`, `ShowDay`, `ShowEntry`, `ShowResult`, `ShowAward`.
 - **Primary mutation routes:** canonical show-entry creation and judging finalization services.
 - **Scheduled progression:** show-schedule maintenance and finalization jobs.
@@ -35,6 +36,12 @@ Entry-time and judging-time checks are intentional variants: eligibility may cha
 ## Historical / Persistence Invariants
 
 Cluster identity, entries, captured context, published results, and awards are historical facts. Never rebuild or rerate published results because later rules, breed groups, ownership, or title state changes.
+
+## ShowDay Transaction Coordination
+
+`lockShowDaysInTransaction(tx, showDayIds)` is the narrow shared coordination primitive for a future ShowDay-scoped writer. It issues parameterized `SELECT ... FOR UPDATE` using the supplied transaction, returns `UNFINISHED`, `RESULTS_PUBLISHED`, or `MISSING` for each requested ID, and never creates its own transaction or applies a business rule. `UNFINISHED` means an existing day that is not `RESULTS_PUBLISHED`; its exact status remains available so callers retain cancellation and other business-rule authority.
+
+For multiple days, IDs are deduplicated and acquired in ascending lexical ID order. A future writer must acquire this lock inside the same transaction as its eventual mutations and before locking or mutating ShowDay descendants (judging blocks, entries, results, or awards). The relative ordering against existing Dog, Kennel, and other non-ShowDay locks is not established by this primitive; Stage 6B integration must establish it per writer before adopting the helper. This stage deliberately leaves production writers unchanged and does not close ARCH-DEBT-008.
 
 ## Intentional Variants
 

@@ -4,6 +4,8 @@
 
 This registry records major application-service authority and orchestration boundaries: which current path future implementation should inspect before adding another path. It does not claim every service is perfectly architected.
 
+All simulation services are governed by [Temporal Integrity and Historical Permanence](../PRODUCT/master-file.md#temporal-integrity-and-historical-permanence); service authority does not authorize rewriting completed outcomes. Domain-specific event boundaries and enforcement gaps remain subject to ARCH-DEBT-009.
+
 ## 2. Service Authority Categories
 
 **AUTHORITATIVE MUTATION**, **AUTHORITATIVE READ**, **ORCHESTRATOR**, **DOMAIN CALCULATION**, **BATCH RESOLVER**, **MAPPER/PRESENTATION BUILDER**, **INTEGRATION ADAPTER**, **CRON/PROGRESSION ENTRY**, **LEGACY**, and **UNKNOWN** are used below. A path may hold several categories.
@@ -194,6 +196,8 @@ Show APIs/pages, cron/job routes, dog planner. Depends on calendar, rules, Dog/K
 ### Related/competing paths; do not bypass; limitations; confidence
 
 Block/day/publish/finalize stages are **INTENTIONAL VARIANTS**. Do not bypass entry/finalization services to write ShowEntry/ShowResult/ShowAward. Direct show page reads mean no single read authority. **HIGH** mutations; **MEDIUM** universal reads.
+
+**Approved target, not yet fully enforced:** `ShowDay.RESULTS_PUBLISHED` is irreversible and is the definitive day finalization boundary, distinct from breed-block publication. Complete all competition processing and reconcile every entry disposition before or atomically with publication. Concurrent writers must respect the boundary; recovery that changes competition facts occurs before it. Retries cannot change finalized facts or duplicate irreversible effects. Any summary required for publication must be complete and consistent with historical truth. Coordination mechanism is not prescribed. See [ARCH-DEBT-008](architecture-debt-register.md#arch-debt-008--finalized-show-publication-integrity-and-read-scale).
 
 ## Support, Badge, and PayPal Integration
 

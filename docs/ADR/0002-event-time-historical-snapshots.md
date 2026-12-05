@@ -8,7 +8,7 @@ ShowRing events depend on facts that later change: dog condition and ownership, 
 
 ## Decision
 
-ShowRing stores event-time snapshots when a durable event depends on mutable facts. Published competition outcomes, awards, and their event-time context are historical truth and are not recalculated from later rules or current state.
+ShowRing stores event-time snapshots when a durable event depends on mutable facts. The Master File's [Temporal Integrity and Historical Permanence](../PRODUCT/master-file.md#temporal-integrity-and-historical-permanence) governs all completed simulation events: recorded outcomes are permanent and historical reads do not rerun engines under current rules. Domain-specific completion boundaries remain distinct.
 
 ## Alternatives Considered
 
@@ -31,7 +31,8 @@ Persistence carries intentional duplicated event context. Mutations and migratio
 - `ShowResult`/`ShowAward` event context and published values are never rerated under newer rules.
 - Entry-time, judging-time, accepted-contract, health/emergency, subscription-period, and version snapshots remain distinct from current state where the domain stores them.
 - Current balance, ownership, title summary, profile, or subscription state must not substitute for historical records.
-- Correction of historical facts requires explicit scoped authority; it is not an ordinary recalculation.
+- Finalized `ShowDay` competition facts and publication state have no correction exception; defects and rule changes are addressed prospectively. See the Master File's Judging and Historical Preservation sections. Derived information may be backfilled without changing or reinterpreting those facts.
+- Completed simulation events in every domain have no historical correction exception. Derived summaries and presentation may be corrected to represent unchanged historical facts; this cannot change or reinterpret outcomes. Unresolved in-progress transition rules require scoped review.
 
 ## Current Implementation Reference
 

@@ -1,6 +1,8 @@
 import { NextResponse } from "next/server";
 
 import { getCurrentEpoch } from "@/lib/gameClock";
+import { db } from "@/lib/db";
+import { peekSessionUserId } from "@/lib/session";
 import { judgeShowBlock } from "@/server/services/judging.service";
 
 export async function POST(
@@ -10,6 +12,15 @@ export async function POST(
   let redirectTo: string | null = null;
 
   try {
+    const userId = await peekSessionUserId();
+    if (!userId) return NextResponse.json({ error: "Unauthorized." }, { status: 401 });
+    const user = await db.user.findUnique({
+      where: { id: userId },
+      select: { isAdmin: true, moderationStatus: true, kennel: { select: { moderationStatus: true } } },
+    });
+    if (!user?.isAdmin || user.moderationStatus === "BANNED" || user.kennel?.moderationStatus === "CLOSED") {
+      return NextResponse.json({ error: "Forbidden." }, { status: 403 });
+    }
     const { blockId } = await params;
     const contentType = request.headers.get("content-type") ?? "";
 

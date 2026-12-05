@@ -254,24 +254,19 @@ assertIncludes(
   "statusToPersist === \"ABSENT\"",
   "judgeShowBlock classifies automatic absences separately from invalid entries"
 );
-assertIncludes(
+assert.match(
   judgingService,
-  'absenceReason: absentEntry.absenceReason',
-  "automatic absence persists the canonical absence reason with ABSENT"
+  /absentEntryIdsByReason\.get\(absentEntry\.absenceReason\)[\s\S]*?entryIds\.push\(absentEntry\.entryId\)[\s\S]*?absentEntryIdsByReason\.set\(absentEntry\.absenceReason, entryIds\)[\s\S]*?for \(const \[absenceReason, entryIds\] of absentEntryIdsByReason\)[\s\S]*?tx\.showEntry\.updateMany\(\{\s*where: \{ id: \{ in: entryIds \}, entryStatus: "ENTERED" \},\s*data: \{\s*entryStatus: "ABSENT",\s*absenceReason,/,
+  "automatic absences persist each grouped canonical reason with ABSENT, only for ENTERED entries"
 );
 assertIncludes(
   judgingService,
   'data: { entryStatus: "INELIGIBLE", absenceReason: null }',
   "invalid entries still persist INELIGIBLE"
 );
-assertIncludes(
+assert.match(
   judgingService,
-  'where: { id: absentEntry.entryId, entryStatus: "ENTERED" }',
-  "automatic absence updates only currently ENTERED entries for idempotency"
-);
-assertIncludes(
-  judgingService,
-  'entries: eligibleEntries.map((entry) => ({',
+  /const preparedEligibleEntries = block\.showEntries[\s\S]*?getBlockJudgingEntryDisposition\(entry, block\)[\s\S]*?candidate\.disposition\.isEligible[\s\S]*?judgeBreedBlock\(\{[^\n]*entries: preparedEligibleEntries\.map\(/,
   "only eligible entries are sent into breed judging"
 );
 assertIncludes(

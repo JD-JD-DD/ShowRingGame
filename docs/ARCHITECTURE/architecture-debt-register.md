@@ -19,6 +19,28 @@ A finding requires a materially repeated/disputed business rule, durable mutatio
 | ARCH-DEBT-005 | Current support subscription bulk selection | RESOLVED — CANONICALIZED (was UNKNOWN) | Support current-state predicate | Community batched presentation resolver | EQUIVALENT (read-only batch) | RESOLVED | RESOLVED | HIGH |
 | ARCH-DEBT-006 | Dog/show complex read authority | RESOLVED — NO CANONICALIZATION REQUIRED (was UNKNOWN) | established field contracts; no universal read authority required | services/mappers/direct server Prisma | INTENTIONAL VARIANTS | RESOLVED | RESOLVED | HIGH |
 | ARCH-DEBT-007 | PLAYER_STUD historical linkage | LEGACY — PRESERVE / DO NOT EXTEND | StudOffer/StudContract services | retained listing/attempt linkage | INTENTIONALLY DIFFERENT | INFO | LOW | HIGH |
+| ARCH-DEBT-008 | Finalized show publication integrity and read scale | OPEN — IMPLEMENTATION GAP | Master File; show/judging finalizer | lifecycle, account closure, recovery, maintenance and repair writers; `/shows` | TARGET NOT YET ENFORCED | HIGH | HIGH | HIGH for observed code; conditional risks unverified |
+| ARCH-DEBT-009 | Cross-domain temporal integrity | OPEN — AUDIT AND ENFORCEMENT GAP | Master File temporal integrity principle | simulation event writers, repair/migration paths and historical reads | DOMAIN BOUNDARIES AND ENFORCEMENT NOT FULLY AUDITED | HIGH | HIGH | HIGH for known show paths; other domains unverified |
+
+## ARCH-DEBT-009 — Cross-Domain Temporal Integrity
+
+**Status: OPEN.** The [governing design](../PRODUCT/master-file.md#temporal-integrity-and-historical-permanence) applies to all completed simulation events. Current implementation has not been audited or proven to enforce it across genetics, breeding, health, lifecycle, shows, championships, economy, ownership, or professional services. Current state and derived projections may evolve; completed outcomes and event-time snapshots are not interchangeable with them.
+
+**Known evidence:** ARCH-DEBT-008 records conditional post-publication show-entry mutations, recovery and legacy repair paths. The Year 11 Invitational script creates historical entries and removes group/BIS awards; whether it remains operationally reachable is unverified. Year 13 repair changes entry and day state under its own guards; its applicability to completed historical events must be determined, not assumed. Existing title-progress recalculation and presentation joins are derived/current-state behavior and are not by themselves evidence of historical outcome mutation.
+
+**Outstanding:** inventory writers, scripts, migrations, raw SQL, historical reads and actual event-completion boundaries per domain; distinguish confirmed conflicts from conditional risks and derived rebuilds. Review how prospective rule changes affect unresolved/in-progress events without assuming one universal boundary. Record applicable enforcement and regression gaps before any scoped implementation. This finding authorizes no code change, historical rewrite, deletion or repair.
+
+## ARCH-DEBT-008 — Finalized Show Publication Integrity and Read Scale
+
+**Status: OPEN.** The Master File's permanent finalized-day contract and the publication target in [canonical services](canonical-services.md#show-schedule-entry-judging-and-results) are approved, not fully enforced by current code.
+
+**Observed:** final day publication checks nonterminal blocks with entries and prestige completion, but does not establish day-wide entry disposition reconciliation. Mortality changes `ENTERED` entries for days at or after the death epoch without a published-day predicate; account closure selects future or same-epoch resultless `ENTERED` entries without a publication predicate. Published-block recovery can reconcile result-linked entry statuses. These paths can affect a published day only under the relevant data and timing conditions; occurrence in production is unverified. Finalizer/writer concurrency coordination is unproven. Legacy Year 13 and Year 11 repair paths exist; their present operational reachability and all guards require further audit. The writer inventory is incomplete, including nested/raw writes and operational paths. No historical incident is established.
+
+**Performance evidence:** `/shows` counts current-calendar entries and results repeatedly. The observed 25.9-second request included approximately 12.8 seconds in each sequential cluster and badge phase; exact SQL and resource causes remain unconfirmed. This finding does not reopen ARCH-DEBT-006's decision that read variants need no universal authority; its earlier no-performance-defect conclusion was limited to that audit.
+
+**Pending investigation, not approved schema:** finalized ShowDay summary counts, live counts for unfinished days, non-destructive historical summary backfill, shared calendar read models/caching, prepared published-results read models, and separate personalized badges. No summary invalidation mechanism may authorize finalized historical mutation. Prove publication integrity and writer coordination before relying on finalized summaries.
+
+**Required future regressions:** finalized-day immutability; complete pre-publication entry reconciliation; concurrent writer/finalizer coordination; idempotent retries; hidden and unpublished information boundaries; and derived summary parity. Existing guardrails cover portions only; they do not establish these complete protections.
 
 ## 4. Search Coverage
 
@@ -30,7 +52,7 @@ A finding requires a materially repeated/disputed business rule, durable mutatio
 | Visible categories; health labels/eligibility | no confirmed competing business rule; display/judging and phenotype/brucellosis differ intentionally |
 | Grooming; market; ownership; kennel runs/bulk actions | no confirmed semantic divergence; action-stage variants retained |
 | Balance/ledger; entry cost | ARCH-DEBT-002; no independent UI cost calculation confirmed |
-| Points, titles, prestige, show finalization | ARCH-DEBT-004; no second production finalizer found |
+| Points, titles, prestige, show finalization | ARCH-DEBT-004 and ARCH-DEBT-008; no second production finalizer found |
 | Support selector/badge | ARCH-DEBT-005 resolved; badge remains presentation-only |
 | Stud contracts | ARCH-DEBT-007; legacy retained, not current authority |
 | Scheduled progression/idempotency | no same-operation competing progression writer confirmed |
@@ -420,7 +442,7 @@ READ_ONLY.
 
 ### Player impact
 
-No concrete status/field exposure, historical interpretation, or material performance defect was found. Future work should act only on a demonstrated field-level defect.
+That earlier field-contract audit found no concrete status/field exposure, historical interpretation, or material performance defect. The later `/shows` performance finding is recorded separately in ARCH-DEBT-008; it does not require a universal read authority.
 
 ### Severity
 
