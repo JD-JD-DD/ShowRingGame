@@ -6,8 +6,6 @@ import {
 } from "@prisma/client";
 import { canEnterShows, CURRENT_BREED_RELEASE } from "@showring/rules";
 
-const db = new PrismaClient();
-
 const YEAR = 11;
 const CLUSTER_ID = "invitational-year-11";
 const INVITATIONAL_START_EPOCH = 4012;
@@ -75,6 +73,7 @@ function canInviteDogToInvitational(
 }
 
 async function main() {
+  const db = new PrismaClient();
   const cluster = await db.showCluster.findUnique({
     where: { id: CLUSTER_ID },
     include: {
@@ -329,11 +328,7 @@ async function main() {
   }, null, 2));
 }
 
-main()
-  .catch((error) => {
-    console.error(error);
-    process.exitCode = 1;
-  })
-  .finally(async () => {
-    await db.$disconnect();
-  });
+// Retain the former implementation as engineering evidence, but never invoke it.
+void main;
+console.error("Year 11 invitational historical repair execution is retired under the historical permanence contract.");
+process.exitCode = 1;
