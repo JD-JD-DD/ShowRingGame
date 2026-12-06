@@ -234,6 +234,8 @@ Persists biological attempt timing/outcome and permanent litter parentage, birth
 
 `BreedingAttempt` (`sireId`, `damId`, breed, epochs, pregnancy/status, unique `litterId`, RNG seed, stud-fee and contract links); `Litter` (unique breed/serial identity, parents, birth epoch, count, breeder, metadata) with `Dog.litterId` puppy relations. Reproductive emergency and contract models connect to both.
 
+`BreedingAttempt.colorViabilityPolicy`, `colorDatasetRevision`, and `geneticViabilitySummary` are private, nullable reproductive history. A legacy null policy and null revision mean grandfathered viability, not a prospective zero-loss result. Future prospective attempts must pin `PROSPECTIVE` and the applicable reference revision at initiation; do not infer historical eligibility from current Breed activation. The Stage 13D summary is validated and finalized once through `geneticViabilityPersistence.service.ts`, using a conditional update against SQL NULL and the pinned policy/revision in the caller's reproductive-resolution transaction. The service refuses replacement or incremental accumulation; the database checks policy/revision and summary JSON-object shape but does not itself enforce write-once immutability against direct writes. Future integration must use the authority and atomically finalize with the reproductive outcome. Existing attempts remain null, with no loss backfill.
+
 ### Canonical persisted fields
 
 - **Stored authoritative:** attempt parents, created/preg-check/due/whelped epochs, pregnancy/status and litter link; litter identity, parents, `bornEpoch`, `pupCount`, breeder and puppy relations.

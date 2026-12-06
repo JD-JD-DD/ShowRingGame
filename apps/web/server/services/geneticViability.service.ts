@@ -3,16 +3,17 @@ import type { ColorGenotypeV1 } from "../../../../packages/rules/engines/colorGe
 import { generateOffspringColor } from "./colorOffspringGeneration.service";
 
 export const GENETIC_VIABILITY_RULESET_V1 = "showring-genetic-viability-v1" as const;
+export const GENETIC_VIABILITY_COLOR_HH_CAUSE = "COLOR_H_H" as const;
 export type GeneticViabilityOutcome =
   | { classification: "VIABLE"; rulesetVersion: typeof GENETIC_VIABILITY_RULESET_V1 }
-  | { classification: "EMBRYONIC_LOSS"; cause: "COLOR_H_H"; rulesetVersion: typeof GENETIC_VIABILITY_RULESET_V1 };
+  | { classification: "EMBRYONIC_LOSS"; cause: typeof GENETIC_VIABILITY_COLOR_HH_CAUSE; rulesetVersion: typeof GENETIC_VIABILITY_RULESET_V1 };
 
 /** Checks are ordered by developmental stage and stop at the first lethal outcome. */
 export function evaluateGeneticViability(genotype: ColorGenotypeV1): GeneticViabilityOutcome {
   assertDefinedColorAlleles(genotype);
   const embryonicChecks = [() => {
     const h = genotype.loci.find((entry) => entry.locus === "H")!;
-    return resolveColorLocusV1(genotype.version, "H", h.alleles) === COLOR_ALLELES_V1.H.states[2] ? "COLOR_H_H" as const : null;
+    return resolveColorLocusV1(genotype.version, "H", h.alleles) === COLOR_ALLELES_V1.H.states[2] ? GENETIC_VIABILITY_COLOR_HH_CAUSE : null;
   }];
   for (const check of embryonicChecks) {
     const cause = check();

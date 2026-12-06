@@ -95,6 +95,11 @@ enum BreedingAttemptStatus {
   CANCELLED
 }
 
+enum ReproductiveColorViabilityPolicy {
+  PROSPECTIVE
+  GRANDFATHERED
+}
+
 enum ShowClusterStatus {
   SCHEDULED
   OPEN
@@ -1365,6 +1370,9 @@ model BreedingAttempt {
   createdByKennelId String?
   studFeeAmount     Int?
   notes             String?
+  colorViabilityPolicy ReproductiveColorViabilityPolicy?
+  colorDatasetRevision String?
+  geneticViabilitySummary Json?
 
   sire                   Dog                           @relation("BreedingSire", fields: [sireId], references: [id])
   dam                    Dog                           @relation("BreedingDam", fields: [damId], references: [id])

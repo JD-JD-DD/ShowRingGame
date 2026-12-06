@@ -6,6 +6,7 @@ import { COLOR_PHENOTYPE_V1 } from "../../../packages/rules/engines/colorNormali
 import { assembleBreedColorProfile, validateBreedColorAuthoring } from "../server/services/breedColorReferenceData.service";
 import { generateOffspringColor } from "../server/services/colorOffspringGeneration.service";
 import { evaluateGeneticViability, filterOffspringColorCandidates, GENETIC_VIABILITY_RULESET_V1 } from "../server/services/geneticViability.service";
+import { validateGeneticViabilitySummary } from "../server/services/geneticViabilityPersistence.service";
 
 const read = (name: string) => readFileSync(resolve(process.cwd(), "prisma/data", name), "utf8");
 const data = validateBreedColorAuthoring({ breeds: read("breeds.csv"), sources: read("breed_color_sources.csv"), evidence: read("breed_color_allele_evidence.csv"), frequencies: read("breed_color_founder_frequencies.csv"), spotting: read("breed_color_spotting_expression.csv"), terminology: read("breed_color_terminology.csv") });
@@ -36,6 +37,7 @@ const lostSlot = slots.find((slot) => !mixed.survivors.some((candidate) => candi
 assert(survivorSlot && lostSlot);
 const single = filterOffspringColorCandidates({ ...common, candidateSlots: [lostSlot, survivorSlot, lostSlot + 100], sire: hh, dam: hetero });
 const one = filterOffspringColorCandidates({ ...common, candidateSlots: [lostSlot, survivorSlot], sire: hh, dam: hetero });
+for (const result of [zero, multiple, grandfathered, mixed, one]) validateGeneticViabilitySummary(result.summary);
 assert.equal(one.survivors.length, 1);
 assert.equal(one.survivors[0].candidateSlot, survivorSlot);
 assert.deepEqual(one.survivors[0].genotype, generateOffspringColor({ breedingAttemptId: common.breedingAttemptId, breedCode2: "LR", profile, candidateSlot: survivorSlot, sire: hh, dam: hetero }).genotype);
