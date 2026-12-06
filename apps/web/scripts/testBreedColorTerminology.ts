@@ -1,0 +1,51 @@
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import { resolve } from "node:path";
+import { COLOR_PHENOTYPE_V1, type NormalizedColorPhenotypeV1 } from "../../../packages/rules/engines/colorNormalization.engine";
+import { identifyColor } from "../../../packages/rules/engines/colorIdentification.engine";
+import { describeColor } from "../../../packages/rules/engines/colorTerminology.engine";
+import { parseCanonicalBreedsCsv } from "../server/services/breedJudgingProfile.service";
+import { parseBreedColorSourcesCsv } from "../server/services/breedColorEvidence.service";
+import { assembleBreedColorTerminologyContext, parseBreedColorTerminologyCsv } from "../server/services/breedColorTerminology.service";
+
+const read = (path: string) => readFileSync(resolve(process.cwd(), path), "utf8");
+const breeds = parseCanonicalBreedsCsv(read("prisma/data/breeds.csv"));
+const sources = parseBreedColorSourcesCsv(read("scripts/fixtures/breed-color-sources.csv"));
+const csv = read("scripts/fixtures/breed-color-terminology.csv");
+const parse = (input: string) => parseBreedColorTerminologyCsv(input, breeds, sources);
+const records = parse(csv);
+const phenotype: NormalizedColorPhenotypeV1 = { version: COLOR_PHENOTYPE_V1, visibleEumelaninPigment: "BLACK", pattern: "AGOUTI", phaeomelaninIntensity: "MEDIUM", maskApplicable: false, brindleApplicable: false, merlePattern: "NONE", merleDepigmentation: "NONE", whiteSpotting: "NONE", tickingRoaning: "NONE" };
+const other = { ...phenotype, whiteSpotting: "IRISH" as const };
+assert.equal(records.length, 4);
+assert.equal(records[0].colorId, identifyColor(phenotype));
+assert.equal(records[1].colorId, identifyColor(other));
+assert.deepEqual(parse(read("prisma/data/breed_color_terminology.csv")), []);
+const profile = { datasetRevision: "test-v1", phenotypeVersion: COLOR_PHENOTYPE_V1, breedCode2: "LR" };
+const context = assembleBreedColorTerminologyContext(records, profile);
+assert.equal(describeColor(phenotype, context), "Example shared name");
+assert.equal(describeColor(other, context), "Example shared name");
+assert.equal(describeColor(phenotype, assembleBreedColorTerminologyContext(records, { ...profile, breedCode2: "BG" })), "Another example name");
+assert.equal(describeColor(phenotype, assembleBreedColorTerminologyContext(records, { ...profile, datasetRevision: "test-v2" })), "Revised example name");
+const empty = assembleBreedColorTerminologyContext(records, { ...profile, datasetRevision: "absent" });
+assert.equal(Object.keys(empty.namesByColorId).length, 0);
+assert.equal(describeColor(phenotype, empty), describeColor(phenotype, { namesByColorId: {} }));
+const [header, ...lines] = csv.trim().split(/\r?\n/);
+const quoted = (value: string) => `"${value.replace(/"/g, '""')}"`;
+const make = (overrides: Partial<Record<string, string>> = {}) => {
+  const fields: Record<string, string> = { dataset_revision: "test-v1", phenotype_version: COLOR_PHENOTYPE_V1, breed_code2: "LR", color_id: identifyColor(phenotype), display_name: "Synthetic name", classification: "DOCUMENTED", source_ids: "synthetic-1", naming_rationale: "Synthetic rationale", ...overrides };
+  return `${header}\n${header.split(",").map((field) => quoted(fields[field])).join(",")}\n`;
+};
+for (const id of ["bad", identifyColor(phenotype).replace(",", ", "), identifyColor(phenotype).replace('"BLACK"', '"NOT_A_COLOR"'), identifyColor(phenotype).replace(COLOR_PHENOTYPE_V1, "future")]) {
+  assert.throws(() => parse(make({ color_id: id })), /invalid canonical Color identifier/i);
+}
+assert.throws(() => parse(make({ phenotype_version: "future" })), /unsupported phenotype version/);
+assert.throws(() => parse(make({ breed_code2: "ZZ" })), /unknown breed/);
+assert.throws(() => parse(make({ display_name: "" })), /display_name is required/);
+assert.throws(() => parse(make({ display_name: "bad\u0001name" })), /invalid Color terminology name/i);
+assert.throws(() => parse(make({ classification: "DOCUMENTED", source_ids: "" })), /source_ids are required/);
+assert.throws(() => parse(make({ source_ids: "missing" })), /unknown source_id/);
+assert.throws(() => parse(make({ classification: "DESCRIPTIVE", source_ids: "", naming_rationale: "" })), /naming_rationale is required/);
+assert.throws(() => parse(make({ classification: "INVALID" })), /unsupported classification/);
+assert.throws(() => parse(`${header}\n${lines[0]}\n${lines[0]}\n`), /duplicate Color identifier assignment/);
+assert.throws(() => parse(csv.replace("naming_rationale", "reason")), /missing required header/);
+console.log("Breed Color terminology regression passed.");

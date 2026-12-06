@@ -9,7 +9,7 @@ const intensityLabels: Record<NonNullable<NormalizedColorPhenotypeV1["phaeomelan
 const spottingLabels: Record<NormalizedColorPhenotypeV1["whiteSpotting"], string | null> = { NONE: null, MINIMAL: "minimal white spotting", IRISH: "Irish spotting", PIEBALD: "piebald spotting", EXTREME_WHITE: "extreme white spotting" };
 
 /** Check that every supplied key is the exact canonical identifier and every name is usable. */
-function validateTerminologyContext(context: ColorTerminologyContext): void {
+export function validateTerminologyContext(context: ColorTerminologyContext): void {
   const mappings = context?.namesByColorId;
   if (!mappings || typeof mappings !== "object" || Array.isArray(mappings) || ![Object.prototype, null].includes(Object.getPrototypeOf(mappings))) throw new Error("Invalid Color terminology context.");
   for (const [key, name] of Object.entries(mappings)) {

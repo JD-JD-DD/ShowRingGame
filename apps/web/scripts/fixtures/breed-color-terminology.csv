@@ -1,0 +1,5 @@
+dataset_revision,phenotype_version,breed_code2,color_id,display_name,classification,source_ids,naming_rationale
+test-v1,showring-color-phenotype-v1,LR,"[""showring-color-phenotype-v1"",""BLACK"",""AGOUTI"",""MEDIUM"",false,false,""NONE"",""NONE"",""NONE"",""NONE""]",Example shared name,DOCUMENTED,synthetic-1,Synthetic documented name
+test-v1,showring-color-phenotype-v1,LR,"[""showring-color-phenotype-v1"",""BLACK"",""AGOUTI"",""MEDIUM"",false,false,""NONE"",""NONE"",""IRISH"",""NONE""]",Example shared name,DESCRIPTIVE,,Synthetic descriptive name
+test-v1,showring-color-phenotype-v1,BG,"[""showring-color-phenotype-v1"",""BLACK"",""AGOUTI"",""MEDIUM"",false,false,""NONE"",""NONE"",""NONE"",""NONE""]",Another example name,DESCRIPTIVE,,Different synthetic context
+test-v2,showring-color-phenotype-v1,LR,"[""showring-color-phenotype-v1"",""BLACK"",""AGOUTI"",""MEDIUM"",false,false,""NONE"",""NONE"",""NONE"",""NONE""]",Revised example name,DESCRIPTIVE,,Synthetic revised name
