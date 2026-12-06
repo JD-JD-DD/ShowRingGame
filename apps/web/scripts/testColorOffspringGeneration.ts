@@ -1,0 +1,50 @@
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import { resolve } from "node:path";
+import { COLOR_GENOTYPE_V1, COLOR_GENOTYPE_V1_LOCI, deserializeColorGenotype, type ColorLocusV1 } from "../../../packages/rules/engines/colorGenotype.engine";
+import { COLOR_PHENOTYPE_V1 } from "../../../packages/rules/engines/colorNormalization.engine";
+import { assembleBreedColorProfile, validateBreedColorAuthoring } from "../server/services/breedColorReferenceData.service";
+import { generateOffspringColor } from "../server/services/colorOffspringGeneration.service";
+import { validatePersistedColor } from "../server/services/colorPersistence.service";
+
+const read = (name: string) => readFileSync(resolve(process.cwd(), "prisma/data", name), "utf8");
+const data = validateBreedColorAuthoring({ breeds: read("breeds.csv"), sources: read("breed_color_sources.csv"), evidence: read("breed_color_allele_evidence.csv"), frequencies: read("breed_color_founder_frequencies.csv"), spotting: read("breed_color_spotting_expression.csv"), terminology: read("breed_color_terminology.csv") });
+const profile = assembleBreedColorProfile(data, { breedCode2: "LR", genotypeVersion: COLOR_GENOTYPE_V1, phenotypeVersion: COLOR_PHENOTYPE_V1, datasetRevision: "release-1b-initial-v1" });
+const pairs: Record<ColorLocusV1, readonly [string, string]> = { A: ["DY", "a"], B: ["B", "b"], D: ["D", "d"], E: ["E", "e"], K: ["KB", "ky"], M: ["M", "m"], S: ["S", "sp"], I: ["IH", "IL"], "T/R": ["T", "t"], H: ["H", "h"] };
+const makeParent = () => ({ version: COLOR_GENOTYPE_V1, loci: COLOR_GENOTYPE_V1_LOCI.map((locus) => ({ locus, alleles: pairs[locus] })) });
+const sire = makeParent(), dam = makeParent();
+const original = JSON.stringify({ sire, dam, profile });
+const base = { breedingAttemptId: "attempt:durable|1", candidateSlot: 1, sire, dam, breedCode2: "LR", profile };
+const generate = (candidateSlot: number) => generateOffspringColor({ ...base, candidateSlot });
+const first = generate(1);
+assert.deepEqual(generate(1), first);
+assert.deepEqual(first.genotype.loci.map((l) => l.locus), [...COLOR_GENOTYPE_V1_LOCI]);
+for (const locus of first.genotype.loci) {
+  assert(sire.loci.find((x) => x.locus === locus.locus)!.alleles.includes(locus.alleles[0]));
+  assert(dam.loci.find((x) => x.locus === locus.locus)!.alleles.includes(locus.alleles[1]));
+}
+const markedSire = { ...sire, loci: sire.loci.map((l) => l.locus === "A" ? { ...l, alleles: ["DY", "DY"] as const } : l) };
+const markedDam = { ...dam, loci: dam.loci.map((l) => l.locus === "A" ? { ...l, alleles: ["a", "a"] as const } : l) };
+assert.deepEqual(generateOffspringColor({ ...base, sire: markedSire, dam: markedDam }).genotype.loci.find((l) => l.locus === "A")!.alleles, ["DY", "a"], "sire contribution remains first");
+assert.deepEqual(deserializeColorGenotype(first.persistence.colorGenotype).loci.find((x) => x.locus === "B")?.alleles, first.genotype.loci.find((x) => x.locus === "B")?.alleles);
+assert.equal(validatePersistedColor({ breedCode2: "LR", state: first.persistence, profile }), "INITIALIZED");
+const forward = new Map([1, 2, 3, 4, 5].map((slot) => [slot, generate(slot)]));
+for (const slot of [5, 3, 1, 4, 2]) assert.deepEqual(generate(slot), forward.get(slot));
+for (const slot of [1, 3, 5]) assert.deepEqual(generate(slot), forward.get(slot), "filtering other slots must not renumber this candidate");
+// Registration and puppy IDs are not inputs, so serial collision retries cannot change a slot.
+const withRegistration = { ...base, candidateSlot: 3, registrationNumber: "old", puppyId: "old" };
+const retriedRegistration = { ...withRegistration, registrationNumber: "new", puppyId: "new" };
+assert.deepEqual(generateOffspringColor(withRegistration), generateOffspringColor(retriedRegistration));
+const results = Array.from({ length: 128 }, (_, i) => generate(i + 1));
+assert(results.some((r) => r.genotype.loci.find((l) => l.locus === "B")!.alleles.every((a) => a === "b")), "hidden recessives can be transmitted by both parents");
+assert(results.some((r) => r.genotype.loci.find((l) => l.locus === "H")!.alleles.every((a) => a === "H")), "H/H inherited truth is not rerolled");
+const hh = { ...sire, loci: sire.loci.map((l) => l.locus === "H" ? { ...l, alleles: ["H", "H"] as const } : l) };
+for (const result of Array.from({ length: 10 }, (_, i) => generateOffspringColor({ ...base, candidateSlot: i + 1, sire: hh }))) assert.equal(result.genotype.loci.find((l) => l.locus === "H")!.alleles[0], "H");
+for (const candidateSlot of [0, -1, 1.5, Number.MAX_SAFE_INTEGER + 1]) assert.throws(() => generate(candidateSlot), /candidate slot/);
+assert.throws(() => generateOffspringColor({ ...base, breedingAttemptId: " " }), /identity/);
+assert.throws(() => generateOffspringColor({ ...base, sire: { ...sire, loci: sire.loci.slice(1) } }), /locus/i);
+assert.throws(() => generateOffspringColor({ ...base, dam: { ...dam, loci: dam.loci.map((l) => l.locus === "B" ? { ...l, alleles: ["B", "invalid"] as const } : l) } }), /allele/i);
+assert.throws(() => generateOffspringColor({ ...base, breedCode2: "GR" }), /breed/i);
+assert.throws(() => generateOffspringColor({ ...base, profile: { ...profile, phenotypeVersion: "future" } }), /version/i);
+assert.equal(JSON.stringify({ sire, dam, profile }), original);
+console.log("Offspring Color generation regression passed.");
