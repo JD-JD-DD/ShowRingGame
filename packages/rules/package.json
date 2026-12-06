@@ -17,6 +17,7 @@
     "test:color-alleles": "tsx src/testColorAlleles.ts",
     "test:color-expression": "tsx src/testColorExpression.ts",
     "test:color-normalization": "tsx src/testColorNormalization.ts",
+    "test:color-identification": "tsx src/testColorIdentification.ts",
     "test:legacy-genotype-reconstruction": "tsx src/testLegacyGenotypeReconstruction.ts",
     "test:polygenic-inheritance": "tsx src/testPolygenicInheritance.ts",
     "test:genetics-calibration-simulation": "tsx src/testGeneticsCalibrationSimulation.ts",

@@ -278,7 +278,9 @@ The simplified T/R expression layer applies ticking or roaning only where S-deri
 
 Merle normalization separately classifies pattern as NONE, MERLE, or HARLEQUIN and M/H depigmentation as NONE, HARLEQUIN_PATTERN, or EXTENSIVE_WHITE. Double-merle potential takes depigmentation precedence even under recessive red. These are simplified simulation classifications, not exact biological predictions of white coverage; S spotting and T/R remain separate.
 
-The `showring-color-phenotype-v1` normalized phenotype explicitly composes those visible components with descriptive pattern, intensity, applicability, spotting, and ticking/roaning fields. It is a versioned descriptive boundary separate from hidden genetic expression and future canonical Color identification; it does not expose masked underlying pigment or retained genetic potential.
+The `showring-color-phenotype-v1` normalized phenotype explicitly composes those visible components with descriptive pattern, intensity, applicability, spotting, and ticking/roaning fields. It is a versioned descriptive boundary separate from hidden genetic expression and canonical Color identification; it does not expose masked underlying pigment or retained genetic potential.
+
+`colorIdentification.engine.ts` identifies a supported normalized phenotype as a canonical JSON array in this fixed order: phenotype version, visible eumelanin, pattern, phaeomelanin intensity, mask, brindle, Merle pattern, Merle depigmentation, white spotting, ticking/roaning. JSON null and booleans remain literal values. The phenotype version selects the supported contract; unsupported versions fail and any future format or semantics requires explicit version handling. The identifier contains only these descriptive fields, with no hashing, genotype, or breed terminology.
 
 ### Boundary notes
 
