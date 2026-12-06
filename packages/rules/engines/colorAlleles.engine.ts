@@ -2,6 +2,7 @@ import { assertColorGenotype, COLOR_GENOTYPE_V1, type ColorGenotypeV1 } from "./
 
 /** Functionally equivalent molecular variants are consolidated into these symbols. */
 export const COLOR_ALLELES_V1 = {
+  A: { gene: "ASIP", dominance: ["DY", "SY", "AG", "BS", "BB", "a"], meanings: { DY: "Dominant yellow", SY: "Shaded yellow", AG: "Agouti", BS: "Black saddle", BB: "Black back / tan-point pattern", a: "Recessive black" } },
   B: { gene: "TYRP1", dominant: "B", recessive: "b", dominantState: "black eumelanin", recessiveState: "brown eumelanin" },
   D: { gene: "MLPH", dominant: "D", recessive: "d", dominantState: "dense pigment", recessiveState: "diluted pigment" },
   E: { gene: "MC1R", dominance: ["Em", "E", "e"], meanings: { Em: "melanistic mask potential", E: "normal eumelanin expression permitted", e: "recessive red" } },
@@ -9,7 +10,7 @@ export const COLOR_ALLELES_V1 = {
 } as const;
 
 export type DefinedColorLocusV1 = keyof typeof COLOR_ALLELES_V1;
-export type ColorLocusStateV1 = typeof COLOR_ALLELES_V1.B["dominantState" | "recessiveState"] | typeof COLOR_ALLELES_V1.D["dominantState" | "recessiveState"] | typeof COLOR_ALLELES_V1.E.dominance[number] | typeof COLOR_ALLELES_V1.K.dominance[number];
+export type ColorLocusStateV1 = typeof COLOR_ALLELES_V1.B["dominantState" | "recessiveState"] | typeof COLOR_ALLELES_V1.D["dominantState" | "recessiveState"] | typeof COLOR_ALLELES_V1.A.dominance[number] | typeof COLOR_ALLELES_V1.E.dominance[number] | typeof COLOR_ALLELES_V1.K.dominance[number];
 
 function definition(version: string, locus: string) {
   if (version !== COLOR_GENOTYPE_V1) throw new Error("Unsupported Color genotype version.");
