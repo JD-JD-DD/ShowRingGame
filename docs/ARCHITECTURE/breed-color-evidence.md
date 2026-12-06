@@ -113,6 +113,12 @@ The owner accepts `release-1b-initial-v1` as the initial provisional population 
 
 The synthetic founder candidates received exact breed-specific names in 5.65% of cases and generic fallback descriptions in 94.35%. Carry terminology review into Stage 15: evaluate player readability and meaningful breed terminology before public presentation, separately from genotype and phenotype mechanics.
 
+### Stage 11 closeout: Color persistence
+
+Stage 11 is complete and the persistence contract is ready for Stage 12 foundation integration. Stage 11D verified the deployed Color columns, activation enum and both validated database consistency constraints, and found all Dog Color tuples uninitialized and all Breed Color activation states pending with no pinned revision in the read-only production snapshot. The Color persistence, engine, reference-data and applicable presentation/serialization regressions and TypeScript checks passed. Existing player-facing profile and breed catalog selections do not expose the hidden Color payloads. This closeout does not activate any breed or initialize any dog.
+
+The persistence helper requires the recorded expression revision when validating an initialized snapshot; payload versions remain embedded. Activation eligibility, transaction boundaries, concurrency and reproductive coordination remain for Stages 12–14. Existing pregnancies, historical records, viability policy and the deferred breed backlog remain preserved.
+
 ## Incremental Color release and activation
 
 Release 1B initially targets the 187 breeds with verified Dreger research correspondence. Every included breed must pass reference-data readiness and applicable release validation; correspondence alone is insufficient. The remaining 127 released breeds form a subsequent research and activation backlog. Full-catalog Color coverage is not required for the initial release.
