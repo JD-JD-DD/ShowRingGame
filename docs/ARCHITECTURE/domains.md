@@ -282,6 +282,8 @@ The `showring-color-phenotype-v1` normalized phenotype explicitly composes those
 
 `colorIdentification.engine.ts` identifies a supported normalized phenotype as a canonical JSON array in this fixed order: phenotype version, visible eumelanin, pattern, phaeomelanin intensity, mask, brindle, Merle pattern, Merle depigmentation, white spotting, ticking/roaning. JSON null and booleans remain literal values. The phenotype version selects the supported contract; unsupported versions fail and any future format or semantics requires explicit version handling. The identifier contains only these descriptive fields, with no hashing, genotype, or breed terminology.
 
+`colorTerminology.engine.ts` resolves display-only English names from an explicitly supplied canonical-identifier mapping, with a generic normalized-phenotype description when no mapping exists. It validates supplied mappings, does not define breed-standard compliance, and contains no production breed terminology data.
+
 ### Boundary notes
 
 Genetics is independently represented in shared rules and dedicated services. Player-visible categories are assembled through `dogVisibleCategories.service.ts` and presentation helpers; Stage 2 therefore does not assign visible phenotype presentation to Genetics.
