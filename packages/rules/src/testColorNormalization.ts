@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { normalizeMerleDepigmentation, normalizeVisibleEumelanin } from "../engines/colorNormalization.engine";
+import { COLOR_PHENOTYPE_V1, normalizeColorPhenotype, normalizeMerleDepigmentation, normalizeVisibleEumelanin } from "../engines/colorNormalization.engine";
 import { resolveColorPhenotypeWithTickingRoaning, type BaseCoatPattern, type ColorPhenotypeWithTickingRoaning, type EumelaninPigment, type WhiteSpottingState, type WhiteSpottingExpressionContext } from "../engines/colorExpression.engine";
 import { COLOR_GENOTYPE_V1, COLOR_GENOTYPE_V1_LOCI, serializeColorGenotype, type ColorGenotypeV1, type ColorLocusV1 } from "../engines/colorGenotype.engine";
 
@@ -50,6 +50,15 @@ for (const pattern of patternInputs) for (const m of mCases) for (const h of hCa
   const normalized = normalizeMerleDepigmentation(expression);
   assert.equal(expression.pattern, pattern.pattern);
   assert.deepEqual(normalized, expected);
+  const complete = normalizeColorPhenotype(expression);
+  assert.deepEqual(complete, {
+    version: COLOR_PHENOTYPE_V1, ...normalizeVisibleEumelanin(expression),
+    pattern: expression.pattern, phaeomelaninIntensity: expression.phaeomelaninIntensity,
+    maskApplicable: expression.maskApplicable, brindleApplicable: expression.brindleApplicable,
+    ...normalized, whiteSpotting: expression.whiteSpotting, tickingRoaning: expression.tickingRoaning,
+  });
+  assert.deepEqual(Object.keys(complete).sort(), ["version", "visibleEumelaninPigment", "pattern", "phaeomelaninIntensity", "maskApplicable", "brindleApplicable", "merlePattern", "merleDepigmentation", "whiteSpotting", "tickingRoaning"].sort());
+  assert.deepEqual(normalizeColorPhenotype(expression), complete);
   assert.deepEqual(normalizeMerleDepigmentation(expression), normalized);
   assert.deepEqual(Object.keys(normalized).sort(), ["merleDepigmentation", "merlePattern"]);
   assert.equal(expression.whiteSpotting, "NONE");
@@ -63,6 +72,21 @@ const red = replace(genotype, "E", ["e", "e"]);
 const redSingle = normalizeMerleDepigmentation(resolveColorPhenotypeWithTickingRoaning(replace(red, "M", ["M", "m"]), context));
 const redNonMerle = normalizeMerleDepigmentation(resolveColorPhenotypeWithTickingRoaning(replace(red, "M", ["m", "m"]), context));
 assert.deepEqual(redSingle, redNonMerle);
+const normalizedRedSingle = normalizeColorPhenotype(resolveColorPhenotypeWithTickingRoaning(replace(red, "M", ["M", "m"]), context));
+const normalizedRedNonMerle = normalizeColorPhenotype(resolveColorPhenotypeWithTickingRoaning(replace(red, "M", ["m", "m"]), context));
+assert.deepEqual(normalizedRedSingle, normalizedRedNonMerle);
+const redBrown = replace(replace(red, "B", ["b", "b"]), "D", ["d", "d"]);
+assert.deepEqual(normalizeColorPhenotype(resolveColorPhenotypeWithTickingRoaning(redBrown, context)), normalizedRedNonMerle);
+assert.equal(normalizedRedNonMerle.visibleEumelaninPigment, null);
+const dominantSolid = replace(replace(genotype, "K", ["KB", "ky"]), "A", ["DY", "DY"]);
+const recessiveSolid = replace(replace(genotype, "K", ["ky", "ky"]), "A", ["a", "a"]);
+assert.deepEqual(normalizeColorPhenotype(resolveColorPhenotypeWithTickingRoaning(dominantSolid, context)), normalizeColorPhenotype(resolveColorPhenotypeWithTickingRoaning(recessiveSolid, context)));
+const intensityBase = replace(genotype, "K", ["ky", "ky"]);
+const intensityMixed = replace(intensityBase, "I", ["IH", "IL"]);
+const intensityEven = replace(intensityBase, "I", ["IM", "IM"]);
+assert.notEqual(serializeColorGenotype(intensityMixed), serializeColorGenotype(intensityEven));
+assert.deepEqual(normalizeColorPhenotype(resolveColorPhenotypeWithTickingRoaning(intensityMixed, context)), normalizeColorPhenotype(resolveColorPhenotypeWithTickingRoaning(intensityEven, context)));
+assert.equal(normalizeColorPhenotype(resolveColorPhenotypeWithTickingRoaning(intensityMixed, context)).phaeomelaninIntensity, "MEDIUM");
 const withSpotting = replace(replace(genotype, "S", ["S", "sp"]), "M", ["M", "m"]);
 const spottedExpression = resolveColorPhenotypeWithTickingRoaning(withSpotting, context);
 assert.equal(spottedExpression.whiteSpotting, "PIEBALD");
@@ -70,4 +94,4 @@ assert.equal(spottedExpression.tickingRoaning, "ROANING");
 assert.deepEqual(normalizeMerleDepigmentation(spottedExpression), { merlePattern: "MERLE", merleDepigmentation: "NONE" });
 assert.equal(spottedExpression.whiteSpotting, "PIEBALD");
 assert.equal(spottedExpression.tickingRoaning, "ROANING");
-console.log("Visible eumelanin and Merle normalization checks passed.");
+console.log("Versioned Color phenotype normalization checks passed.");

@@ -278,6 +278,8 @@ The simplified T/R expression layer applies ticking or roaning only where S-deri
 
 Merle normalization separately classifies pattern as NONE, MERLE, or HARLEQUIN and M/H depigmentation as NONE, HARLEQUIN_PATTERN, or EXTENSIVE_WHITE. Double-merle potential takes depigmentation precedence even under recessive red. These are simplified simulation classifications, not exact biological predictions of white coverage; S spotting and T/R remain separate.
 
+The `showring-color-phenotype-v1` normalized phenotype explicitly composes those visible components with descriptive pattern, intensity, applicability, spotting, and ticking/roaning fields. It is a versioned descriptive boundary separate from hidden genetic expression and future canonical Color identification; it does not expose masked underlying pigment or retained genetic potential.
+
 ### Boundary notes
 
 Genetics is independently represented in shared rules and dedicated services. Player-visible categories are assembled through `dogVisibleCategories.service.ts` and presentation helpers; Stage 2 therefore does not assign visible phenotype presentation to Genetics.
