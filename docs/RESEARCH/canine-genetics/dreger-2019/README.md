@@ -83,3 +83,39 @@ The remaining explicitly named Poodle sizes and Dachshund physical varieties are
 The inventory contains 286 distinct S2 population labels, including 31 labels ending in “combined” regardless of capitalization. Combined and subdivided labels remain distinct; no populations are combined or weighted. `COYO (Eastern)`, `COYO (Western)`, `DING`, and `WOLF` are S1 wild-canid populations. Other unmapped labels may include breeds outside the catalog or experimental populations; the sources do not justify assigning all of them to those categories. S1 abbreviations PAPI, RBCH, and PERU do not exactly match S2 labels PAP, REDB, and INCA; those relationships remain unresolved. S2 also contains separately spelled Poodle combined labels and a case variation of MePOO, which are retained as published.
 
 `research_coverage.csv` has one row for each of the 314 released catalog breeds. Verified S2 population/marker fields are separate from candidate fields; `UNKNOWN_IDENTITY` is not confirmed absence. Exact S1 names lacking an exact S2 identifier are `VERIFIED_S1_ONLY`. The study labels ASIP, MC1R, TYRP1, CBD103, MITF, PSMB71, and RALY are retained as published, not reconciled to ShowRing allele nomenclature. The paper does not supply a complete set of all ten ShowRing Color mechanisms. Research coverage is not initialization readiness, and a source observation is not an approved founder frequency.
+
+## Published allele nomenclature review
+
+`derived/allele_crosswalk.csv` is a research-only, manually reviewed mapping of every distinct marker/allele label in the extracted S2 table to the existing `showring-color-v1` authority, where supported. Its fields retain the exact original marker and displayed allele labels, the compatible genotype version, potential v1 locus and candidate symbols, classification, rationale, and supporting publication references. A blank candidate means no specific v1 allele is established; candidates separated by `|` are alternatives, not subdivisions of the published frequency. The S2 header `PSMB71` is retained exactly even though the biological gene is PSMB7. The S2 `T` marker concerns tail length and is not the v1 T/R ticking/roaning locus.
+
+Classifications are: `DIRECT_EQUIVALENT` for an established tested-variant correspondence; `FUNCTIONAL_CONSOLIDATION` for distinct published variants represented by a single v1 functional allele; `AMBIGUOUS_MAPPING` when correspondence or orientation cannot be established uniquely; `UNSUPPORTED_VARIANT` where v1 lacks the documented mechanism; `SUPPORTING_EVIDENCE_ONLY` where a marker is informative but cannot establish the specific v1 allele; and `OUTSIDE_COLOR_SCOPE` for the published non-Color markers. These are evidence interpretation labels, not automatic founder-frequency transformations.
+
+Key limits:
+
+- TYRP1 `bc` and `bs` are functional brown variants consolidated into v1 `b`, but separately rounded S2 marginal frequencies cannot establish exact combined allele counts; other brown variants were not tested. The tested residual `B` category does not prove that all other brown variants are absent.
+- MC1R `EM` and `e` correspond to v1 `Em` and `e` within the tested scope; `EG` has no v1 allele. Published `E` is supporting evidence for normal expression but is not proof that all untested variants are absent. CBD103 `KB or kbr` remains indivisible; `ky` has a corresponding v1 symbol.
+- Historical ASIP tests cannot reliably resolve all modern functional promoter haplotypes. In particular, `at` does not uniquely distinguish `BS` and `BB`; the study reports the combined `ayt` phenotype as unknown. Do not mechanically assign old `ay` or exclusion-derived `aw` to a unique modern haplotype. Compare [Dreger et al. (2019)](https://doi.org/10.1371/journal.pone.0223995) with the [functional promoter study](https://doi.org/10.1038/s41559-021-01524-x).
+- The MITF SINE test is evidence about a tested molecular variant, whereas v1's `S`, `si`, `sp`, and `sw` are broad functional states. S2 alone does not establish their full distribution or `si`/`sw` frequencies. RALY is supporting pattern evidence, not a separate v1 locus.
+- **PSMB7 orientation remains unresolved for S2.** Dreger Table 1 labels `H` as wild type and `h` as the PSMB7 variant; [Clark et al. (2011)](https://doi.org/10.1016/j.ygeno.2011.01.003) uses `H` for the harlequin mutation, as does v1. The crosswalk records the inverse orientation only as a candidate under Dreger Table 1, never as a direct mapping. Confirm the S2 column definitions with the authors or source-specific documentation before using those frequencies.
+
+Stage 10 may join the crosswalk to S2 on the exact original marker and allele fields, then join to verified breed populations through the existing breed crosswalk. Preserve source, subdivision, observation, classification, and uncertainty. Do not split combined alleles, normalize rounded values, infer untested variants, or convert research frequencies into founder parameters without a separately reviewed calibration. S2 does not test every v1 locus; in particular, missing D, M, I, and T/R data do not imply absence.
+
+### Pilot implications
+
+Each pilot has S2 observations for the seven Color-related study marker labels. The examples below identify where a pilot's published observation is informative; they are rounded study observations, not founder-frequency assignments. A reported zero or nonzero is limited to the study sample. Labrador uses the verified combined population here; its UK versus UK Show subdivision remains unresolved.
+
+| Pilot / S2 population | Directly usable tested evidence | Calibration and additional research focus |
+| --- | --- | --- |
+| LR / LAB combined | MC1R `EM` and `e` reported; ASIP `a` and CBD103 `ky` are present as tested categories. | Preserve LAB subdivisions; resolve combined `KB or kbr`, ASIP and MITF interpretation, and missing loci. |
+| GR / GOLD combined | MC1R `e` is reported at 1.00 in the combined sample. | Do not infer masked loci from red expression; investigate intensity and population subdivisions. |
+| WV / WVIZ | MC1R `e` is reported at 1.00; tested TYRP1 brown variants are reported. | Evaluate brown-variant consolidation and rounding; study intensity and untested variants. |
+| DP / DOBP | MC1R `EM` is reported; tested TYRP1 brown variants are reported. | Investigate dilution and ASIP haplotypes; no frequency follows automatically from the research mapping. |
+| AS / AUSS | MC1R `EM` and `e` are reported; tested TYRP1 brown variants are reported. | Research merle separately; S2 does not test PMEL, and ASIP and spotting need additional interpretation. |
+| GD / DANE | MC1R `EM` and `ky` tested categories are reported. | Resolve the PSMB7 orientation conflict and obtain merle evidence; keep H/H viability separate. |
+| BC / BORD | MC1R `EM` and `e` are reported; tested TYRP1 brown variants are reported. | Investigate merle, population diversity, spotting and modern ASIP haplotypes. |
+| GW / GWHP | MC1R `EM` and `e` are reported; tested TYRP1 brown variants are reported. | Investigate ticking/roaning separately; the study's tail-length `T` is unrelated. |
+| DL / DALM combined | MC1R `EM` and `e` are reported; tested TYRP1 `bs` is reported. | Investigate distinctive spotting and T/R modifiers; retain UK and US subdivisions. |
+| PS / SPOO | MC1R `EM` and `e` are reported; tested TYRP1 brown variants are reported. | Use SPOO rather than combined Poodle; investigate intensity and independent modifiers. |
+| QK / ACKR | MC1R `EM` and `e` are reported; tested TYRP1 brown variants are reported. | Investigate S and T/R expression and terminology; competition varieties are separate. |
+
+These examples do not establish complete breed profiles. Per-population observations and counts remain in S2; inspect them before classifying an individual evidence record.
