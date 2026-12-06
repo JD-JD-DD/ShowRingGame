@@ -27,6 +27,8 @@ import {
 } from "@/server/services/kennelRun.service";
 import { createLitterWithCollisionRetry } from "@/server/services/litterPersistence.service";
 import { createPuppyGeneticsRandom01ForLitter } from "@/server/services/puppyGenetics.service";
+import { prepareOrdinaryWhelpColor, selectBreedingColorPolicy } from "@/server/services/ordinaryWhelpColor.service";
+import { finalizeGeneticViabilitySummary } from "@/server/services/geneticViabilityPersistence.service";
 import {
   getValidNegativeBrucellosisTest,
   infectPuppiesFromDamBrucellosis,
@@ -131,6 +133,7 @@ type PregnancyCheckResolutionOutcome =
 
 type WhelpingResolutionOutcome =
   | "WHELPED"
+  | "FAILED"
   | "REPRODUCTIVE_EMERGENCY"
   | "SKIPPED";
 
@@ -589,13 +592,14 @@ async function resolvePregnancyCheckAttempt(args: {
   });
 }
 
-async function resolveWhelpingAttempt(args: {
+export async function resolveWhelpingAttempt(args: {
   attemptId: string;
   currentEpoch: number;
 }): Promise<WhelpingResolutionOutcome> {
   const { attemptId, currentEpoch } = args;
 
   return db.$transaction(async (tx) => {
+    await tx.$queryRaw`SELECT "id" FROM "BreedingAttempt" WHERE "id" = ${attemptId} FOR UPDATE`;
     const fresh = await tx.breedingAttempt.findUnique({
       where: { id: attemptId },
       select: {
@@ -613,6 +617,8 @@ async function resolveWhelpingAttempt(args: {
         rngSeed: true,
         litterId: true,
         createdByKennelId: true,
+        colorViabilityPolicy: true,
+        colorDatasetRevision: true,
         sire: {
           select: {
             id: true,
@@ -628,6 +634,9 @@ async function resolveWhelpingAttempt(args: {
             traitTopline: true,
             genotype: true,
             geneticsVersion: true,
+            colorGenotype: true,
+            colorPhenotype: true,
+            colorDatasetRevision: true,
           },
         },
         dam: {
@@ -652,6 +661,9 @@ async function resolveWhelpingAttempt(args: {
             traitTopline: true,
             genotype: true,
             geneticsVersion: true,
+            colorGenotype: true,
+            colorPhenotype: true,
+            colorDatasetRevision: true,
           },
         },
       },
@@ -698,6 +710,7 @@ async function resolveWhelpingAttempt(args: {
       });
 
       if (trigger.triggered) {
+        if (fresh.colorViabilityPolicy === "PROSPECTIVE") throw new Error("Prospective Color whelping requires emergency integration before this attempt can be resolved.");
         try {
           const emergency = await tx.reproductiveEmergencyEvent.create({
             data: {
@@ -772,8 +785,27 @@ async function resolveWhelpingAttempt(args: {
       }
     }
 
-    const puppyDogIds = Array.from({ length: pupCount }, () => randomUUID());
-    const puppySexes = buildPuppySexes(String(rngSeed), pupCount);
+    const breedColorRows = await tx.$queryRaw<Array<{ colorActivationState: "PENDING" | "INITIALIZING" | "ACTIVE"; colorDatasetRevision: string | null }>>`
+      SELECT "colorActivationState", "colorDatasetRevision" FROM "Breed" WHERE "code2" = ${fresh.breedCode2} FOR SHARE
+    `;
+    if (breedColorRows.length !== 1) throw new Error("Whelp Color: breed was not found.");
+    const currentBreedColor = breedColorRows[0];
+    const isProspective = fresh.colorViabilityPolicy === "PROSPECTIVE";
+    const expressionRevision = isProspective ? fresh.colorDatasetRevision : currentBreedColor.colorActivationState === "ACTIVE" ? currentBreedColor.colorDatasetRevision : null;
+    if ((isProspective || currentBreedColor.colorActivationState === "ACTIVE") && !expressionRevision) throw new Error("Whelp Color: required reference revision is missing.");
+    const colorPlan = expressionRevision
+      ? prepareOrdinaryWhelpColor({ attemptId: fresh.id, breedCode2: fresh.breedCode2, revision: expressionRevision, policy: isProspective ? "PROSPECTIVE" : "GRANDFATHERED", candidateCount: pupCount, sire: fresh.sire, dam: fresh.dam })
+      : undefined;
+    if (colorPlan && colorPlan.survivors.length === 0) {
+      await finalizeGeneticViabilitySummary({ tx, attemptId: fresh.id, referenceRevision: fresh.colorDatasetRevision, summary: colorPlan.summary });
+      await tx.breedingAttempt.update({ where: { id: fresh.id }, data: { status: "FAILED", whelpedEpoch: null, litterId: null } });
+      if (fresh.createdByKennelId) await createKennelNotice({ client: tx, kennelId: fresh.createdByKennelId, type: "KENNEL_SERVICE", title: "Breeding resolved", body: "No puppies were born from this breeding.", currentEpoch, linkedDogId: fresh.damId });
+      return "FAILED";
+    }
+    const deliveredCount = colorPlan?.survivors.length ?? pupCount;
+    const puppyDogIds = Array.from({ length: deliveredCount }, () => randomUUID());
+    const candidateSexes = buildPuppySexes(String(rngSeed), pupCount);
+    const puppySexes = colorPlan ? colorPlan.survivors.map((candidate) => candidateSexes[candidate.candidateSlot - 1]) : candidateSexes;
     const pedigree = await loadPedigreeForCoi(tx, [
       fresh.sireId,
       fresh.damId,
@@ -804,7 +836,7 @@ async function resolveWhelpingAttempt(args: {
       },
       currentEpoch,
       litterId,
-      pupCount,
+      pupCount: deliveredCount,
       puppyDogIds,
       puppySexes,
       sireTraits: mapBreedingTraits(fresh.sire),
@@ -815,17 +847,18 @@ async function resolveWhelpingAttempt(args: {
       damGeneticsVersion: fresh.dam.geneticsVersion ?? (() => { throw new Error(`GEN-08 integrity failure: breeding attempt ${fresh.id} dam ${fresh.damId} is missing geneticsVersion.`); })(),
       coiPercent: pairingCoi.coiPercent,
       coiGenerationDepth: pairingCoi.generationDepth,
+      allowSinglePuppy: Boolean(colorPlan),
       random01: () => {
         const value = seeded01(`${rngSeed}:whelp:${noiseIndex}`);
         noiseIndex += 1;
         return value;
       },
-      puppyGeneticsRandom01: createPuppyGeneticsRandom01ForLitter({
+      puppyGeneticsRandom01: ((forLitter) => (order: number) => forLitter(colorPlan?.survivors[order - 1].candidateSlot ?? order))(createPuppyGeneticsRandom01ForLitter({
         breedingAttemptId: fresh.id, litterId, geneticsSeed: rngSeed,
         sire: { id: fresh.sireId, traits: mapBreedingTraits(fresh.sire), genotype: fresh.sire.genotype, geneticsVersion: fresh.sire.geneticsVersion },
         dam: { id: fresh.damId, traits: mapBreedingTraits(fresh.dam), genotype: fresh.dam.genotype, geneticsVersion: fresh.dam.geneticsVersion },
         coiPercent: pairingCoi.coiPercent,
-      }),
+      })),
     });
 
     const persistedLitter = await createLitterWithCollisionRetry({
@@ -855,7 +888,7 @@ async function resolveWhelpingAttempt(args: {
         : null;
 
     await tx.dog.createMany({
-      data: persistedLitter.puppies.map((puppy) => ({
+      data: persistedLitter.puppies.map((puppy, index) => ({
         id: puppy.dogId,
         ownerKennelId: fresh.createdByKennelId,
         kennelRunId: litterRun?.id ?? null,
@@ -878,6 +911,7 @@ async function resolveWhelpingAttempt(args: {
         coiGenerationDepth: outcome.litter.coiGenerationDepth,
         genotype: puppy.genotype,
         geneticsVersion: puppy.geneticsVersion,
+        ...(colorPlan?.survivors[index].persistence ?? {}),
         ...toPersistedDogTraits(puppy.traits),
       })),
     });
@@ -930,6 +964,7 @@ async function resolveWhelpingAttempt(args: {
       }
     }
 
+    if (colorPlan && isProspective) await finalizeGeneticViabilitySummary({ tx, attemptId: fresh.id, referenceRevision: fresh.colorDatasetRevision, summary: colorPlan.summary });
     await tx.breedingAttempt.update({
       where: { id: fresh.id },
       data: {
@@ -1032,6 +1067,8 @@ async function resolveDueBreedingProgress(args: {
               if (whelpOutcome === "WHELPED") {
                 summary.whelpedCount += 1;
                 whelpedThisAttempt = true;
+              } else if (whelpOutcome === "FAILED") {
+                summary.failedCount += 1;
               } else {
                 summary.skippedCount += 1;
               }
@@ -1055,6 +1092,8 @@ async function resolveDueBreedingProgress(args: {
 
         if (whelpOutcome === "WHELPED") {
           summary.whelpedCount += 1;
+        } else if (whelpOutcome === "FAILED") {
+          summary.failedCount += 1;
         } else {
           summary.skippedCount += 1;
         }
@@ -1364,6 +1403,7 @@ export async function createBreedingAttemptForKennel(args: {
   });
 
   const attempt = await db.$transaction(async (tx) => {
+    const colorPolicy = await selectBreedingColorPolicy({ tx, breedCode2: sire.breedCode2, sireId: sire.id, damId: dam.id });
     let studFeeAmount = 0;
     let studSellerKennelId: string | null = null;
     let studSellerBalanceAfter: number | null = null;
@@ -1787,6 +1827,7 @@ export async function createBreedingAttemptForKennel(args: {
         status: "INITIATED",
         createdByKennelId: kennelId,
         rngSeed,
+        ...colorPolicy,
         studFeeAmount: returnServiceContract ? 0 : studFeeAmount,
         notes: usesPublicStud
           ? returnServiceContract

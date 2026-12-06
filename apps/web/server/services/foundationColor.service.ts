@@ -11,7 +11,7 @@ let data: ValidatedBreedColorData | undefined;
 const profiles = new Map<string, Profile>();
 
 /** Deployment-owned reference files are loaded and validated lazily once per process. */
-function loadProfile(breedCode2: string, datasetRevision: string): Profile {
+export function loadBreedColorProfile(breedCode2: string, datasetRevision: string): Profile {
   const key = JSON.stringify([breedCode2, datasetRevision]);
   const cached = profiles.get(key);
   if (cached) return cached;
@@ -31,7 +31,7 @@ export async function prepareFoundationColor(args: { tx: Pick<Prisma.Transaction
   const { colorActivationState: state, colorDatasetRevision: revision } = rows[0];
   if (state === "PENDING" || state === "INITIALIZING") return undefined;
   if (state !== "ACTIVE" || !revision || revision.trim() !== revision) throw new Error(`Foundation Color: invalid active revision for breed ${args.breedCode2}.`);
-  const profile = (args.profileLoader ?? loadProfile)(args.breedCode2, revision);
+  const profile = (args.profileLoader ?? loadBreedColorProfile)(args.breedCode2, revision);
   if (profile.datasetRevision !== revision || profile.breed.breedCode2 !== args.breedCode2) throw new Error(`Foundation Color: reference profile mismatch for breed ${args.breedCode2}.`);
   return sampleFounderColor({ founderId: args.founderId, breedCode2: args.breedCode2, profile, purpose: "FOUNDATION" }).persistence;
 }
