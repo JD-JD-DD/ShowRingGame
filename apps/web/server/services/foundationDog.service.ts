@@ -29,6 +29,7 @@ import { ensureUncategorizedKennelRun } from "@/server/services/kennelRun.servic
 import { isDogRegistrationCollision, reserveDogRegistrations } from "@/server/services/dogRegistration.service";
 import { assessDisposableFoundationInventoryDog } from "@/server/services/disposableFoundationInventory.service";
 import { resolveFoundationPopulationContext, type FoundationPopulationContext } from "@/server/services/foundationPopulationContext.service";
+import { prepareFoundationColor } from "@/server/services/foundationColor.service";
 import {
   deriveCurrentVisibleCategoriesForDogDisplay,
   DISPLAY_HEALTH_EXPRESSION_CONDITION_CODES,
@@ -597,6 +598,7 @@ async function persistPreparedFoundationDog(args: {
   const { generated, litterOrder, askingPrice } = prepared;
   const finalSex = args.forcedSex ?? generated.dog.sex;
 
+  const color = await prepareFoundationColor({ tx, breedCode2: generated.dog.breedCode2, founderId: generated.dog.regNumber });
   await reserveDogRegistrations(tx, [generated.dog.regNumber]);
   const createdDog = await tx.dog.create({
       data: {
@@ -618,6 +620,7 @@ async function persistPreparedFoundationDog(args: {
         isFoundation: true,
         genotype: generated.dog.genotype,
         geneticsVersion: generated.dog.geneticsVersion,
+        ...(color ?? {}),
 
         ...toPersistedDogTraits(generated.dog.traits),
       },
