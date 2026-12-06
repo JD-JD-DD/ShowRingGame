@@ -1,0 +1,11 @@
+dataset_revision,genotype_version,phenotype_version,breed_code2,genetic_state,white_spotting,evidence_classification,source_ids,population_context,expression_rationale
+test-v1,showring-color-v1,showring-color-phenotype-v1,LR,S/S,NONE,DOCUMENTED,synthetic-1,Example population,Synthetic observation
+test-v1,showring-color-v1,showring-color-phenotype-v1,LR,S/si,MINIMAL,INFERRED,synthetic-2,Example population,Synthetic inference
+test-v1,showring-color-v1,showring-color-phenotype-v1,LR,S/sp,IRISH,ASSUMED,,,Synthetic assumption
+test-v1,showring-color-v1,showring-color-phenotype-v1,LR,S/sw,PIEBALD,ASSUMED,,,Synthetic assumption
+test-v1,showring-color-v1,showring-color-phenotype-v1,LR,si/si,EXTREME_WHITE,ASSUMED,,,Synthetic assumption
+test-v1,showring-color-v1,showring-color-phenotype-v1,LR,si/sp,NONE,ASSUMED,,,Synthetic assumption
+test-v1,showring-color-v1,showring-color-phenotype-v1,LR,si/sw,MINIMAL,ASSUMED,,,Synthetic assumption
+test-v1,showring-color-v1,showring-color-phenotype-v1,LR,sp/sp,IRISH,ASSUMED,,,Synthetic assumption
+test-v1,showring-color-v1,showring-color-phenotype-v1,LR,sp/sw,PIEBALD,ASSUMED,,,Synthetic assumption
+test-v1,showring-color-v1,showring-color-phenotype-v1,LR,sw/sw,EXTREME_WHITE,ASSUMED,,,Synthetic assumption

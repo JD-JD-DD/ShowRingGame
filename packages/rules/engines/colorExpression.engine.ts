@@ -31,8 +31,8 @@ export function resolveColorPhenotypeWithTickingRoaning(genotype: ColorGenotypeV
   return { ...base, tickingRoaning: base.whiteSpotting === "NONE" ? "NONE" : potential };
 }
 
-const SPOTTING_GENOTYPES: readonly SpottingGeneticState[] = ["S/S", "S/si", "S/sp", "S/sw", "si/si", "si/sp", "si/sw", "sp/sp", "sp/sw", "sw/sw"];
-const WHITE_SPOTTING_STATES: readonly WhiteSpottingState[] = ["NONE", "MINIMAL", "IRISH", "PIEBALD", "EXTREME_WHITE"];
+export const SPOTTING_GENOTYPES: readonly SpottingGeneticState[] = ["S/S", "S/si", "S/sp", "S/sw", "si/si", "si/sp", "si/sw", "sp/sp", "sp/sw", "sw/sw"];
+export const WHITE_SPOTTING_STATES: readonly WhiteSpottingState[] = ["NONE", "MINIMAL", "IRISH", "PIEBALD", "EXTREME_WHITE"];
 
 /** Uses an explicit complete context; S spotting remains separate from M/H depigmentation. */
 export function resolveColorPhenotypeWithWhiteSpotting(genotype: ColorGenotypeV1, context: WhiteSpottingExpressionContext): ColorPhenotypeWithWhiteSpotting {
