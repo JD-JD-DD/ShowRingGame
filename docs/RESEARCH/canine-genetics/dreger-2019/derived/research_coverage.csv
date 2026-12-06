@@ -1,315 +1,315 @@
 showring_code2,showring_breed_name,verified_research_populations,candidate_research_populations,available_color_markers,candidate_s2_markers,missing_marker_coverage,overall_research_coverage,outstanding_identity_questions
-LR,Labrador Retriever,,LAB (UK Show) | LAB (US Field) | LAB (US Show) | LAB combined,,ASIP | CBD103 | MC1R | MITF | PSMB71 | RALY | TYRP1,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; candidate association from prior archive review is unverified.
-GR,Golden Retriever,,GOLD (UK) | GOLD (US) | GOLD combined,,ASIP | CBD103 | MC1R | MITF | PSMB71 | RALY | TYRP1,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; candidate association from prior archive review is unverified.
-GP,German Shorthaired Pointer,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
-SL,Saluki,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
-IW,Irish Wolfhound,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
-BG,Beagle,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
-BX,Boxer,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
-RT,Rottweiler,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
-LB,Leonberger,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
-SB,Staffordshire Bull Terrier,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
-BO,Bedlington Terrier,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
-NW,Norwich Terrier,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
-CH,Chihuahua,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
-IG,Italian Greyhound,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
-BQ,Brussels Griffon,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
-PS,Poodle Standard,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
-BD,Bulldog,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
-FB,French Bulldog,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
-GM,German Shepherd Dog,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
-BC,Border Collie,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
-AS,Australian Shepherd,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
-CB,Chesapeake Bay Retriever,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
-VZ,Vizsla,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
-WM,Weimaraner,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
-GH,Greyhound,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
-PH,Pharaoh Hound,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
-GD,Great Dane,,DANE,,ASIP | CBD103 | MC1R | MITF | PSMB71 | RALY | TYRP1,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; candidate association from prior archive review is unverified.
-MD,Bernese Mountain Dog,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
-CC,Cane Corso,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
-SC,Scottish Terrier,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
-WT,Welsh Terrier,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
-PP,Papillon,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
-TP,Toy Poodle,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
-CI,Chinese Crested,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
-DL,Dalmatian,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
-CO,Chow Chow,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
-SK,Schipperke,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
-AY,Belgian Sheepdog,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
-BR,Briard,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
-PU,Puli,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
-PB,American Pit Bull Terrier,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
-BZ,Borzoi,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
-DT,Nova Scotia Duck Tolling Retriever,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
-GS,Gordon Setter,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
-IS,Irish Setter,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
-BL,Bloodhound,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
-TM,Tibetan Mastiff,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
-SY,Samoyed,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
-AT,Airedale Terrier,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
-BU,Bull Terrier,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
-PR,Parson Russell Terrier,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
-AP,Affenpinscher,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
-CK,Cavalier King Charles Spaniel,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
-HV,Havanese,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
-SI,Shiba Inu,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
-LA,Lhasa Apso,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
-BS,Boston Terrier,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
-KM,Komondor,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
-CG,Canaan Dog,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
-AB,American Bulldog,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
-OH,Otterhound,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
-HR,Harrier,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
-WV,Wirehaired Vizsla,,WVIZ,,ASIP | CBD103 | MC1R | MITF | PSMB71 | RALY | TYRP1,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; candidate association from prior archive review is unverified.
-PT,Pointer,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
-SP,Spinone Italiano,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
-WP,Whippet,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
-RB,Redbone Coonhound,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
-SA,Saint Bernard,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
-SW,Greater Swiss Mountain Dog,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
-SH,Siberian Husky,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
-ST,American Staffordshire Terrier,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
-TB,Border Terrier,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
-DD,Dandie Dinmont Terrier,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
-ML,Maltese,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
-SZ,Shih Tzu,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
-YT,Yorkshire Terrier,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
-AE,American Eskimo Dog,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
-TS,Tibetan Spaniel,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
-XL,Xoloitzcuintli,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
-OE,Old English Sheepdog,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
-BM,Belgian Malinois,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
-BV,Bouvier des Flandres,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
-PV,Petit Basset Griffon Vendeen,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
-BY,Brittany,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
-ES,English Setter,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
-BI,Bracco Italiano,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
-SD,Scottish Deerhound,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
-IH,Ibizan Hound,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
-EX,English Foxhound,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
-DP,Doberman Pinscher,,DOBP,,ASIP | CBD103 | MC1R | MITF | PSMB71 | RALY | TYRP1,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; candidate association from prior archive review is unverified.
-DB,Dogue de Bordeaux,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
-WH,West Highland White Terrier,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
-TF,Toy Fox Terrier,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
-PK,Pekingese,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
-JC,Japanese Chin,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
-MP,Miniature Pinscher,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
-PM,Poodle Miniature,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
-TT,Tibetan Terrier,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
-CU,Coton de Tulear,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
-SS,Shetland Sheepdog,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
-AV,Belgian Tervuren,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
-BE,Beauceron,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
-DA,Dogo Argentino,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
-KB,Kerry Blue Terrier,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
-CR,Curly-Coated Retriever,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
-LG,Lagotto Romagnolo,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
-SM,Small Munsterlander,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
-AF,Afghan Hound,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
-BH,Basset Hound,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
-AX,American Foxhound,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
-NF,Newfoundland,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
-AK,Akita,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
-AM,Alaskan Malamute,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
-NT,Norfolk Terrier,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
-PE,Pomeranian,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
-ET,English Toy Spaniel,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
-BW,Biewer Terrier,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
-EU,Eurasier,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
-DS,Dutch Shepherd,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
-SV,Swedish Vallhund,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
-PG,Polish Lowland Sheepdog,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
-JD,Korean Jindo,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
-CD,Carolina Dog,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
-AU,Australian Terrier,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
-MT,Manchester Terrier,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
-FR,Flat-Coated Retriever,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
-GW,German Wirehaired Pointer,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
-BJ,Basenji,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
-BT,Black and Tan Coonhound,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
-KH,Keeshond,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
-CN,Chinook,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
-PL,Phalene,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
-RS,Russian Toy,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
-PQ,Peruvian Inca Orchid,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
-KR,Kromfohrlander,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
-CP,Catalan Sheepdog,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
-BB,Boerboel,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
-FL,Finnish Lapphund,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
-WS,White Swiss Shepherd,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
-TD,Taiwan Dog,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
-GV,Grand Basset Griffon Vendeen,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
-AH,American Hairless Terrier,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
-IT,Irish Terrier,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
-SN,Soft Coated Wheaten Terrier,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
-AZ,Azawakh,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
-AN,Anatolian Shepherd,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
-MB,Miniature Bull Terrier,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
-CT,Cairn Terrier,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
-GI,Glen of Imaal Terrier,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
-LW,Lowchen,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
-TR,Thai Ridgeback,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
-LK,Belgian Laekenois,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
-PX,Pumi,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
-KG,Kangal Dog,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
-CA,Central Asian Shepherd,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
-BA,Bouvier des Ardennes,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
-NG,New Guinea Singing Dog,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
-DR,Drever,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
-PO,Porcelaine,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
-BK,Bluetick Coonhound,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
-SJ,Skye Terrier,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
-MI,Mudi,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
-BP,Bergamasco Sheepdog,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
-AD,Appenzeller Sennenhund,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
-SF,Saarloos Wolfdog,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
-AC,Azores Cattle Dog,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
-FA,Fila Brasileiro,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
-TA,Thai Bangkaew Dog,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
-PA,Podenco Andaluz,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
-AR,Artois Hound,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
-CY,Cesky Terrier,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
-LT,Lakeland Terrier,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
-SE,Sealyham Terrier,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
-RA,Rat Terrier,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
-EN,Entlebucher Mountain Dog,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
-CS,Caucasian Shepherd,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
-PD,Perro de Presa Canario,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
-PY,Pyrenean Shepherd,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
-SR,South Russian Ovcharka,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
-AA,Basque Shepherd,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
-HS,Hamiltonstovare,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
-BN,Black Norwegian Elkhound,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
-TW,Treeing Walker Coonhound,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
-BF,Bullmastiff,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
-TI,Tosa Inu,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
-CE,Cirneco dell'Etna,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
-NE,Norwegian Elkhound,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
-SG,Sloughi,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
-PC,Podenco Canario,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
-PZ,Portuguese Podengo,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
-FS,Finnish Spitz,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
-KD,Karelian Bear Dog,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
-HH,Halden Hound,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
-HY,Hygen Hound,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
-GB,Grand Bleu de Gascogne,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
-RR,Rhodesian Ridgeback,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
-KK,Alaskan Klee Kai,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
-ZB,Bolognese,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
-VL,Czechoslovakian Vlciak,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
-JA,Japanese Akitainu,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
-GG,German Spitz,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
-KN,Kai Ken,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
-NB,Norrbottenspets,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
-PN,Pyrenean Mastiff,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
-YL,Yakutian Laika,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
-YY,Australian Cattle Dog,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
-AW,American Water Spaniel,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
-YK,Boykin Spaniel,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
-CL,Clumber Spaniel,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
-QK,Cocker Spaniel,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
-EG,English Cocker Spaniel,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
-ER,English Springer Spaniel,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
-EC,American English Coonhound,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
-DH,Dachshund,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
-QR,Black Russian Terrier,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
-ZF,Bichon Frise,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
-ZX,Chinese Shar-Pei,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
-VC,Bearded Collie,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
-WC,Cardigan Welsh Corgi,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
-OL,Collie,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
-FD,Field Spaniel,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
-RW,Irish Red and White Setter,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
-UW,Irish Water Spaniel,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
-GN,German Pinscher,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
-GZ,Giant Schnauzer,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
-GY,Great Pyrenees,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
-KU,Kuvasz,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
-MF,Mastiff,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
-NM,Neapolitan Mastiff,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
-MZ,Miniature Schnauzer,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
-NL,Norwegian Lundehund,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
-IC,Icelandic Sheepdog,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
-NR,Norwegian Buhund,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
-SU,Sussex Spaniel,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
-WE,Welsh Springer Spaniel,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
-WG,Wirehaired Pointing Griffon,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
-LP,Plott,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
-QQ,Portuguese Podengo Pequeno,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
-WD,Portuguese Water Dog,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
-ZS,Standard Schnauzer,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
-RU,Russell Terrier,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
-XF,Smooth Fox Terrier,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
-WF,Wire Fox Terrier,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
-UG,Pug,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
-SQ,Silky Terrier,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
-PW,Pembroke Welsh Corgi,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
-FV,Basset Fauve de Bretagne,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
-RD,Silken Windhound,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
-FW,Danish-Swedish Farmdogs,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
-TC,Toy Manchester Terrier,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
-TE,Teddy Roosevelt Terrier,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
-WA,Spanish Water Dog,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
-RE,Russian Tsvetnaya Bolonka,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
-ND,Nederlandse Kooikerhondje,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
-MA,Miniature American Shepherd,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
-LH,Lancashire Heeler,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
-PJ,Berger Picard,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
-TG,Barbet,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
-HO,Hovawart,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
-LN,Nenets Herding Laika,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
-AL,American Leopard Hound,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
-AI,Australian Kelpie,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
-AQ,Australian Stumpy Tail Cattle Dog,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
-AO,Barbado da Terceira,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
-MS,Bavarian Mountain Scent Hound,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
-LU,Blue Picardy Spaniel,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
-OM,Bohemian Shepherd,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
-RQ,Braque du Bourbonnais,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
-FP,Braque Francais Pyrenean,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
-RI,Braque Saint-Germain,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
-RZ,Brazilian Terrier,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
-RO,Broholmer,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
-LO,Calupoh,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
-CM,Canadian Eskimo Dog,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
-LD,Catahoula Leopard Dog,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
-RN,Croatian Sheepdog,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
-DW,Deutscher Wachtelhund,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
-DE,Drentsche Patrijshond,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
-EM,Estrela Mountain Dog,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
-FE,French Spaniel,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
-GL,German Longhaired Pointer,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
-HA,Hanoverian Scenthound,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
-HK,Hokkaido,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
-JG,Jagdterrier,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
-JS,Japanese Spitz,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
-JT,Japanese Terrier,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
-KI,Kishu Ken,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
-LI,Lapponian Herder,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
-LM,Large Munsterlander,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
-LC,Lucas Terrier,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
-MC,Mountain Cur,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
-OD,Old Danish Pointer,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
-PI,Pont-Audemer Spaniel,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
-OR,Portuguese Pointer,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
-OT,Portuguese Sheepdog,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
-UD,Pudelpointer,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
-RF,Rafeiro do Alentejo,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
-RM,Romanian Carpathian Shepherd,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
-RH,Romanian Mioritic Shepherd Dog,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
-HP,Schapendoes,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
-EI,Segugio Italiano,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
-HI,Shikoku Ken,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
-LV,Slovensky Cuvac,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
-LE,Slovensky Kopov,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
-OV,Slovakian Wirehaired Pointer,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
-PF,Spanish Mastiff,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
-TY,Stabyhoun,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
-WI,Swedish Lapphund,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
-TO,Tornjak,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
-TH,Transylvania Hound,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
-TN,Treeing Tennessee Brindle,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
-VI,Volpino Italiano,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
-WR,Wetterhoun,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
-WK,Working Kelpie,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
+LR,Labrador Retriever,LAB (US Field) | LAB (US Show) | LAB combined,LAB (UK Show),ASIP | CBD103 | MC1R | MITF | PSMB71 | RALY | TYRP1,ASIP | CBD103 | MC1R | MITF | PSMB71 | RALY | TYRP1,S2 does not cover all v1 mechanisms; unspecified or unverified is not absence,VERIFIED_S2_PARTIAL,"LAB (UK Show): Breed matches S1, but S2 population label does not exactly match an S1 abbreviation."
+GR,Golden Retriever,GOLD (UK) | GOLD (US) | GOLD combined,,ASIP | CBD103 | MC1R | MITF | PSMB71 | RALY | TYRP1,,S2 does not cover all v1 mechanisms; unspecified or unverified is not absence,VERIFIED_S2_PARTIAL,
+GP,German Shorthaired Pointer,GSHP (UK) | GSHP (US) | GSHP combined,,ASIP | CBD103 | MC1R | MITF | PSMB71 | RALY | TYRP1,,S2 does not cover all v1 mechanisms; unspecified or unverified is not absence,VERIFIED_S2_PARTIAL,
+SL,Saluki,SALU,,ASIP | CBD103 | MC1R | MITF | PSMB71 | RALY | TYRP1,,S2 does not cover all v1 mechanisms; unspecified or unverified is not absence,VERIFIED_S2_PARTIAL,
+IW,Irish Wolfhound,IWOF,,ASIP | CBD103 | MC1R | MITF | PSMB71 | RALY | TYRP1,,S2 does not cover all v1 mechanisms; unspecified or unverified is not absence,VERIFIED_S2_PARTIAL,
+BG,Beagle,BEAG (UK) | BEAG (US Field) | BEAG (US Show) | BEAG combined,,ASIP | CBD103 | MC1R | MITF | PSMB71 | RALY | TYRP1,,S2 does not cover all v1 mechanisms; unspecified or unverified is not absence,VERIFIED_S2_PARTIAL,
+BX,Boxer,BOX,,ASIP | CBD103 | MC1R | MITF | PSMB71 | RALY | TYRP1,,S2 does not cover all v1 mechanisms; unspecified or unverified is not absence,VERIFIED_S2_PARTIAL,
+RT,Rottweiler,ROTT,,ASIP | CBD103 | MC1R | MITF | PSMB71 | RALY | TYRP1,,S2 does not cover all v1 mechanisms; unspecified or unverified is not absence,VERIFIED_S2_PARTIAL,
+LB,Leonberger,,,,,S2 does not cover all v1 mechanisms; unspecified or unverified is not absence,UNKNOWN_IDENTITY,"No exact S1 breed name; alias, absence, or variety relationship requires review."
+SB,Staffordshire Bull Terrier,STAF,,ASIP | CBD103 | MC1R | MITF | PSMB71 | RALY | TYRP1,,S2 does not cover all v1 mechanisms; unspecified or unverified is not absence,VERIFIED_S2_PARTIAL,
+BO,Bedlington Terrier,BEDT,,ASIP | CBD103 | MC1R | MITF | PSMB71 | RALY | TYRP1,,S2 does not cover all v1 mechanisms; unspecified or unverified is not absence,VERIFIED_S2_PARTIAL,
+NW,Norwich Terrier,NOWT,,ASIP | CBD103 | MC1R | MITF | PSMB71 | RALY | TYRP1,,S2 does not cover all v1 mechanisms; unspecified or unverified is not absence,VERIFIED_S2_PARTIAL,
+CH,Chihuahua,CHIH,,ASIP | CBD103 | MC1R | MITF | PSMB71 | RALY | TYRP1,,S2 does not cover all v1 mechanisms; unspecified or unverified is not absence,VERIFIED_S2_PARTIAL,
+IG,Italian Greyhound,ITGY,,ASIP | CBD103 | MC1R | MITF | PSMB71 | RALY | TYRP1,,S2 does not cover all v1 mechanisms; unspecified or unverified is not absence,VERIFIED_S2_PARTIAL,
+BQ,Brussels Griffon,BRUS,,ASIP | CBD103 | MC1R | MITF | PSMB71 | RALY | TYRP1,,S2 does not cover all v1 mechanisms; unspecified or unverified is not absence,VERIFIED_S2_PARTIAL,
+PS,Poodle Standard,SPOO,,ASIP | CBD103 | MC1R | MITF | PSMB71 | RALY | TYRP1,,S2 does not cover all v1 mechanisms; unspecified or unverified is not absence,VERIFIED_S2_PARTIAL,
+BD,Bulldog,BULD,,ASIP | CBD103 | MC1R | MITF | PSMB71 | RALY | TYRP1,,S2 does not cover all v1 mechanisms; unspecified or unverified is not absence,VERIFIED_S2_PARTIAL,
+FB,French Bulldog,FBUL,,ASIP | CBD103 | MC1R | MITF | PSMB71 | RALY | TYRP1,,S2 does not cover all v1 mechanisms; unspecified or unverified is not absence,VERIFIED_S2_PARTIAL,
+GM,German Shepherd Dog,GSD,,ASIP | CBD103 | MC1R | MITF | PSMB71 | RALY | TYRP1,,S2 does not cover all v1 mechanisms; unspecified or unverified is not absence,VERIFIED_S2_PARTIAL,
+BC,Border Collie,BORD,,ASIP | CBD103 | MC1R | MITF | PSMB71 | RALY | TYRP1,,S2 does not cover all v1 mechanisms; unspecified or unverified is not absence,VERIFIED_S2_PARTIAL,
+AS,Australian Shepherd,AUSS,,ASIP | CBD103 | MC1R | MITF | PSMB71 | RALY | TYRP1,,S2 does not cover all v1 mechanisms; unspecified or unverified is not absence,VERIFIED_S2_PARTIAL,
+CB,Chesapeake Bay Retriever,CPBR,,ASIP | CBD103 | MC1R | MITF | PSMB71 | RALY | TYRP1,,S2 does not cover all v1 mechanisms; unspecified or unverified is not absence,VERIFIED_S2_PARTIAL,
+VZ,Vizsla,VIZS (UK) | VIZS (US) | VIZS combined,,ASIP | CBD103 | MC1R | MITF | PSMB71 | RALY | TYRP1,,S2 does not cover all v1 mechanisms; unspecified or unverified is not absence,VERIFIED_S2_PARTIAL,
+WM,Weimaraner,WEIM (UK) | WEIM (US) | WEIM combined,,ASIP | CBD103 | MC1R | MITF | PSMB71 | RALY | TYRP1,,S2 does not cover all v1 mechanisms; unspecified or unverified is not absence,VERIFIED_S2_PARTIAL,
+GH,Greyhound,GREY (Racing) | GREY (Show) | GREY combined,,ASIP | CBD103 | MC1R | MITF | PSMB71 | RALY | TYRP1,,S2 does not cover all v1 mechanisms; unspecified or unverified is not absence,VERIFIED_S2_PARTIAL,
+PH,Pharaoh Hound,PHAR,,ASIP | CBD103 | MC1R | MITF | PSMB71 | RALY | TYRP1,,S2 does not cover all v1 mechanisms; unspecified or unverified is not absence,VERIFIED_S2_PARTIAL,
+GD,Great Dane,DANE,,ASIP | CBD103 | MC1R | MITF | PSMB71 | RALY | TYRP1,,S2 does not cover all v1 mechanisms; unspecified or unverified is not absence,VERIFIED_S2_PARTIAL,
+MD,Bernese Mountain Dog,BMD,,ASIP | CBD103 | MC1R | MITF | PSMB71 | RALY | TYRP1,,S2 does not cover all v1 mechanisms; unspecified or unverified is not absence,VERIFIED_S2_PARTIAL,
+CC,Cane Corso,CANE,,ASIP | CBD103 | MC1R | MITF | PSMB71 | RALY | TYRP1,,S2 does not cover all v1 mechanisms; unspecified or unverified is not absence,VERIFIED_S2_PARTIAL,
+SC,Scottish Terrier,SCOT,,ASIP | CBD103 | MC1R | MITF | PSMB71 | RALY | TYRP1,,S2 does not cover all v1 mechanisms; unspecified or unverified is not absence,VERIFIED_S2_PARTIAL,
+WT,Welsh Terrier,WELT (UK) | WELT (US) | WELT combined,,ASIP | CBD103 | MC1R | MITF | PSMB71 | RALY | TYRP1,,S2 does not cover all v1 mechanisms; unspecified or unverified is not absence,VERIFIED_S2_PARTIAL,
+PP,Papillon,,,,,S2 does not cover all v1 mechanisms; unspecified or unverified is not absence,VERIFIED_S1_ONLY,S1 breed name matches; no verified corresponding S2 identifier.
+TP,Toy Poodle,,TPOO,,ASIP | CBD103 | MC1R | MITF | PSMB71 | RALY | TYRP1,S2 does not cover all v1 mechanisms; unspecified or unverified is not absence,VARIETY_REVIEW_REQUIRED,TPOO: S1 explicitly names a physical variety; catalog/competition identity relationship requires review.
+CI,Chinese Crested,CRES,,ASIP | CBD103 | MC1R | MITF | PSMB71 | RALY | TYRP1,,S2 does not cover all v1 mechanisms; unspecified or unverified is not absence,VERIFIED_S2_PARTIAL,
+DL,Dalmatian,DALM (UK) | DALM (US) | DALM combined,,ASIP | CBD103 | MC1R | MITF | PSMB71 | RALY | TYRP1,,S2 does not cover all v1 mechanisms; unspecified or unverified is not absence,VERIFIED_S2_PARTIAL,
+CO,Chow Chow,CHOW,,ASIP | CBD103 | MC1R | MITF | PSMB71 | RALY | TYRP1,,S2 does not cover all v1 mechanisms; unspecified or unverified is not absence,VERIFIED_S2_PARTIAL,
+SK,Schipperke,SKIP (UK) | SKIP (US) | SKIP combined,,ASIP | CBD103 | MC1R | MITF | PSMB71 | RALY | TYRP1,,S2 does not cover all v1 mechanisms; unspecified or unverified is not absence,VERIFIED_S2_PARTIAL,
+AY,Belgian Sheepdog,BELS,,ASIP | CBD103 | MC1R | MITF | PSMB71 | RALY | TYRP1,,S2 does not cover all v1 mechanisms; unspecified or unverified is not absence,VERIFIED_S2_PARTIAL,
+BR,Briard,BRIA,,ASIP | CBD103 | MC1R | MITF | PSMB71 | RALY | TYRP1,,S2 does not cover all v1 mechanisms; unspecified or unverified is not absence,VERIFIED_S2_PARTIAL,
+PU,Puli,PULI,,ASIP | CBD103 | MC1R | MITF | PSMB71 | RALY | TYRP1,,S2 does not cover all v1 mechanisms; unspecified or unverified is not absence,VERIFIED_S2_PARTIAL,
+PB,American Pit Bull Terrier,,,,,S2 does not cover all v1 mechanisms; unspecified or unverified is not absence,UNKNOWN_IDENTITY,"No exact S1 breed name; alias, absence, or variety relationship requires review."
+BZ,Borzoi,BORZ,,ASIP | CBD103 | MC1R | MITF | PSMB71 | RALY | TYRP1,,S2 does not cover all v1 mechanisms; unspecified or unverified is not absence,VERIFIED_S2_PARTIAL,
+DT,Nova Scotia Duck Tolling Retriever,NSDT,,ASIP | CBD103 | MC1R | MITF | PSMB71 | RALY | TYRP1,,S2 does not cover all v1 mechanisms; unspecified or unverified is not absence,VERIFIED_S2_PARTIAL,
+GS,Gordon Setter,GORD,,ASIP | CBD103 | MC1R | MITF | PSMB71 | RALY | TYRP1,,S2 does not cover all v1 mechanisms; unspecified or unverified is not absence,VERIFIED_S2_PARTIAL,
+IS,Irish Setter,ISET (UK) | ISET (US) | ISET combined,,ASIP | CBD103 | MC1R | MITF | PSMB71 | RALY | TYRP1,,S2 does not cover all v1 mechanisms; unspecified or unverified is not absence,VERIFIED_S2_PARTIAL,
+BL,Bloodhound,BLDH,,ASIP | CBD103 | MC1R | MITF | PSMB71 | RALY | TYRP1,,S2 does not cover all v1 mechanisms; unspecified or unverified is not absence,VERIFIED_S2_PARTIAL,
+TM,Tibetan Mastiff,TIBM (China) | TIBM (US) | TIBM combined,,ASIP | CBD103 | MC1R | MITF | PSMB71 | RALY | TYRP1,,S2 does not cover all v1 mechanisms; unspecified or unverified is not absence,VERIFIED_S2_PARTIAL,
+SY,Samoyed,SAMO,,ASIP | CBD103 | MC1R | MITF | PSMB71 | RALY | TYRP1,,S2 does not cover all v1 mechanisms; unspecified or unverified is not absence,VERIFIED_S2_PARTIAL,
+AT,Airedale Terrier,AIRT,,ASIP | CBD103 | MC1R | MITF | PSMB71 | RALY | TYRP1,,S2 does not cover all v1 mechanisms; unspecified or unverified is not absence,VERIFIED_S2_PARTIAL,
+BU,Bull Terrier,BULT,,ASIP | CBD103 | MC1R | MITF | PSMB71 | RALY | TYRP1,,S2 does not cover all v1 mechanisms; unspecified or unverified is not absence,VERIFIED_S2_PARTIAL,
+PR,Parson Russell Terrier,PRUS,,ASIP | CBD103 | MC1R | MITF | PSMB71 | RALY | TYRP1,,S2 does not cover all v1 mechanisms; unspecified or unverified is not absence,VERIFIED_S2_PARTIAL,
+AP,Affenpinscher,AFFN,,ASIP | CBD103 | MC1R | MITF | PSMB71 | RALY | TYRP1,,S2 does not cover all v1 mechanisms; unspecified or unverified is not absence,VERIFIED_S2_PARTIAL,
+CK,Cavalier King Charles Spaniel,CKCS,,ASIP | CBD103 | MC1R | MITF | PSMB71 | RALY | TYRP1,,S2 does not cover all v1 mechanisms; unspecified or unverified is not absence,VERIFIED_S2_PARTIAL,
+HV,Havanese,HAVA,,ASIP | CBD103 | MC1R | MITF | PSMB71 | RALY | TYRP1,,S2 does not cover all v1 mechanisms; unspecified or unverified is not absence,VERIFIED_S2_PARTIAL,
+SI,Shiba Inu,,,,,S2 does not cover all v1 mechanisms; unspecified or unverified is not absence,UNKNOWN_IDENTITY,"No exact S1 breed name; alias, absence, or variety relationship requires review."
+LA,Lhasa Apso,LHAS (UK) | LHAS (US) | LHAS combined,,ASIP | CBD103 | MC1R | MITF | PSMB71 | RALY | TYRP1,,S2 does not cover all v1 mechanisms; unspecified or unverified is not absence,VERIFIED_S2_PARTIAL,
+BS,Boston Terrier,BOST,,ASIP | CBD103 | MC1R | MITF | PSMB71 | RALY | TYRP1,,S2 does not cover all v1 mechanisms; unspecified or unverified is not absence,VERIFIED_S2_PARTIAL,
+KM,Komondor,KOMO,,ASIP | CBD103 | MC1R | MITF | PSMB71 | RALY | TYRP1,,S2 does not cover all v1 mechanisms; unspecified or unverified is not absence,VERIFIED_S2_PARTIAL,
+CG,Canaan Dog,CAAN,,ASIP | CBD103 | MC1R | MITF | PSMB71 | RALY | TYRP1,,S2 does not cover all v1 mechanisms; unspecified or unverified is not absence,VERIFIED_S2_PARTIAL,
+AB,American Bulldog,ABUL,,ASIP | CBD103 | MC1R | MITF | PSMB71 | RALY | TYRP1,,S2 does not cover all v1 mechanisms; unspecified or unverified is not absence,VERIFIED_S2_PARTIAL,
+OH,Otterhound,OTTR,,ASIP | CBD103 | MC1R | MITF | PSMB71 | RALY | TYRP1,,S2 does not cover all v1 mechanisms; unspecified or unverified is not absence,VERIFIED_S2_PARTIAL,
+HR,Harrier,HARR,,ASIP | CBD103 | MC1R | MITF | PSMB71 | RALY | TYRP1,,S2 does not cover all v1 mechanisms; unspecified or unverified is not absence,VERIFIED_S2_PARTIAL,
+WV,Wirehaired Vizsla,WVIZ,,ASIP | CBD103 | MC1R | MITF | PSMB71 | RALY | TYRP1,,S2 does not cover all v1 mechanisms; unspecified or unverified is not absence,VERIFIED_S2_PARTIAL,
+PT,Pointer,PNTR,,ASIP | CBD103 | MC1R | MITF | PSMB71 | RALY | TYRP1,,S2 does not cover all v1 mechanisms; unspecified or unverified is not absence,VERIFIED_S2_PARTIAL,
+SP,Spinone Italiano,,,,,S2 does not cover all v1 mechanisms; unspecified or unverified is not absence,UNKNOWN_IDENTITY,"No exact S1 breed name; alias, absence, or variety relationship requires review."
+WP,Whippet,WHIP (Racing) | WHIP combined,WHIP (UK Show) | WHIP (US Show),ASIP | CBD103 | MC1R | MITF | PSMB71 | RALY | TYRP1,ASIP | CBD103 | MC1R | MITF | PSMB71 | RALY | TYRP1,S2 does not cover all v1 mechanisms; unspecified or unverified is not absence,VERIFIED_S2_PARTIAL,"WHIP (UK Show): Breed matches S1, but S2 population label does not exactly match an S1 abbreviation. | WHIP (US Show): Breed matches S1, but S2 population label does not exactly match an S1 abbreviation."
+RB,Redbone Coonhound,,,,,S2 does not cover all v1 mechanisms; unspecified or unverified is not absence,VERIFIED_S1_ONLY,S1 breed name matches; no verified corresponding S2 identifier.
+SA,Saint Bernard,,,,,S2 does not cover all v1 mechanisms; unspecified or unverified is not absence,UNKNOWN_IDENTITY,"No exact S1 breed name; alias, absence, or variety relationship requires review."
+SW,Greater Swiss Mountain Dog,,,,,S2 does not cover all v1 mechanisms; unspecified or unverified is not absence,UNKNOWN_IDENTITY,"No exact S1 breed name; alias, absence, or variety relationship requires review."
+SH,Siberian Husky,HUSK,,ASIP | CBD103 | MC1R | MITF | PSMB71 | RALY | TYRP1,,S2 does not cover all v1 mechanisms; unspecified or unverified is not absence,VERIFIED_S2_PARTIAL,
+ST,American Staffordshire Terrier,AMST,,ASIP | CBD103 | MC1R | MITF | PSMB71 | RALY | TYRP1,,S2 does not cover all v1 mechanisms; unspecified or unverified is not absence,VERIFIED_S2_PARTIAL,
+TB,Border Terrier,BORT,,ASIP | CBD103 | MC1R | MITF | PSMB71 | RALY | TYRP1,,S2 does not cover all v1 mechanisms; unspecified or unverified is not absence,VERIFIED_S2_PARTIAL,
+DD,Dandie Dinmont Terrier,DDMT,,ASIP | CBD103 | MC1R | MITF | PSMB71 | RALY | TYRP1,,S2 does not cover all v1 mechanisms; unspecified or unverified is not absence,VERIFIED_S2_PARTIAL,
+ML,Maltese,MALT (UK) | MALT (US) | MALT combined,,ASIP | CBD103 | MC1R | MITF | PSMB71 | RALY | TYRP1,,S2 does not cover all v1 mechanisms; unspecified or unverified is not absence,VERIFIED_S2_PARTIAL,
+SZ,Shih Tzu,SHIH,,ASIP | CBD103 | MC1R | MITF | PSMB71 | RALY | TYRP1,,S2 does not cover all v1 mechanisms; unspecified or unverified is not absence,VERIFIED_S2_PARTIAL,
+YT,Yorkshire Terrier,YORK (UK) | YORK (US) | YORK combined,,ASIP | CBD103 | MC1R | MITF | PSMB71 | RALY | TYRP1,,S2 does not cover all v1 mechanisms; unspecified or unverified is not absence,VERIFIED_S2_PARTIAL,
+AE,American Eskimo Dog,AESK,,ASIP | CBD103 | MC1R | MITF | PSMB71 | RALY | TYRP1,,S2 does not cover all v1 mechanisms; unspecified or unverified is not absence,VERIFIED_S2_PARTIAL,
+TS,Tibetan Spaniel,TIBS,,ASIP | CBD103 | MC1R | MITF | PSMB71 | RALY | TYRP1,,S2 does not cover all v1 mechanisms; unspecified or unverified is not absence,VERIFIED_S2_PARTIAL,
+XL,Xoloitzcuintli,XOLO,,ASIP | CBD103 | MC1R | MITF | PSMB71 | RALY | TYRP1,,S2 does not cover all v1 mechanisms; unspecified or unverified is not absence,VERIFIED_S2_PARTIAL,
+OE,Old English Sheepdog,OES,,ASIP | CBD103 | MC1R | MITF | PSMB71 | RALY | TYRP1,,S2 does not cover all v1 mechanisms; unspecified or unverified is not absence,VERIFIED_S2_PARTIAL,
+BM,Belgian Malinois,BMAL,,ASIP | CBD103 | MC1R | MITF | PSMB71 | RALY | TYRP1,,S2 does not cover all v1 mechanisms; unspecified or unverified is not absence,VERIFIED_S2_PARTIAL,
+BV,Bouvier des Flandres,,,,,S2 does not cover all v1 mechanisms; unspecified or unverified is not absence,UNKNOWN_IDENTITY,"No exact S1 breed name; alias, absence, or variety relationship requires review."
+PV,Petit Basset Griffon Vendeen,,,,,S2 does not cover all v1 mechanisms; unspecified or unverified is not absence,UNKNOWN_IDENTITY,"No exact S1 breed name; alias, absence, or variety relationship requires review."
+BY,Brittany,BRIT,,ASIP | CBD103 | MC1R | MITF | PSMB71 | RALY | TYRP1,,S2 does not cover all v1 mechanisms; unspecified or unverified is not absence,VERIFIED_S2_PARTIAL,
+ES,English Setter,ESET,,ASIP | CBD103 | MC1R | MITF | PSMB71 | RALY | TYRP1,,S2 does not cover all v1 mechanisms; unspecified or unverified is not absence,VERIFIED_S2_PARTIAL,
+BI,Bracco Italiano,BRAC,,ASIP | CBD103 | MC1R | MITF | PSMB71 | RALY | TYRP1,,S2 does not cover all v1 mechanisms; unspecified or unverified is not absence,VERIFIED_S2_PARTIAL,
+SD,Scottish Deerhound,DEER,,ASIP | CBD103 | MC1R | MITF | PSMB71 | RALY | TYRP1,,S2 does not cover all v1 mechanisms; unspecified or unverified is not absence,VERIFIED_S2_PARTIAL,
+IH,Ibizan Hound,IBIZ,,ASIP | CBD103 | MC1R | MITF | PSMB71 | RALY | TYRP1,,S2 does not cover all v1 mechanisms; unspecified or unverified is not absence,VERIFIED_S2_PARTIAL,
+EX,English Foxhound,,,,,S2 does not cover all v1 mechanisms; unspecified or unverified is not absence,UNKNOWN_IDENTITY,"No exact S1 breed name; alias, absence, or variety relationship requires review."
+DP,Doberman Pinscher,DOBP,,ASIP | CBD103 | MC1R | MITF | PSMB71 | RALY | TYRP1,,S2 does not cover all v1 mechanisms; unspecified or unverified is not absence,VERIFIED_S2_PARTIAL,
+DB,Dogue de Bordeaux,DDBX,,ASIP | CBD103 | MC1R | MITF | PSMB71 | RALY | TYRP1,,S2 does not cover all v1 mechanisms; unspecified or unverified is not absence,VERIFIED_S2_PARTIAL,
+WH,West Highland White Terrier,WHWT,,ASIP | CBD103 | MC1R | MITF | PSMB71 | RALY | TYRP1,,S2 does not cover all v1 mechanisms; unspecified or unverified is not absence,VERIFIED_S2_PARTIAL,
+TF,Toy Fox Terrier,,,,,S2 does not cover all v1 mechanisms; unspecified or unverified is not absence,UNKNOWN_IDENTITY,"No exact S1 breed name; alias, absence, or variety relationship requires review."
+PK,Pekingese,PEKE,,ASIP | CBD103 | MC1R | MITF | PSMB71 | RALY | TYRP1,,S2 does not cover all v1 mechanisms; unspecified or unverified is not absence,VERIFIED_S2_PARTIAL,
+JC,Japanese Chin,CHIN,,ASIP | CBD103 | MC1R | MITF | PSMB71 | RALY | TYRP1,,S2 does not cover all v1 mechanisms; unspecified or unverified is not absence,VERIFIED_S2_PARTIAL,
+MP,Miniature Pinscher,MPIN,,ASIP | CBD103 | MC1R | MITF | PSMB71 | RALY | TYRP1,,S2 does not cover all v1 mechanisms; unspecified or unverified is not absence,VERIFIED_S2_PARTIAL,
+PM,Poodle Miniature,,MPOO,,ASIP | CBD103 | MC1R | MITF | PSMB71 | RALY | TYRP1,S2 does not cover all v1 mechanisms; unspecified or unverified is not absence,VARIETY_REVIEW_REQUIRED,MPOO: S1 explicitly names a physical variety; catalog/competition identity relationship requires review.
+TT,Tibetan Terrier,TIBT,,ASIP | CBD103 | MC1R | MITF | PSMB71 | RALY | TYRP1,,S2 does not cover all v1 mechanisms; unspecified or unverified is not absence,VERIFIED_S2_PARTIAL,
+CU,Coton de Tulear,COTO,,ASIP | CBD103 | MC1R | MITF | PSMB71 | RALY | TYRP1,,S2 does not cover all v1 mechanisms; unspecified or unverified is not absence,VERIFIED_S2_PARTIAL,
+SS,Shetland Sheepdog,SSHP (UK) | SSHP (US) | SSHP combined,,ASIP | CBD103 | MC1R | MITF | PSMB71 | RALY | TYRP1,,S2 does not cover all v1 mechanisms; unspecified or unverified is not absence,VERIFIED_S2_PARTIAL,
+AV,Belgian Tervuren,TERV,,ASIP | CBD103 | MC1R | MITF | PSMB71 | RALY | TYRP1,,S2 does not cover all v1 mechanisms; unspecified or unverified is not absence,VERIFIED_S2_PARTIAL,
+BE,Beauceron,BEAU,,ASIP | CBD103 | MC1R | MITF | PSMB71 | RALY | TYRP1,,S2 does not cover all v1 mechanisms; unspecified or unverified is not absence,VERIFIED_S2_PARTIAL,
+DA,Dogo Argentino,,,,,S2 does not cover all v1 mechanisms; unspecified or unverified is not absence,UNKNOWN_IDENTITY,"No exact S1 breed name; alias, absence, or variety relationship requires review."
+KB,Kerry Blue Terrier,KERY,,ASIP | CBD103 | MC1R | MITF | PSMB71 | RALY | TYRP1,,S2 does not cover all v1 mechanisms; unspecified or unverified is not absence,VERIFIED_S2_PARTIAL,
+CR,Curly-Coated Retriever,,,,,S2 does not cover all v1 mechanisms; unspecified or unverified is not absence,UNKNOWN_IDENTITY,"No exact S1 breed name; alias, absence, or variety relationship requires review."
+LG,Lagotto Romagnolo,LAGO,,ASIP | CBD103 | MC1R | MITF | PSMB71 | RALY | TYRP1,,S2 does not cover all v1 mechanisms; unspecified or unverified is not absence,VERIFIED_S2_PARTIAL,
+SM,Small Munsterlander,SMUN,,ASIP | CBD103 | MC1R | MITF | PSMB71 | RALY | TYRP1,,S2 does not cover all v1 mechanisms; unspecified or unverified is not absence,VERIFIED_S2_PARTIAL,
+AF,Afghan Hound,AFGH,,ASIP | CBD103 | MC1R | MITF | PSMB71 | RALY | TYRP1,,S2 does not cover all v1 mechanisms; unspecified or unverified is not absence,VERIFIED_S2_PARTIAL,
+BH,Basset Hound,BASS (UK) | BASS (US) | BASS combined,,ASIP | CBD103 | MC1R | MITF | PSMB71 | RALY | TYRP1,,S2 does not cover all v1 mechanisms; unspecified or unverified is not absence,VERIFIED_S2_PARTIAL,
+AX,American Foxhound,FOXH,,ASIP | CBD103 | MC1R | MITF | PSMB71 | RALY | TYRP1,,S2 does not cover all v1 mechanisms; unspecified or unverified is not absence,VERIFIED_S2_PARTIAL,
+NF,Newfoundland,NEWF,,ASIP | CBD103 | MC1R | MITF | PSMB71 | RALY | TYRP1,,S2 does not cover all v1 mechanisms; unspecified or unverified is not absence,VERIFIED_S2_PARTIAL,
+AK,Akita,AKIT,,ASIP | CBD103 | MC1R | MITF | PSMB71 | RALY | TYRP1,,S2 does not cover all v1 mechanisms; unspecified or unverified is not absence,VERIFIED_S2_PARTIAL,
+AM,Alaskan Malamute,AMAL,,ASIP | CBD103 | MC1R | MITF | PSMB71 | RALY | TYRP1,,S2 does not cover all v1 mechanisms; unspecified or unverified is not absence,VERIFIED_S2_PARTIAL,
+NT,Norfolk Terrier,NORF,,ASIP | CBD103 | MC1R | MITF | PSMB71 | RALY | TYRP1,,S2 does not cover all v1 mechanisms; unspecified or unverified is not absence,VERIFIED_S2_PARTIAL,
+PE,Pomeranian,POM (UK) | POM (US) | POM combined,,ASIP | CBD103 | MC1R | MITF | PSMB71 | RALY | TYRP1,,S2 does not cover all v1 mechanisms; unspecified or unverified is not absence,VERIFIED_S2_PARTIAL,
+ET,English Toy Spaniel,,,,,S2 does not cover all v1 mechanisms; unspecified or unverified is not absence,UNKNOWN_IDENTITY,"No exact S1 breed name; alias, absence, or variety relationship requires review."
+BW,Biewer Terrier,BIEW,,ASIP | CBD103 | MC1R | MITF | PSMB71 | RALY | TYRP1,,S2 does not cover all v1 mechanisms; unspecified or unverified is not absence,VERIFIED_S2_PARTIAL,
+EU,Eurasier,EURA,,ASIP | CBD103 | MC1R | MITF | PSMB71 | RALY | TYRP1,,S2 does not cover all v1 mechanisms; unspecified or unverified is not absence,VERIFIED_S2_PARTIAL,
+DS,Dutch Shepherd,,,,,S2 does not cover all v1 mechanisms; unspecified or unverified is not absence,UNKNOWN_IDENTITY,"No exact S1 breed name; alias, absence, or variety relationship requires review."
+SV,Swedish Vallhund,SVAL,,ASIP | CBD103 | MC1R | MITF | PSMB71 | RALY | TYRP1,,S2 does not cover all v1 mechanisms; unspecified or unverified is not absence,VERIFIED_S2_PARTIAL,
+PG,Polish Lowland Sheepdog,PONS,,ASIP | CBD103 | MC1R | MITF | PSMB71 | RALY | TYRP1,,S2 does not cover all v1 mechanisms; unspecified or unverified is not absence,VERIFIED_S2_PARTIAL,
+JD,Korean Jindo,JIND,,ASIP | CBD103 | MC1R | MITF | PSMB71 | RALY | TYRP1,,S2 does not cover all v1 mechanisms; unspecified or unverified is not absence,VERIFIED_S2_PARTIAL,
+CD,Carolina Dog,,,,,S2 does not cover all v1 mechanisms; unspecified or unverified is not absence,UNKNOWN_IDENTITY,"No exact S1 breed name; alias, absence, or variety relationship requires review."
+AU,Australian Terrier,AUST,,ASIP | CBD103 | MC1R | MITF | PSMB71 | RALY | TYRP1,,S2 does not cover all v1 mechanisms; unspecified or unverified is not absence,VERIFIED_S2_PARTIAL,
+MT,Manchester Terrier,MANT (UK) | MANT (US) | MANT combined,,ASIP | CBD103 | MC1R | MITF | PSMB71 | RALY | TYRP1,,S2 does not cover all v1 mechanisms; unspecified or unverified is not absence,VERIFIED_S2_PARTIAL,
+FR,Flat-Coated Retriever,,,,,S2 does not cover all v1 mechanisms; unspecified or unverified is not absence,UNKNOWN_IDENTITY,"No exact S1 breed name; alias, absence, or variety relationship requires review."
+GW,German Wirehaired Pointer,GWHP,,ASIP | CBD103 | MC1R | MITF | PSMB71 | RALY | TYRP1,,S2 does not cover all v1 mechanisms; unspecified or unverified is not absence,VERIFIED_S2_PARTIAL,
+BJ,Basenji,,,,,S2 does not cover all v1 mechanisms; unspecified or unverified is not absence,UNKNOWN_IDENTITY,"No exact S1 breed name; alias, absence, or variety relationship requires review."
+BT,Black and Tan Coonhound,,,,,S2 does not cover all v1 mechanisms; unspecified or unverified is not absence,UNKNOWN_IDENTITY,"No exact S1 breed name; alias, absence, or variety relationship requires review."
+KH,Keeshond,KEES (UK) | KEES (US) | KEES combined,,ASIP | CBD103 | MC1R | MITF | PSMB71 | RALY | TYRP1,,S2 does not cover all v1 mechanisms; unspecified or unverified is not absence,VERIFIED_S2_PARTIAL,
+CN,Chinook,COOK,,ASIP | CBD103 | MC1R | MITF | PSMB71 | RALY | TYRP1,,S2 does not cover all v1 mechanisms; unspecified or unverified is not absence,VERIFIED_S2_PARTIAL,
+PL,Phalene,,,,,S2 does not cover all v1 mechanisms; unspecified or unverified is not absence,UNKNOWN_IDENTITY,"No exact S1 breed name; alias, absence, or variety relationship requires review."
+RS,Russian Toy,,,,,S2 does not cover all v1 mechanisms; unspecified or unverified is not absence,UNKNOWN_IDENTITY,"No exact S1 breed name; alias, absence, or variety relationship requires review."
+PQ,Peruvian Inca Orchid,,,,,S2 does not cover all v1 mechanisms; unspecified or unverified is not absence,VERIFIED_S1_ONLY,S1 breed name matches; no verified corresponding S2 identifier.
+KR,Kromfohrlander,,,,,S2 does not cover all v1 mechanisms; unspecified or unverified is not absence,UNKNOWN_IDENTITY,"No exact S1 breed name; alias, absence, or variety relationship requires review."
+CP,Catalan Sheepdog,,,,,S2 does not cover all v1 mechanisms; unspecified or unverified is not absence,UNKNOWN_IDENTITY,"No exact S1 breed name; alias, absence, or variety relationship requires review."
+BB,Boerboel,BOER,,ASIP | CBD103 | MC1R | MITF | PSMB71 | RALY | TYRP1,,S2 does not cover all v1 mechanisms; unspecified or unverified is not absence,VERIFIED_S2_PARTIAL,
+FL,Finnish Lapphund,FLAP,,ASIP | CBD103 | MC1R | MITF | PSMB71 | RALY | TYRP1,,S2 does not cover all v1 mechanisms; unspecified or unverified is not absence,VERIFIED_S2_PARTIAL,
+WS,White Swiss Shepherd,BBLS,,ASIP | CBD103 | MC1R | MITF | PSMB71 | RALY | TYRP1,,S2 does not cover all v1 mechanisms; unspecified or unverified is not absence,VERIFIED_S2_PARTIAL,
+TD,Taiwan Dog,,,,,S2 does not cover all v1 mechanisms; unspecified or unverified is not absence,UNKNOWN_IDENTITY,"No exact S1 breed name; alias, absence, or variety relationship requires review."
+GV,Grand Basset Griffon Vendeen,,,,,S2 does not cover all v1 mechanisms; unspecified or unverified is not absence,UNKNOWN_IDENTITY,"No exact S1 breed name; alias, absence, or variety relationship requires review."
+AH,American Hairless Terrier,,,,,S2 does not cover all v1 mechanisms; unspecified or unverified is not absence,UNKNOWN_IDENTITY,"No exact S1 breed name; alias, absence, or variety relationship requires review."
+IT,Irish Terrier,IRIT,,ASIP | CBD103 | MC1R | MITF | PSMB71 | RALY | TYRP1,,S2 does not cover all v1 mechanisms; unspecified or unverified is not absence,VERIFIED_S2_PARTIAL,
+SN,Soft Coated Wheaten Terrier,SCWT (UK) | SCWT (US) | SCWT combined,,ASIP | CBD103 | MC1R | MITF | PSMB71 | RALY | TYRP1,,S2 does not cover all v1 mechanisms; unspecified or unverified is not absence,VERIFIED_S2_PARTIAL,
+AZ,Azawakh,AZWK,,ASIP | CBD103 | MC1R | MITF | PSMB71 | RALY | TYRP1,,S2 does not cover all v1 mechanisms; unspecified or unverified is not absence,VERIFIED_S2_PARTIAL,
+AN,Anatolian Shepherd,,,,,S2 does not cover all v1 mechanisms; unspecified or unverified is not absence,UNKNOWN_IDENTITY,"No exact S1 breed name; alias, absence, or variety relationship requires review."
+MB,Miniature Bull Terrier,MBLT,,ASIP | CBD103 | MC1R | MITF | PSMB71 | RALY | TYRP1,,S2 does not cover all v1 mechanisms; unspecified or unverified is not absence,VERIFIED_S2_PARTIAL,
+CT,Cairn Terrier,CAIR,,ASIP | CBD103 | MC1R | MITF | PSMB71 | RALY | TYRP1,,S2 does not cover all v1 mechanisms; unspecified or unverified is not absence,VERIFIED_S2_PARTIAL,
+GI,Glen of Imaal Terrier,GLEN,,ASIP | CBD103 | MC1R | MITF | PSMB71 | RALY | TYRP1,,S2 does not cover all v1 mechanisms; unspecified or unverified is not absence,VERIFIED_S2_PARTIAL,
+LW,Lowchen,LOWC,,ASIP | CBD103 | MC1R | MITF | PSMB71 | RALY | TYRP1,,S2 does not cover all v1 mechanisms; unspecified or unverified is not absence,VERIFIED_S2_PARTIAL,
+TR,Thai Ridgeback,,,,,S2 does not cover all v1 mechanisms; unspecified or unverified is not absence,UNKNOWN_IDENTITY,"No exact S1 breed name; alias, absence, or variety relationship requires review."
+LK,Belgian Laekenois,,,,,S2 does not cover all v1 mechanisms; unspecified or unverified is not absence,UNKNOWN_IDENTITY,"No exact S1 breed name; alias, absence, or variety relationship requires review."
+PX,Pumi,PUMI,,ASIP | CBD103 | MC1R | MITF | PSMB71 | RALY | TYRP1,,S2 does not cover all v1 mechanisms; unspecified or unverified is not absence,VERIFIED_S2_PARTIAL,
+KG,Kangal Dog,,,,,S2 does not cover all v1 mechanisms; unspecified or unverified is not absence,UNKNOWN_IDENTITY,"No exact S1 breed name; alias, absence, or variety relationship requires review."
+CA,Central Asian Shepherd,,,,,S2 does not cover all v1 mechanisms; unspecified or unverified is not absence,UNKNOWN_IDENTITY,"No exact S1 breed name; alias, absence, or variety relationship requires review."
+BA,Bouvier des Ardennes,,,,,S2 does not cover all v1 mechanisms; unspecified or unverified is not absence,UNKNOWN_IDENTITY,"No exact S1 breed name; alias, absence, or variety relationship requires review."
+NG,New Guinea Singing Dog,,,,,S2 does not cover all v1 mechanisms; unspecified or unverified is not absence,UNKNOWN_IDENTITY,"No exact S1 breed name; alias, absence, or variety relationship requires review."
+DR,Drever,,,,,S2 does not cover all v1 mechanisms; unspecified or unverified is not absence,UNKNOWN_IDENTITY,"No exact S1 breed name; alias, absence, or variety relationship requires review."
+PO,Porcelaine,,,,,S2 does not cover all v1 mechanisms; unspecified or unverified is not absence,UNKNOWN_IDENTITY,"No exact S1 breed name; alias, absence, or variety relationship requires review."
+BK,Bluetick Coonhound,,,,,S2 does not cover all v1 mechanisms; unspecified or unverified is not absence,UNKNOWN_IDENTITY,"No exact S1 breed name; alias, absence, or variety relationship requires review."
+SJ,Skye Terrier,SKYE,,ASIP | CBD103 | MC1R | MITF | PSMB71 | RALY | TYRP1,,S2 does not cover all v1 mechanisms; unspecified or unverified is not absence,VERIFIED_S2_PARTIAL,
+MI,Mudi,MUDI,,ASIP | CBD103 | MC1R | MITF | PSMB71 | RALY | TYRP1,,S2 does not cover all v1 mechanisms; unspecified or unverified is not absence,VERIFIED_S2_PARTIAL,
+BP,Bergamasco Sheepdog,,,,,S2 does not cover all v1 mechanisms; unspecified or unverified is not absence,UNKNOWN_IDENTITY,"No exact S1 breed name; alias, absence, or variety relationship requires review."
+AD,Appenzeller Sennenhund,,,,,S2 does not cover all v1 mechanisms; unspecified or unverified is not absence,UNKNOWN_IDENTITY,"No exact S1 breed name; alias, absence, or variety relationship requires review."
+SF,Saarloos Wolfdog,,,,,S2 does not cover all v1 mechanisms; unspecified or unverified is not absence,UNKNOWN_IDENTITY,"No exact S1 breed name; alias, absence, or variety relationship requires review."
+AC,Azores Cattle Dog,,,,,S2 does not cover all v1 mechanisms; unspecified or unverified is not absence,UNKNOWN_IDENTITY,"No exact S1 breed name; alias, absence, or variety relationship requires review."
+FA,Fila Brasileiro,,,,,S2 does not cover all v1 mechanisms; unspecified or unverified is not absence,UNKNOWN_IDENTITY,"No exact S1 breed name; alias, absence, or variety relationship requires review."
+TA,Thai Bangkaew Dog,,,,,S2 does not cover all v1 mechanisms; unspecified or unverified is not absence,UNKNOWN_IDENTITY,"No exact S1 breed name; alias, absence, or variety relationship requires review."
+PA,Podenco Andaluz,,,,,S2 does not cover all v1 mechanisms; unspecified or unverified is not absence,UNKNOWN_IDENTITY,"No exact S1 breed name; alias, absence, or variety relationship requires review."
+AR,Artois Hound,,,,,S2 does not cover all v1 mechanisms; unspecified or unverified is not absence,UNKNOWN_IDENTITY,"No exact S1 breed name; alias, absence, or variety relationship requires review."
+CY,Cesky Terrier,CESK,,ASIP | CBD103 | MC1R | MITF | PSMB71 | RALY | TYRP1,,S2 does not cover all v1 mechanisms; unspecified or unverified is not absence,VERIFIED_S2_PARTIAL,
+LT,Lakeland Terrier,LAKE,,ASIP | CBD103 | MC1R | MITF | PSMB71 | RALY | TYRP1,,S2 does not cover all v1 mechanisms; unspecified or unverified is not absence,VERIFIED_S2_PARTIAL,
+SE,Sealyham Terrier,SEAL,,ASIP | CBD103 | MC1R | MITF | PSMB71 | RALY | TYRP1,,S2 does not cover all v1 mechanisms; unspecified or unverified is not absence,VERIFIED_S2_PARTIAL,
+RA,Rat Terrier,,,,,S2 does not cover all v1 mechanisms; unspecified or unverified is not absence,UNKNOWN_IDENTITY,"No exact S1 breed name; alias, absence, or variety relationship requires review."
+EN,Entlebucher Mountain Dog,,,,,S2 does not cover all v1 mechanisms; unspecified or unverified is not absence,UNKNOWN_IDENTITY,"No exact S1 breed name; alias, absence, or variety relationship requires review."
+CS,Caucasian Shepherd,CAUC,,ASIP | CBD103 | MC1R | MITF | PSMB71 | RALY | TYRP1,,S2 does not cover all v1 mechanisms; unspecified or unverified is not absence,VERIFIED_S2_PARTIAL,
+PD,Perro de Presa Canario,,,,,S2 does not cover all v1 mechanisms; unspecified or unverified is not absence,UNKNOWN_IDENTITY,"No exact S1 breed name; alias, absence, or variety relationship requires review."
+PY,Pyrenean Shepherd,PYRS,,ASIP | CBD103 | MC1R | MITF | PSMB71 | RALY | TYRP1,,S2 does not cover all v1 mechanisms; unspecified or unverified is not absence,VERIFIED_S2_PARTIAL,
+SR,South Russian Ovcharka,,,,,S2 does not cover all v1 mechanisms; unspecified or unverified is not absence,UNKNOWN_IDENTITY,"No exact S1 breed name; alias, absence, or variety relationship requires review."
+AA,Basque Shepherd,,,,,S2 does not cover all v1 mechanisms; unspecified or unverified is not absence,UNKNOWN_IDENTITY,"No exact S1 breed name; alias, absence, or variety relationship requires review."
+HS,Hamiltonstovare,,,,,S2 does not cover all v1 mechanisms; unspecified or unverified is not absence,UNKNOWN_IDENTITY,"No exact S1 breed name; alias, absence, or variety relationship requires review."
+BN,Black Norwegian Elkhound,,,,,S2 does not cover all v1 mechanisms; unspecified or unverified is not absence,UNKNOWN_IDENTITY,"No exact S1 breed name; alias, absence, or variety relationship requires review."
+TW,Treeing Walker Coonhound,TREE,,ASIP | CBD103 | MC1R | MITF | PSMB71 | RALY | TYRP1,,S2 does not cover all v1 mechanisms; unspecified or unverified is not absence,VERIFIED_S2_PARTIAL,
+BF,Bullmastiff,BULM (UK) | BULM (US) | BULM combined,,ASIP | CBD103 | MC1R | MITF | PSMB71 | RALY | TYRP1,,S2 does not cover all v1 mechanisms; unspecified or unverified is not absence,VERIFIED_S2_PARTIAL,
+TI,Tosa Inu,,,,,S2 does not cover all v1 mechanisms; unspecified or unverified is not absence,UNKNOWN_IDENTITY,"No exact S1 breed name; alias, absence, or variety relationship requires review."
+CE,Cirneco dell'Etna,CIRN,,ASIP | CBD103 | MC1R | MITF | PSMB71 | RALY | TYRP1,,S2 does not cover all v1 mechanisms; unspecified or unverified is not absence,VERIFIED_S2_PARTIAL,
+NE,Norwegian Elkhound,NELK,,ASIP | CBD103 | MC1R | MITF | PSMB71 | RALY | TYRP1,,S2 does not cover all v1 mechanisms; unspecified or unverified is not absence,VERIFIED_S2_PARTIAL,
+SG,Sloughi,SLOU,,ASIP | CBD103 | MC1R | MITF | PSMB71 | RALY | TYRP1,,S2 does not cover all v1 mechanisms; unspecified or unverified is not absence,VERIFIED_S2_PARTIAL,
+PC,Podenco Canario,PDCN,,ASIP | CBD103 | MC1R | MITF | PSMB71 | RALY | TYRP1,,S2 does not cover all v1 mechanisms; unspecified or unverified is not absence,VERIFIED_S2_PARTIAL,
+PZ,Portuguese Podengo,,,,,S2 does not cover all v1 mechanisms; unspecified or unverified is not absence,UNKNOWN_IDENTITY,"No exact S1 breed name; alias, absence, or variety relationship requires review."
+FS,Finnish Spitz,,,,,S2 does not cover all v1 mechanisms; unspecified or unverified is not absence,UNKNOWN_IDENTITY,"No exact S1 breed name; alias, absence, or variety relationship requires review."
+KD,Karelian Bear Dog,,,,,S2 does not cover all v1 mechanisms; unspecified or unverified is not absence,UNKNOWN_IDENTITY,"No exact S1 breed name; alias, absence, or variety relationship requires review."
+HH,Halden Hound,,,,,S2 does not cover all v1 mechanisms; unspecified or unverified is not absence,UNKNOWN_IDENTITY,"No exact S1 breed name; alias, absence, or variety relationship requires review."
+HY,Hygen Hound,,,,,S2 does not cover all v1 mechanisms; unspecified or unverified is not absence,UNKNOWN_IDENTITY,"No exact S1 breed name; alias, absence, or variety relationship requires review."
+GB,Grand Bleu de Gascogne,,,,,S2 does not cover all v1 mechanisms; unspecified or unverified is not absence,UNKNOWN_IDENTITY,"No exact S1 breed name; alias, absence, or variety relationship requires review."
+RR,Rhodesian Ridgeback,RHOD,,ASIP | CBD103 | MC1R | MITF | PSMB71 | RALY | TYRP1,,S2 does not cover all v1 mechanisms; unspecified or unverified is not absence,VERIFIED_S2_PARTIAL,
+KK,Alaskan Klee Kai,,,,,S2 does not cover all v1 mechanisms; unspecified or unverified is not absence,UNKNOWN_IDENTITY,"No exact S1 breed name; alias, absence, or variety relationship requires review."
+ZB,Bolognese,BOLO,,ASIP | CBD103 | MC1R | MITF | PSMB71 | RALY | TYRP1,,S2 does not cover all v1 mechanisms; unspecified or unverified is not absence,VERIFIED_S2_PARTIAL,
+VL,Czechoslovakian Vlciak,,,,,S2 does not cover all v1 mechanisms; unspecified or unverified is not absence,UNKNOWN_IDENTITY,"No exact S1 breed name; alias, absence, or variety relationship requires review."
+JA,Japanese Akitainu,,,,,S2 does not cover all v1 mechanisms; unspecified or unverified is not absence,UNKNOWN_IDENTITY,"No exact S1 breed name; alias, absence, or variety relationship requires review."
+GG,German Spitz,GSPZ (UK) | GSPZ (US) | GSPZ combined,,ASIP | CBD103 | MC1R | MITF | PSMB71 | RALY | TYRP1,,S2 does not cover all v1 mechanisms; unspecified or unverified is not absence,VERIFIED_S2_PARTIAL,
+KN,Kai Ken,,,,,S2 does not cover all v1 mechanisms; unspecified or unverified is not absence,UNKNOWN_IDENTITY,"No exact S1 breed name; alias, absence, or variety relationship requires review."
+NB,Norrbottenspets,,,,,S2 does not cover all v1 mechanisms; unspecified or unverified is not absence,UNKNOWN_IDENTITY,"No exact S1 breed name; alias, absence, or variety relationship requires review."
+PN,Pyrenean Mastiff,,,,,S2 does not cover all v1 mechanisms; unspecified or unverified is not absence,UNKNOWN_IDENTITY,"No exact S1 breed name; alias, absence, or variety relationship requires review."
+YL,Yakutian Laika,,,,,S2 does not cover all v1 mechanisms; unspecified or unverified is not absence,UNKNOWN_IDENTITY,"No exact S1 breed name; alias, absence, or variety relationship requires review."
+YY,Australian Cattle Dog,AUCD,,ASIP | CBD103 | MC1R | MITF | PSMB71 | RALY | TYRP1,,S2 does not cover all v1 mechanisms; unspecified or unverified is not absence,VERIFIED_S2_PARTIAL,
+AW,American Water Spaniel,AWSP,,ASIP | CBD103 | MC1R | MITF | PSMB71 | RALY | TYRP1,,S2 does not cover all v1 mechanisms; unspecified or unverified is not absence,VERIFIED_S2_PARTIAL,
+YK,Boykin Spaniel,BOYK,,ASIP | CBD103 | MC1R | MITF | PSMB71 | RALY | TYRP1,,S2 does not cover all v1 mechanisms; unspecified or unverified is not absence,VERIFIED_S2_PARTIAL,
+CL,Clumber Spaniel,CLSP,,ASIP | CBD103 | MC1R | MITF | PSMB71 | RALY | TYRP1,,S2 does not cover all v1 mechanisms; unspecified or unverified is not absence,VERIFIED_S2_PARTIAL,
+QK,Cocker Spaniel,ACKR,,ASIP | CBD103 | MC1R | MITF | PSMB71 | RALY | TYRP1,,S2 does not cover all v1 mechanisms; unspecified or unverified is not absence,VERIFIED_S2_PARTIAL,
+EG,English Cocker Spaniel,ECKR (Field) | ECKR (Show) | ECKR combined,,ASIP | CBD103 | MC1R | MITF | PSMB71 | RALY | TYRP1,,S2 does not cover all v1 mechanisms; unspecified or unverified is not absence,VERIFIED_S2_PARTIAL,
+ER,English Springer Spaniel,ESSP (UK Field) | ESSP (UK Show) | ESSP (US Show) | ESSP combined,,ASIP | CBD103 | MC1R | MITF | PSMB71 | RALY | TYRP1,,S2 does not cover all v1 mechanisms; unspecified or unverified is not absence,VERIFIED_S2_PARTIAL,
+EC,American English Coonhound,,,,,S2 does not cover all v1 mechanisms; unspecified or unverified is not absence,UNKNOWN_IDENTITY,"No exact S1 breed name; alias, absence, or variety relationship requires review."
+DH,Dachshund,,DACH (Miniature Longhair) | DACH (Miniature Shorthair) | DACH (Miniature Wirehair) | DACH (Standard Longhair) | DACH (Standard Shorthair) | DACH (Standard Wirehair) | DACH combined,,ASIP | CBD103 | MC1R | MITF | PSMB71 | RALY | TYRP1,S2 does not cover all v1 mechanisms; unspecified or unverified is not absence,VARIETY_REVIEW_REQUIRED,DACH (Miniature Longhair): S1 explicitly names a physical variety; catalog/competition identity relationship requires review. | DACH (Miniature Shorthair): S1 explicitly names a physical variety; catalog/competition identity relationship requires review. | DACH (Miniature Wirehair): S1 explicitly names a physical variety; catalog/competition identity relationship requires review. | DACH (Standard Longhair): S1 explicitly names a physical variety; catalog/competition identity relationship requires review. | DACH (Standard Shorthair): S1 explicitly names a physical variety; catalog/competition identity relationship requires review. | DACH (Standard Wirehair): S1 explicitly names a physical variety; catalog/competition identity relationship requires review. | DACH combined: S1 explicitly names a physical variety; catalog/competition identity relationship requires review.
+QR,Black Russian Terrier,BRTR,,ASIP | CBD103 | MC1R | MITF | PSMB71 | RALY | TYRP1,,S2 does not cover all v1 mechanisms; unspecified or unverified is not absence,VERIFIED_S2_PARTIAL,
+ZF,Bichon Frise,BICH,,ASIP | CBD103 | MC1R | MITF | PSMB71 | RALY | TYRP1,,S2 does not cover all v1 mechanisms; unspecified or unverified is not absence,VERIFIED_S2_PARTIAL,
+ZX,Chinese Shar-Pei,SHAR,,ASIP | CBD103 | MC1R | MITF | PSMB71 | RALY | TYRP1,,S2 does not cover all v1 mechanisms; unspecified or unverified is not absence,VERIFIED_S2_PARTIAL,
+VC,Bearded Collie,BERD,,ASIP | CBD103 | MC1R | MITF | PSMB71 | RALY | TYRP1,,S2 does not cover all v1 mechanisms; unspecified or unverified is not absence,VERIFIED_S2_PARTIAL,
+WC,Cardigan Welsh Corgi,CARD,,ASIP | CBD103 | MC1R | MITF | PSMB71 | RALY | TYRP1,,S2 does not cover all v1 mechanisms; unspecified or unverified is not absence,VERIFIED_S2_PARTIAL,
+OL,Collie,COLL (UK) | COLL (US) | COLL combined,,ASIP | CBD103 | MC1R | MITF | PSMB71 | RALY | TYRP1,,S2 does not cover all v1 mechanisms; unspecified or unverified is not absence,VERIFIED_S2_PARTIAL,
+FD,Field Spaniel,FIEL,,ASIP | CBD103 | MC1R | MITF | PSMB71 | RALY | TYRP1,,S2 does not cover all v1 mechanisms; unspecified or unverified is not absence,VERIFIED_S2_PARTIAL,
+RW,Irish Red and White Setter,RWST,,ASIP | CBD103 | MC1R | MITF | PSMB71 | RALY | TYRP1,,S2 does not cover all v1 mechanisms; unspecified or unverified is not absence,VERIFIED_S2_PARTIAL,
+UW,Irish Water Spaniel,IWSP,,ASIP | CBD103 | MC1R | MITF | PSMB71 | RALY | TYRP1,,S2 does not cover all v1 mechanisms; unspecified or unverified is not absence,VERIFIED_S2_PARTIAL,
+GN,German Pinscher,GPIN,,ASIP | CBD103 | MC1R | MITF | PSMB71 | RALY | TYRP1,,S2 does not cover all v1 mechanisms; unspecified or unverified is not absence,VERIFIED_S2_PARTIAL,
+GZ,Giant Schnauzer,GSNZ,,ASIP | CBD103 | MC1R | MITF | PSMB71 | RALY | TYRP1,,S2 does not cover all v1 mechanisms; unspecified or unverified is not absence,VERIFIED_S2_PARTIAL,
+GY,Great Pyrenees,GPYR,,ASIP | CBD103 | MC1R | MITF | PSMB71 | RALY | TYRP1,,S2 does not cover all v1 mechanisms; unspecified or unverified is not absence,VERIFIED_S2_PARTIAL,
+KU,Kuvasz,KUVZ,,ASIP | CBD103 | MC1R | MITF | PSMB71 | RALY | TYRP1,,S2 does not cover all v1 mechanisms; unspecified or unverified is not absence,VERIFIED_S2_PARTIAL,
+MF,Mastiff,MAST,,ASIP | CBD103 | MC1R | MITF | PSMB71 | RALY | TYRP1,,S2 does not cover all v1 mechanisms; unspecified or unverified is not absence,VERIFIED_S2_PARTIAL,
+NM,Neapolitan Mastiff,NEAP,,ASIP | CBD103 | MC1R | MITF | PSMB71 | RALY | TYRP1,,S2 does not cover all v1 mechanisms; unspecified or unverified is not absence,VERIFIED_S2_PARTIAL,
+MZ,Miniature Schnauzer,MSNZ,,ASIP | CBD103 | MC1R | MITF | PSMB71 | RALY | TYRP1,,S2 does not cover all v1 mechanisms; unspecified or unverified is not absence,VERIFIED_S2_PARTIAL,
+NL,Norwegian Lundehund,NLUN,,ASIP | CBD103 | MC1R | MITF | PSMB71 | RALY | TYRP1,,S2 does not cover all v1 mechanisms; unspecified or unverified is not absence,VERIFIED_S2_PARTIAL,
+IC,Icelandic Sheepdog,ICES,,ASIP | CBD103 | MC1R | MITF | PSMB71 | RALY | TYRP1,,S2 does not cover all v1 mechanisms; unspecified or unverified is not absence,VERIFIED_S2_PARTIAL,
+NR,Norwegian Buhund,NBUH,,ASIP | CBD103 | MC1R | MITF | PSMB71 | RALY | TYRP1,,S2 does not cover all v1 mechanisms; unspecified or unverified is not absence,VERIFIED_S2_PARTIAL,
+SU,Sussex Spaniel,SUSX,,ASIP | CBD103 | MC1R | MITF | PSMB71 | RALY | TYRP1,,S2 does not cover all v1 mechanisms; unspecified or unverified is not absence,VERIFIED_S2_PARTIAL,
+WE,Welsh Springer Spaniel,WSSP,,ASIP | CBD103 | MC1R | MITF | PSMB71 | RALY | TYRP1,,S2 does not cover all v1 mechanisms; unspecified or unverified is not absence,VERIFIED_S2_PARTIAL,
+WG,Wirehaired Pointing Griffon,WHPG,,ASIP | CBD103 | MC1R | MITF | PSMB71 | RALY | TYRP1,,S2 does not cover all v1 mechanisms; unspecified or unverified is not absence,VERIFIED_S2_PARTIAL,
+LP,Plott,PLOT,,ASIP | CBD103 | MC1R | MITF | PSMB71 | RALY | TYRP1,,S2 does not cover all v1 mechanisms; unspecified or unverified is not absence,VERIFIED_S2_PARTIAL,
+QQ,Portuguese Podengo Pequeno,,,,,S2 does not cover all v1 mechanisms; unspecified or unverified is not absence,UNKNOWN_IDENTITY,"No exact S1 breed name; alias, absence, or variety relationship requires review."
+WD,Portuguese Water Dog,PTWD,,ASIP | CBD103 | MC1R | MITF | PSMB71 | RALY | TYRP1,,S2 does not cover all v1 mechanisms; unspecified or unverified is not absence,VERIFIED_S2_PARTIAL,
+ZS,Standard Schnauzer,SSNZ,,ASIP | CBD103 | MC1R | MITF | PSMB71 | RALY | TYRP1,,S2 does not cover all v1 mechanisms; unspecified or unverified is not absence,VERIFIED_S2_PARTIAL,
+RU,Russell Terrier,RUSS,,ASIP | CBD103 | MC1R | MITF | PSMB71 | RALY | TYRP1,,S2 does not cover all v1 mechanisms; unspecified or unverified is not absence,VERIFIED_S2_PARTIAL,
+XF,Smooth Fox Terrier,SFOX,,ASIP | CBD103 | MC1R | MITF | PSMB71 | RALY | TYRP1,,S2 does not cover all v1 mechanisms; unspecified or unverified is not absence,VERIFIED_S2_PARTIAL,
+WF,Wire Fox Terrier,WFOX,,ASIP | CBD103 | MC1R | MITF | PSMB71 | RALY | TYRP1,,S2 does not cover all v1 mechanisms; unspecified or unverified is not absence,VERIFIED_S2_PARTIAL,
+UG,Pug,PUG,,ASIP | CBD103 | MC1R | MITF | PSMB71 | RALY | TYRP1,,S2 does not cover all v1 mechanisms; unspecified or unverified is not absence,VERIFIED_S2_PARTIAL,
+SQ,Silky Terrier,SILK,,ASIP | CBD103 | MC1R | MITF | PSMB71 | RALY | TYRP1,,S2 does not cover all v1 mechanisms; unspecified or unverified is not absence,VERIFIED_S2_PARTIAL,
+PW,Pembroke Welsh Corgi,PEMB (UK) | PEMB (US) | PEMB combined,,ASIP | CBD103 | MC1R | MITF | PSMB71 | RALY | TYRP1,,S2 does not cover all v1 mechanisms; unspecified or unverified is not absence,VERIFIED_S2_PARTIAL,
+FV,Basset Fauve de Bretagne,,,,,S2 does not cover all v1 mechanisms; unspecified or unverified is not absence,UNKNOWN_IDENTITY,"No exact S1 breed name; alias, absence, or variety relationship requires review."
+RD,Silken Windhound,,,,,S2 does not cover all v1 mechanisms; unspecified or unverified is not absence,UNKNOWN_IDENTITY,"No exact S1 breed name; alias, absence, or variety relationship requires review."
+FW,Danish-Swedish Farmdogs,,,,,S2 does not cover all v1 mechanisms; unspecified or unverified is not absence,UNKNOWN_IDENTITY,"No exact S1 breed name; alias, absence, or variety relationship requires review."
+TC,Toy Manchester Terrier,TMNT,,ASIP | CBD103 | MC1R | MITF | PSMB71 | RALY | TYRP1,,S2 does not cover all v1 mechanisms; unspecified or unverified is not absence,VERIFIED_S2_PARTIAL,
+TE,Teddy Roosevelt Terrier,,,,,S2 does not cover all v1 mechanisms; unspecified or unverified is not absence,UNKNOWN_IDENTITY,"No exact S1 breed name; alias, absence, or variety relationship requires review."
+WA,Spanish Water Dog,SPWD,,ASIP | CBD103 | MC1R | MITF | PSMB71 | RALY | TYRP1,,S2 does not cover all v1 mechanisms; unspecified or unverified is not absence,VERIFIED_S2_PARTIAL,
+RE,Russian Tsvetnaya Bolonka,,,,,S2 does not cover all v1 mechanisms; unspecified or unverified is not absence,UNKNOWN_IDENTITY,"No exact S1 breed name; alias, absence, or variety relationship requires review."
+ND,Nederlandse Kooikerhondje,,,,,S2 does not cover all v1 mechanisms; unspecified or unverified is not absence,UNKNOWN_IDENTITY,"No exact S1 breed name; alias, absence, or variety relationship requires review."
+MA,Miniature American Shepherd,,,,,S2 does not cover all v1 mechanisms; unspecified or unverified is not absence,UNKNOWN_IDENTITY,"No exact S1 breed name; alias, absence, or variety relationship requires review."
+LH,Lancashire Heeler,LANC,,ASIP | CBD103 | MC1R | MITF | PSMB71 | RALY | TYRP1,,S2 does not cover all v1 mechanisms; unspecified or unverified is not absence,VERIFIED_S2_PARTIAL,
+PJ,Berger Picard,BPIC,,ASIP | CBD103 | MC1R | MITF | PSMB71 | RALY | TYRP1,,S2 does not cover all v1 mechanisms; unspecified or unverified is not absence,VERIFIED_S2_PARTIAL,
+TG,Barbet,,,,,S2 does not cover all v1 mechanisms; unspecified or unverified is not absence,UNKNOWN_IDENTITY,"No exact S1 breed name; alias, absence, or variety relationship requires review."
+HO,Hovawart,,,,,S2 does not cover all v1 mechanisms; unspecified or unverified is not absence,UNKNOWN_IDENTITY,"No exact S1 breed name; alias, absence, or variety relationship requires review."
+LN,Nenets Herding Laika,,,,,S2 does not cover all v1 mechanisms; unspecified or unverified is not absence,UNKNOWN_IDENTITY,"No exact S1 breed name; alias, absence, or variety relationship requires review."
+AL,American Leopard Hound,,,,,S2 does not cover all v1 mechanisms; unspecified or unverified is not absence,UNKNOWN_IDENTITY,"No exact S1 breed name; alias, absence, or variety relationship requires review."
+AI,Australian Kelpie,KELP,,ASIP | CBD103 | MC1R | MITF | PSMB71 | RALY | TYRP1,,S2 does not cover all v1 mechanisms; unspecified or unverified is not absence,VERIFIED_S2_PARTIAL,
+AQ,Australian Stumpy Tail Cattle Dog,,,,,S2 does not cover all v1 mechanisms; unspecified or unverified is not absence,UNKNOWN_IDENTITY,"No exact S1 breed name; alias, absence, or variety relationship requires review."
+AO,Barbado da Terceira,,,,,S2 does not cover all v1 mechanisms; unspecified or unverified is not absence,UNKNOWN_IDENTITY,"No exact S1 breed name; alias, absence, or variety relationship requires review."
+MS,Bavarian Mountain Scent Hound,,,,,S2 does not cover all v1 mechanisms; unspecified or unverified is not absence,UNKNOWN_IDENTITY,"No exact S1 breed name; alias, absence, or variety relationship requires review."
+LU,Blue Picardy Spaniel,,,,,S2 does not cover all v1 mechanisms; unspecified or unverified is not absence,UNKNOWN_IDENTITY,"No exact S1 breed name; alias, absence, or variety relationship requires review."
+OM,Bohemian Shepherd,,,,,S2 does not cover all v1 mechanisms; unspecified or unverified is not absence,UNKNOWN_IDENTITY,"No exact S1 breed name; alias, absence, or variety relationship requires review."
+RQ,Braque du Bourbonnais,,,,,S2 does not cover all v1 mechanisms; unspecified or unverified is not absence,UNKNOWN_IDENTITY,"No exact S1 breed name; alias, absence, or variety relationship requires review."
+FP,Braque Francais Pyrenean,,,,,S2 does not cover all v1 mechanisms; unspecified or unverified is not absence,UNKNOWN_IDENTITY,"No exact S1 breed name; alias, absence, or variety relationship requires review."
+RI,Braque Saint-Germain,,,,,S2 does not cover all v1 mechanisms; unspecified or unverified is not absence,UNKNOWN_IDENTITY,"No exact S1 breed name; alias, absence, or variety relationship requires review."
+RZ,Brazilian Terrier,,,,,S2 does not cover all v1 mechanisms; unspecified or unverified is not absence,UNKNOWN_IDENTITY,"No exact S1 breed name; alias, absence, or variety relationship requires review."
+RO,Broholmer,,,,,S2 does not cover all v1 mechanisms; unspecified or unverified is not absence,UNKNOWN_IDENTITY,"No exact S1 breed name; alias, absence, or variety relationship requires review."
+LO,Calupoh,,,,,S2 does not cover all v1 mechanisms; unspecified or unverified is not absence,UNKNOWN_IDENTITY,"No exact S1 breed name; alias, absence, or variety relationship requires review."
+CM,Canadian Eskimo Dog,,,,,S2 does not cover all v1 mechanisms; unspecified or unverified is not absence,UNKNOWN_IDENTITY,"No exact S1 breed name; alias, absence, or variety relationship requires review."
+LD,Catahoula Leopard Dog,LEOP,,ASIP | CBD103 | MC1R | MITF | PSMB71 | RALY | TYRP1,,S2 does not cover all v1 mechanisms; unspecified or unverified is not absence,VERIFIED_S2_PARTIAL,
+RN,Croatian Sheepdog,,,,,S2 does not cover all v1 mechanisms; unspecified or unverified is not absence,UNKNOWN_IDENTITY,"No exact S1 breed name; alias, absence, or variety relationship requires review."
+DW,Deutscher Wachtelhund,,,,,S2 does not cover all v1 mechanisms; unspecified or unverified is not absence,UNKNOWN_IDENTITY,"No exact S1 breed name; alias, absence, or variety relationship requires review."
+DE,Drentsche Patrijshond,,,,,S2 does not cover all v1 mechanisms; unspecified or unverified is not absence,UNKNOWN_IDENTITY,"No exact S1 breed name; alias, absence, or variety relationship requires review."
+EM,Estrela Mountain Dog,,,,,S2 does not cover all v1 mechanisms; unspecified or unverified is not absence,UNKNOWN_IDENTITY,"No exact S1 breed name; alias, absence, or variety relationship requires review."
+FE,French Spaniel,,,,,S2 does not cover all v1 mechanisms; unspecified or unverified is not absence,UNKNOWN_IDENTITY,"No exact S1 breed name; alias, absence, or variety relationship requires review."
+GL,German Longhaired Pointer,,,,,S2 does not cover all v1 mechanisms; unspecified or unverified is not absence,UNKNOWN_IDENTITY,"No exact S1 breed name; alias, absence, or variety relationship requires review."
+HA,Hanoverian Scenthound,,,,,S2 does not cover all v1 mechanisms; unspecified or unverified is not absence,UNKNOWN_IDENTITY,"No exact S1 breed name; alias, absence, or variety relationship requires review."
+HK,Hokkaido,,,,,S2 does not cover all v1 mechanisms; unspecified or unverified is not absence,UNKNOWN_IDENTITY,"No exact S1 breed name; alias, absence, or variety relationship requires review."
+JG,Jagdterrier,,,,,S2 does not cover all v1 mechanisms; unspecified or unverified is not absence,UNKNOWN_IDENTITY,"No exact S1 breed name; alias, absence, or variety relationship requires review."
+JS,Japanese Spitz,JSPZ,,ASIP | CBD103 | MC1R | MITF | PSMB71 | RALY | TYRP1,,S2 does not cover all v1 mechanisms; unspecified or unverified is not absence,VERIFIED_S2_PARTIAL,
+JT,Japanese Terrier,,,,,S2 does not cover all v1 mechanisms; unspecified or unverified is not absence,UNKNOWN_IDENTITY,"No exact S1 breed name; alias, absence, or variety relationship requires review."
+KI,Kishu Ken,,,,,S2 does not cover all v1 mechanisms; unspecified or unverified is not absence,UNKNOWN_IDENTITY,"No exact S1 breed name; alias, absence, or variety relationship requires review."
+LI,Lapponian Herder,,,,,S2 does not cover all v1 mechanisms; unspecified or unverified is not absence,UNKNOWN_IDENTITY,"No exact S1 breed name; alias, absence, or variety relationship requires review."
+LM,Large Munsterlander,LMUN,,ASIP | CBD103 | MC1R | MITF | PSMB71 | RALY | TYRP1,,S2 does not cover all v1 mechanisms; unspecified or unverified is not absence,VERIFIED_S2_PARTIAL,
+LC,Lucas Terrier,,,,,S2 does not cover all v1 mechanisms; unspecified or unverified is not absence,UNKNOWN_IDENTITY,"No exact S1 breed name; alias, absence, or variety relationship requires review."
+MC,Mountain Cur,,,,,S2 does not cover all v1 mechanisms; unspecified or unverified is not absence,UNKNOWN_IDENTITY,"No exact S1 breed name; alias, absence, or variety relationship requires review."
+OD,Old Danish Pointer,,,,,S2 does not cover all v1 mechanisms; unspecified or unverified is not absence,UNKNOWN_IDENTITY,"No exact S1 breed name; alias, absence, or variety relationship requires review."
+PI,Pont-Audemer Spaniel,,,,,S2 does not cover all v1 mechanisms; unspecified or unverified is not absence,UNKNOWN_IDENTITY,"No exact S1 breed name; alias, absence, or variety relationship requires review."
+OR,Portuguese Pointer,,,,,S2 does not cover all v1 mechanisms; unspecified or unverified is not absence,UNKNOWN_IDENTITY,"No exact S1 breed name; alias, absence, or variety relationship requires review."
+OT,Portuguese Sheepdog,,,,,S2 does not cover all v1 mechanisms; unspecified or unverified is not absence,UNKNOWN_IDENTITY,"No exact S1 breed name; alias, absence, or variety relationship requires review."
+UD,Pudelpointer,,,,,S2 does not cover all v1 mechanisms; unspecified or unverified is not absence,UNKNOWN_IDENTITY,"No exact S1 breed name; alias, absence, or variety relationship requires review."
+RF,Rafeiro do Alentejo,,,,,S2 does not cover all v1 mechanisms; unspecified or unverified is not absence,UNKNOWN_IDENTITY,"No exact S1 breed name; alias, absence, or variety relationship requires review."
+RM,Romanian Carpathian Shepherd,,,,,S2 does not cover all v1 mechanisms; unspecified or unverified is not absence,UNKNOWN_IDENTITY,"No exact S1 breed name; alias, absence, or variety relationship requires review."
+RH,Romanian Mioritic Shepherd Dog,,,,,S2 does not cover all v1 mechanisms; unspecified or unverified is not absence,UNKNOWN_IDENTITY,"No exact S1 breed name; alias, absence, or variety relationship requires review."
+HP,Schapendoes,,,,,S2 does not cover all v1 mechanisms; unspecified or unverified is not absence,UNKNOWN_IDENTITY,"No exact S1 breed name; alias, absence, or variety relationship requires review."
+EI,Segugio Italiano,,,,,S2 does not cover all v1 mechanisms; unspecified or unverified is not absence,UNKNOWN_IDENTITY,"No exact S1 breed name; alias, absence, or variety relationship requires review."
+HI,Shikoku Ken,,,,,S2 does not cover all v1 mechanisms; unspecified or unverified is not absence,UNKNOWN_IDENTITY,"No exact S1 breed name; alias, absence, or variety relationship requires review."
+LV,Slovensky Cuvac,,,,,S2 does not cover all v1 mechanisms; unspecified or unverified is not absence,UNKNOWN_IDENTITY,"No exact S1 breed name; alias, absence, or variety relationship requires review."
+LE,Slovensky Kopov,,,,,S2 does not cover all v1 mechanisms; unspecified or unverified is not absence,UNKNOWN_IDENTITY,"No exact S1 breed name; alias, absence, or variety relationship requires review."
+OV,Slovakian Wirehaired Pointer,,,,,S2 does not cover all v1 mechanisms; unspecified or unverified is not absence,UNKNOWN_IDENTITY,"No exact S1 breed name; alias, absence, or variety relationship requires review."
+PF,Spanish Mastiff,,,,,S2 does not cover all v1 mechanisms; unspecified or unverified is not absence,UNKNOWN_IDENTITY,"No exact S1 breed name; alias, absence, or variety relationship requires review."
+TY,Stabyhoun,,,,,S2 does not cover all v1 mechanisms; unspecified or unverified is not absence,UNKNOWN_IDENTITY,"No exact S1 breed name; alias, absence, or variety relationship requires review."
+WI,Swedish Lapphund,,,,,S2 does not cover all v1 mechanisms; unspecified or unverified is not absence,UNKNOWN_IDENTITY,"No exact S1 breed name; alias, absence, or variety relationship requires review."
+TO,Tornjak,,,,,S2 does not cover all v1 mechanisms; unspecified or unverified is not absence,UNKNOWN_IDENTITY,"No exact S1 breed name; alias, absence, or variety relationship requires review."
+TH,Transylvania Hound,,,,,S2 does not cover all v1 mechanisms; unspecified or unverified is not absence,UNKNOWN_IDENTITY,"No exact S1 breed name; alias, absence, or variety relationship requires review."
+TN,Treeing Tennessee Brindle,,,,,S2 does not cover all v1 mechanisms; unspecified or unverified is not absence,UNKNOWN_IDENTITY,"No exact S1 breed name; alias, absence, or variety relationship requires review."
+VI,Volpino Italiano,VPIN,,ASIP | CBD103 | MC1R | MITF | PSMB71 | RALY | TYRP1,,S2 does not cover all v1 mechanisms; unspecified or unverified is not absence,VERIFIED_S2_PARTIAL,
+WR,Wetterhoun,,,,,S2 does not cover all v1 mechanisms; unspecified or unverified is not absence,UNKNOWN_IDENTITY,"No exact S1 breed name; alias, absence, or variety relationship requires review."
+WK,Working Kelpie,,,,,S2 does not cover all v1 mechanisms; unspecified or unverified is not absence,UNKNOWN_IDENTITY,"No exact S1 breed name; alias, absence, or variety relationship requires review."

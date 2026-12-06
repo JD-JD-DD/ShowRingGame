@@ -1,0 +1,255 @@
+original_breed_name,original_abbreviation,phylogenetic_clade,published_sample_count,source_reference
+Affenpinscher,AFFN,(Toy Spitz),40,https://doi.org/10.1371/journal.pone.0223995.s003#row-2
+Afghan Hound,AFGH,Mediterranean,69,https://doi.org/10.1371/journal.pone.0223995.s003#row-3
+Airedale Terrier,AIRT,Terrier,59,https://doi.org/10.1371/journal.pone.0223995.s003#row-4
+Akita,AKIT,Asian/Arctic,79,https://doi.org/10.1371/journal.pone.0223995.s003#row-5
+Alaskan Malamute,AMAL,Asian/Arctic,70,https://doi.org/10.1371/journal.pone.0223995.s003#row-6
+American Bulldog,ABUL,(Euro Mastiff),39,https://doi.org/10.1371/journal.pone.0223995.s003#row-7
+American Eskimo Dog,AESK,Small Spitz,59,https://doi.org/10.1371/journal.pone.0223995.s003#row-8
+American Foxhound,FOXH,Scent hound,33,https://doi.org/10.1371/journal.pone.0223995.s003#row-9
+American Staffordshire Terrier,AMST,Euro Mastiff,297,https://doi.org/10.1371/journal.pone.0223995.s003#row-10
+American Water Spaniel,AWSP,(Spaniel),34,https://doi.org/10.1371/journal.pone.0223995.s003#row-11
+Anatolian Shepherd Dog,ANAT,Mediterranean,27,https://doi.org/10.1371/journal.pone.0223995.s003#row-12
+Argentine Dogo,DOGO,(Euro Mastiff),14,https://doi.org/10.1371/journal.pone.0223995.s003#row-13
+Australian Cattle Dog,AUCD,UK Rural,45,https://doi.org/10.1371/journal.pone.0223995.s003#row-14
+Australian Kelpie,KELP,UK Rural,60,https://doi.org/10.1371/journal.pone.0223995.s003#row-15
+Australian Shepherd,AUSS,UK Rural,137,https://doi.org/10.1371/journal.pone.0223995.s003#row-16
+Australian Terrier,AUST,Terrier,27,https://doi.org/10.1371/journal.pone.0223995.s003#row-17
+Azawakh,AZWK,Mediterranean,30,https://doi.org/10.1371/journal.pone.0223995.s003#row-18
+Basset Hound (UK),BASS (UK),Scent hound,14,https://doi.org/10.1371/journal.pone.0223995.s003#row-19
+Basset Hound (US),BASS (US),Scent hound,61,https://doi.org/10.1371/journal.pone.0223995.s003#row-20
+Beagle (UK),BEAG (UK),Scent hound,18,https://doi.org/10.1371/journal.pone.0223995.s003#row-21
+Beagle (US Field),BEAG (US Field),Scent hound,55,https://doi.org/10.1371/journal.pone.0223995.s003#row-22
+Beagle (US Show),BEAG (US Show),Scent hound,44,https://doi.org/10.1371/journal.pone.0223995.s003#row-23
+Bearded Collie,BERD,UK Rural,60,https://doi.org/10.1371/journal.pone.0223995.s003#row-24
+Beauceron,BEAU,(Continental Shepherds),29,https://doi.org/10.1371/journal.pone.0223995.s003#row-25
+Bedlington Terrier,BEDT,Terrier,61,https://doi.org/10.1371/journal.pone.0223995.s003#row-26
+Belgian Malinois,BMAL,Continental Shepherds,52,https://doi.org/10.1371/journal.pone.0223995.s003#row-27
+Belgian Sheepdog,BELS,Continental Shepherds,46,https://doi.org/10.1371/journal.pone.0223995.s003#row-28
+Belgian Tervuren,TERV,Continental Shepherds,39,https://doi.org/10.1371/journal.pone.0223995.s003#row-29
+Bergamasco,BERG,New World,9,https://doi.org/10.1371/journal.pone.0223995.s003#row-30
+Berger Picard,BPIC,New World,11,https://doi.org/10.1371/journal.pone.0223995.s003#row-31
+Bernese Mountain Dog,BMD,Alpine,17,https://doi.org/10.1371/journal.pone.0223995.s003#row-32
+Bichon Frise,BICH,Poodle,82,https://doi.org/10.1371/journal.pone.0223995.s003#row-33
+Biewer Terrier,BIEW,(Terrier),30,https://doi.org/10.1371/journal.pone.0223995.s003#row-34
+Black Barb,BARB,(UK Rural),19,https://doi.org/10.1371/journal.pone.0223995.s003#row-35
+Black Russian Terrier,BRTR,Drover,36,https://doi.org/10.1371/journal.pone.0223995.s003#row-36
+Bloodhound,BLDH,Scent hound,44,https://doi.org/10.1371/journal.pone.0223995.s003#row-37
+Boerboel,BOER,Euro Mastiff,23,https://doi.org/10.1371/journal.pone.0223995.s003#row-38
+Bolognese,BOLO,Poodle,20,https://doi.org/10.1371/journal.pone.0223995.s003#row-39
+Border Collie,BORD,UK Rural,99,https://doi.org/10.1371/journal.pone.0223995.s003#row-40
+Border Terrier,BORT,Terrier,94,https://doi.org/10.1371/journal.pone.0223995.s003#row-41
+Borzoi,BORZ,UK Rural,74,https://doi.org/10.1371/journal.pone.0223995.s003#row-42
+Boston Terrier,BOST,Euro Mastiff,72,https://doi.org/10.1371/journal.pone.0223995.s003#row-43
+Bouvier Des Flanders,BOUV,Continental Shepherds,46,https://doi.org/10.1371/journal.pone.0223995.s003#row-44
+Boxer,BOX,Euro Mastiff,78,https://doi.org/10.1371/journal.pone.0223995.s003#row-45
+Boykin Spaniel,BOYK,(Spaniel),10,https://doi.org/10.1371/journal.pone.0223995.s003#row-46
+Bracco Italiano,BRAC,Pointer/Setter,13,https://doi.org/10.1371/journal.pone.0223995.s003#row-47
+Briard,BRIA,Continental Shepherds,55,https://doi.org/10.1371/journal.pone.0223995.s003#row-48
+Brittany,BRIT,Pointer/Setter,53,https://doi.org/10.1371/journal.pone.0223995.s003#row-49
+Brussels Griffon,BRUS,Toy Spitz,49,https://doi.org/10.1371/journal.pone.0223995.s003#row-50
+Bull Arab,BLAB,(Euro Mastiff),29,https://doi.org/10.1371/journal.pone.0223995.s003#row-51
+Bull Terrier,BULT,Euro Mastiff,63,https://doi.org/10.1371/journal.pone.0223995.s003#row-52
+Bulldog,BULD,Euro Mastiff,79,https://doi.org/10.1371/journal.pone.0223995.s003#row-53
+Bullmastiff (UK),BULM (UK),Euro Mastiff,15,https://doi.org/10.1371/journal.pone.0223995.s003#row-54
+Bullmastiff (US),BULM (US),Euro Mastiff,46,https://doi.org/10.1371/journal.pone.0223995.s003#row-55
+Cairn Terrier,CAIR,Terrier,63,https://doi.org/10.1371/journal.pone.0223995.s003#row-56
+Canaan Dog,CAAN,(Mediterranean),18,https://doi.org/10.1371/journal.pone.0223995.s003#row-57
+Cane Corso,CANE,Italian Mastiff,46,https://doi.org/10.1371/journal.pone.0223995.s003#row-58
+Cardigan Welsh Corgi,CARD,UK Rural,53,https://doi.org/10.1371/journal.pone.0223995.s003#row-59
+Catahoula Leopard Dog,LEOP,New World ,26,https://doi.org/10.1371/journal.pone.0223995.s003#row-60
+Caucasian Shepherd,CAUC,Mediterranean,35,https://doi.org/10.1371/journal.pone.0223995.s003#row-61
+Cavalier King Charles Spaniel,CKCS,Spaniel,135,https://doi.org/10.1371/journal.pone.0223995.s003#row-62
+Central Asian Shepherd Dog,CASD,Mediterranean,25,https://doi.org/10.1371/journal.pone.0223995.s003#row-63
+Cesky Terrier,CESK,(Terrier),17,https://doi.org/10.1371/journal.pone.0223995.s003#row-64
+Chesapeake Bay Retriever,CPBR,(Retriever),45,https://doi.org/10.1371/journal.pone.0223995.s003#row-65
+Chihuahua,CHIH,American Toy,55,https://doi.org/10.1371/journal.pone.0223995.s003#row-66
+Chinese Crested,CRES,American Toy,31,https://doi.org/10.1371/journal.pone.0223995.s003#row-67
+Chinese Shar-Pei,SHAR,Asian/Arctic,63,https://doi.org/10.1371/journal.pone.0223995.s003#row-68
+Chinook,COOK,New World,36,https://doi.org/10.1371/journal.pone.0223995.s003#row-69
+Chow Chow,CHOW,Asian/Arctic,56,https://doi.org/10.1371/journal.pone.0223995.s003#row-70
+Cirneco dell'Etna,CIRN,Mediterranean,16,https://doi.org/10.1371/journal.pone.0223995.s003#row-71
+Clumber Spaniel,CLSP,(Spaniel),57,https://doi.org/10.1371/journal.pone.0223995.s003#row-72
+Cocker Spaniel,ACKR,Spaniel,84,https://doi.org/10.1371/journal.pone.0223995.s003#row-73
+Collie (UK),COLL (UK),UK Rural,27,https://doi.org/10.1371/journal.pone.0223995.s003#row-74
+Collie (US),COLL (US),UK Rural,66,https://doi.org/10.1371/journal.pone.0223995.s003#row-75
+Coton de Tulear,COTO,Poodle,84,https://doi.org/10.1371/journal.pone.0223995.s003#row-76
+Curly Coated Retriever,CCRT,Retriever,79,https://doi.org/10.1371/journal.pone.0223995.s003#row-77
+Dachshund (Miniature Longhaired),DACH,Scent hound,27,https://doi.org/10.1371/journal.pone.0223995.s003#row-78
+Dachshund (Miniature Shorthaired),DACH,Scent hound,52,https://doi.org/10.1371/journal.pone.0223995.s003#row-79
+Dachshund (Miniature Wirehaired),DACH,Scent hound,28,https://doi.org/10.1371/journal.pone.0223995.s003#row-80
+Dachshund (Standard Longhaired),DACH,Scent hound,24,https://doi.org/10.1371/journal.pone.0223995.s003#row-81
+Dachshund (Standard Shorthaired),DACH,Scent hound,19,https://doi.org/10.1371/journal.pone.0223995.s003#row-82
+Dachshund (Standard Wirehaired),DACH,Scent hound,31,https://doi.org/10.1371/journal.pone.0223995.s003#row-83
+Dalmatian (UK),DALM (UK),Pointer/Setter,12,https://doi.org/10.1371/journal.pone.0223995.s003#row-84
+Dalmatian (US),DALM (US),Pointer/Setter,34,https://doi.org/10.1371/journal.pone.0223995.s003#row-85
+Dandie Dinmont Terrier,DDMT,(Terrier),41,https://doi.org/10.1371/journal.pone.0223995.s003#row-86
+Dingo,DING,Wild,12,https://doi.org/10.1371/journal.pone.0223995.s003#row-87
+Dobermann Pinscher,DOBP,Drover,115,https://doi.org/10.1371/journal.pone.0223995.s003#row-88
+Dogue de Bordeaux,DDBX,Euro Mastiff,34,https://doi.org/10.1371/journal.pone.0223995.s003#row-89
+Eastern Coyote,COYO (Eastern),Wild,29,https://doi.org/10.1371/journal.pone.0223995.s003#row-90
+English Cocker Spaniel (Field),ECKR (Field),Spaniel,17,https://doi.org/10.1371/journal.pone.0223995.s003#row-91
+English Cocker Spaniel (Show),ECKR (Show),Spaniel,72,https://doi.org/10.1371/journal.pone.0223995.s003#row-92
+English Setter,ESET,Pointer/Setter,63,https://doi.org/10.1371/journal.pone.0223995.s003#row-93
+English Springer Spaniel (UK Field),ESSP (UK Field),Spaniel,33,https://doi.org/10.1371/journal.pone.0223995.s003#row-94
+English Springer Spaniel (UK Show),ESSP (UK Show),Spaniel,29,https://doi.org/10.1371/journal.pone.0223995.s003#row-95
+English Springer Spaniel (US Show),ESSP (US Show),Spaniel,37,https://doi.org/10.1371/journal.pone.0223995.s003#row-96
+Eurasier,EURA,Eurasier,26,https://doi.org/10.1371/journal.pone.0223995.s003#row-97
+Field Spaniel,FIEL,Spaniel,42,https://doi.org/10.1371/journal.pone.0223995.s003#row-98
+Finnish Lapphund,FLAP,(Nordic Spitz),26,https://doi.org/10.1371/journal.pone.0223995.s003#row-99
+Flat Coated Retriever,FCR,Retriever,82,https://doi.org/10.1371/journal.pone.0223995.s003#row-100
+French Bulldog,FBUL,Euro Mastiff,68,https://doi.org/10.1371/journal.pone.0223995.s003#row-101
+German Pinscher,GPIN,(Pinscher),25,https://doi.org/10.1371/journal.pone.0223995.s003#row-102
+German Shepherd Dog,GSD,New World,162,https://doi.org/10.1371/journal.pone.0223995.s003#row-103
+German Shorthaired Pointer (UK),GSHP (UK),Pointer/Setter,37,https://doi.org/10.1371/journal.pone.0223995.s003#row-104
+German Shorthaired Pointer (US),GSHP (US),Pointer/Setter,37,https://doi.org/10.1371/journal.pone.0223995.s003#row-105
+German Spitz (UK),GSPZ (UK),(Nordic Spitz),38,https://doi.org/10.1371/journal.pone.0223995.s003#row-106
+German Spitz (US),GSPZ (US),(Nordic Spitz),8,https://doi.org/10.1371/journal.pone.0223995.s003#row-107
+German Wirehaired Pointer,GWHP,Pointer/Setter,33,https://doi.org/10.1371/journal.pone.0223995.s003#row-108
+Giant Schnauzer,GSNZ,Drover,44,https://doi.org/10.1371/journal.pone.0223995.s003#row-109
+Glen of Imaal Terrier,GLEN,Terrier,15,https://doi.org/10.1371/journal.pone.0223995.s003#row-110
+Golden Retriever (UK),GOLD (UK),Retriever,41,https://doi.org/10.1371/journal.pone.0223995.s003#row-111
+Golden Retriever (US),GOLD (US),Retriever,143,https://doi.org/10.1371/journal.pone.0223995.s003#row-112
+Gordon Setter,GORD,Pointer/Setter,45,https://doi.org/10.1371/journal.pone.0223995.s003#row-113
+Great Dane,DANE,Dane,88,https://doi.org/10.1371/journal.pone.0223995.s003#row-114
+Great Pyrenees,GPYR,Mediterranean,52,https://doi.org/10.1371/journal.pone.0223995.s003#row-115
+Grey Wolf,WOLF,Wild,12,https://doi.org/10.1371/journal.pone.0223995.s003#row-116
+Greyhound (Racing),GREY (Racing),UK Rural,84,https://doi.org/10.1371/journal.pone.0223995.s003#row-117
+Greyhound (Show),GREY (Show),UK Rural,25,https://doi.org/10.1371/journal.pone.0223995.s003#row-118
+Harrier,HARR,(Scent hound),33,https://doi.org/10.1371/journal.pone.0223995.s003#row-119
+Havanese,HAVA,Poodle,61,https://doi.org/10.1371/journal.pone.0223995.s003#row-120
+Ibizan Hound,IBIZ,Mediterranean,36,https://doi.org/10.1371/journal.pone.0223995.s003#row-121
+Icelandic Sheepdog,ICES,Nordic Spitz,29,https://doi.org/10.1371/journal.pone.0223995.s003#row-122
+Irish Red and White Setter,RWST,(Pointer/Setter),10,https://doi.org/10.1371/journal.pone.0223995.s003#row-123
+Irish Setter (UK),ISET (UK),Pointer/Setter,25,https://doi.org/10.1371/journal.pone.0223995.s003#row-124
+Irish Setter (US),ISET (US),Pointer/Setter,50,https://doi.org/10.1371/journal.pone.0223995.s003#row-125
+Irish Terrier,IRIT,Terrier,33,https://doi.org/10.1371/journal.pone.0223995.s003#row-126
+Irish Water Spaniel,IWSP,Retriever,32,https://doi.org/10.1371/journal.pone.0223995.s003#row-127
+Irish Wolfhound,IWOF,UK Rural,65,https://doi.org/10.1371/journal.pone.0223995.s003#row-128
+Italian Greyhound,ITGY,UK Rural,69,https://doi.org/10.1371/journal.pone.0223995.s003#row-129
+Italian Spinone,SPIN,Pointer/Setter,54,https://doi.org/10.1371/journal.pone.0223995.s003#row-130
+Japanese Chin,CHIN,Asian Toy,50,https://doi.org/10.1371/journal.pone.0223995.s003#row-131
+Japanese Shiba Inu,SHIB,Asian/Arctic,65,https://doi.org/10.1371/journal.pone.0223995.s003#row-132
+Japanese Spitz,JSPZ,(Small Spitz),21,https://doi.org/10.1371/journal.pone.0223995.s003#row-133
+Keeshond (UK),KEES (UK),Nordic Spitz,18,https://doi.org/10.1371/journal.pone.0223995.s003#row-134
+Keeshond (US),KEES (US),Nordic Spitz,36,https://doi.org/10.1371/journal.pone.0223995.s003#row-135
+Kerry Blue Terrier,KERY,Terrier,41,https://doi.org/10.1371/journal.pone.0223995.s003#row-136
+Komondor,KOMO,Hungarian ,26,https://doi.org/10.1371/journal.pone.0223995.s003#row-137
+Koolie,KOOL,(UK Rural),42,https://doi.org/10.1371/journal.pone.0223995.s003#row-138
+Korean Jindo,JIND,(Asian/Arctic),11,https://doi.org/10.1371/journal.pone.0223995.s003#row-139
+Kritikos Lagonikos,KKLG,(Mediterranean),43,https://doi.org/10.1371/journal.pone.0223995.s003#row-140
+Kuvasz,KUVZ,Mediterranean,15,https://doi.org/10.1371/journal.pone.0223995.s003#row-141
+Labrador Retriever (UK),LAB (UK),Retriever,107,https://doi.org/10.1371/journal.pone.0223995.s003#row-142
+Labrador Retriever (US Field),LAB (US Field),Retriever,180,https://doi.org/10.1371/journal.pone.0223995.s003#row-143
+Labrador Retriever (US Show),LAB (US Show),Retriever,93,https://doi.org/10.1371/journal.pone.0223995.s003#row-144
+Lagotto Romagnolo,LAGO,Pointer/Setter,139,https://doi.org/10.1371/journal.pone.0223995.s003#row-145
+Lakeland Terrier,LAKE,(Terrier),45,https://doi.org/10.1371/journal.pone.0223995.s003#row-146
+Lancashire Heeler,LANC,(UK Rural),11,https://doi.org/10.1371/journal.pone.0223995.s003#row-147
+Large Munsterlander,LMUN,Pointer/Setter,21,https://doi.org/10.1371/journal.pone.0223995.s003#row-148
+Lhasa Apso (UK),LHAS (UK),Asian Toy,18,https://doi.org/10.1371/journal.pone.0223995.s003#row-149
+Lhasa Apso (US),LHAS (US),Asian Toy,42,https://doi.org/10.1371/journal.pone.0223995.s003#row-150
+Lowchen,LOWC,(Poodle),37,https://doi.org/10.1371/journal.pone.0223995.s003#row-151
+Magyar Agar,MGAG,(Mediterranean),24,https://doi.org/10.1371/journal.pone.0223995.s003#row-152
+Maltese (UK),MALT (UK),Poodle,21,https://doi.org/10.1371/journal.pone.0223995.s003#row-153
+Maltese (US),MALT (US),Poodle,74,https://doi.org/10.1371/journal.pone.0223995.s003#row-154
+Manchester Terrier (UK),MANT (UK),Pinscher,19,https://doi.org/10.1371/journal.pone.0223995.s003#row-155
+Manchester Terrier (US),MANT (US),Pinscher,16,https://doi.org/10.1371/journal.pone.0223995.s003#row-156
+Maremma Sheepdog,MARM,Mediterranean,22,https://doi.org/10.1371/journal.pone.0223995.s003#row-157
+Mastiff,MAST,Euro Mastiff,59,https://doi.org/10.1371/journal.pone.0223995.s003#row-158
+McNab,MCNB,(UK Rural),28,https://doi.org/10.1371/journal.pone.0223995.s003#row-159
+Mi-ki,MIKI,(Asian Toy),22,https://doi.org/10.1371/journal.pone.0223995.s003#row-160
+Miniature Bull Terrier,MBLT,Euro Mastiff,28,https://doi.org/10.1371/journal.pone.0223995.s003#row-161
+Miniature Pinscher,MPIN,Pinscher,52,https://doi.org/10.1371/journal.pone.0223995.s003#row-162
+Miniature Schnauzer,MSNZ,Schnauzer,85,https://doi.org/10.1371/journal.pone.0223995.s003#row-163
+Mudi,MUDI,(Hungarian),39,https://doi.org/10.1371/journal.pone.0223995.s003#row-164
+Neapolitan Mastiff,NEAP,Italian Mastiff,39,https://doi.org/10.1371/journal.pone.0223995.s003#row-165
+Newfoundland,NEWF,Retriever,66,https://doi.org/10.1371/journal.pone.0223995.s003#row-166
+Norfolk Terrier,NORF,Terrier,52,https://doi.org/10.1371/journal.pone.0223995.s003#row-167
+Norwegian Buhund,NBUH,(Nordic Spitz),12,https://doi.org/10.1371/journal.pone.0223995.s003#row-168
+Norwegian Elkhound,NELK,Nordic Spitz,91,https://doi.org/10.1371/journal.pone.0223995.s003#row-169
+Norwegian Lundehund,NLUN,(Nordic Spitz),17,https://doi.org/10.1371/journal.pone.0223995.s003#row-170
+Norwich Terrier,NOWT,Terrier,61,https://doi.org/10.1371/journal.pone.0223995.s003#row-171
+Nova Scotia Duck Tolling Retriever,NSDT,Retriever,38,https://doi.org/10.1371/journal.pone.0223995.s003#row-172
+Old English Sheepdog,OES,UK Rural,68,https://doi.org/10.1371/journal.pone.0223995.s003#row-173
+Otterhound,OTTR,Scent hound,34,https://doi.org/10.1371/journal.pone.0223995.s003#row-174
+Papillon,PAPI,Toy Spitz,81,https://doi.org/10.1371/journal.pone.0223995.s003#row-175
+Parson Russell Terrier,PRUS,Terrier,124,https://doi.org/10.1371/journal.pone.0223995.s003#row-176
+Pekingese,PEKE,Asian Toy,58,https://doi.org/10.1371/journal.pone.0223995.s003#row-177
+Pembroke Welsh Corgi (UK),PEMB (UK),UK Rural,28,https://doi.org/10.1371/journal.pone.0223995.s003#row-178
+Pembroke Welsh Corgi (US),PEMB (US),UK Rural,47,https://doi.org/10.1371/journal.pone.0223995.s003#row-179
+Peruvian Inca Orchid,PERU,New World,21,https://doi.org/10.1371/journal.pone.0223995.s003#row-180
+Petite Basset Griffon Vendeen,PBGV,Scent hound,47,https://doi.org/10.1371/journal.pone.0223995.s003#row-181
+Pharaoh Hound,PHAR,Mediterranean,21,https://doi.org/10.1371/journal.pone.0223995.s003#row-182
+Plott,PLOT,(Scent hound),25,https://doi.org/10.1371/journal.pone.0223995.s003#row-183
+Podenco Canario,PDCN,(Euro Mastiff),20,https://doi.org/10.1371/journal.pone.0223995.s003#row-184
+Pointer,PNTR,(Pointer/Setter),78,https://doi.org/10.1371/journal.pone.0223995.s003#row-185
+Polish Greyhound,POLG,(Mediterranean),23,https://doi.org/10.1371/journal.pone.0223995.s003#row-186
+Polish Lowland Sheepdog,PONS,(Continental),21,https://doi.org/10.1371/journal.pone.0223995.s003#row-187
+Pomeranian (UK),POM (UK),Toy Spitz,14,https://doi.org/10.1371/journal.pone.0223995.s003#row-188
+Pomeranian (US),POM (US),Toy Spitz,76,https://doi.org/10.1371/journal.pone.0223995.s003#row-189
+Poodle (Medium),MePOO,Poodle,18,https://doi.org/10.1371/journal.pone.0223995.s003#row-190
+Poodle (Miniature),MPOO,Poodle,130,https://doi.org/10.1371/journal.pone.0223995.s003#row-191
+Poodle (Standard),SPOO,Poodle,86,https://doi.org/10.1371/journal.pone.0223995.s003#row-192
+Poodle (Toy),TPOO,Poodle,47,https://doi.org/10.1371/journal.pone.0223995.s003#row-193
+Portuguese Water Dog,PTWD,Poodle,50,https://doi.org/10.1371/journal.pone.0223995.s003#row-194
+Presa Canario,PRES,(Euro Mastiff),30,https://doi.org/10.1371/journal.pone.0223995.s003#row-195
+Pug,PUG,Toy Spitz,59,https://doi.org/10.1371/journal.pone.0223995.s003#row-196
+Puli,PULI,Hungarian,39,https://doi.org/10.1371/journal.pone.0223995.s003#row-197
+Pumi,PUMI,Hungarian,51,https://doi.org/10.1371/journal.pone.0223995.s003#row-198
+Pyrenean Shepherd,PYRS,(Continental),14,https://doi.org/10.1371/journal.pone.0223995.s003#row-199
+Redbone Coonhound,RBCH,Scent hound,9,https://doi.org/10.1371/journal.pone.0223995.s003#row-200
+Rhodesian Ridgeback,RHOD,Dane,64,https://doi.org/10.1371/journal.pone.0223995.s003#row-201
+Rottweiler,ROTT,Drover,118,https://doi.org/10.1371/journal.pone.0223995.s003#row-202
+Russell Terrier,RUSS,Terrier,89,https://doi.org/10.1371/journal.pone.0223995.s003#row-203
+Saluki,SALU,Mediterranean,117,https://doi.org/10.1371/journal.pone.0223995.s003#row-204
+Samoyed,SAMO,Samoyed,18,https://doi.org/10.1371/journal.pone.0223995.s003#row-205
+Schipperke (UK),SKIP (UK),Toy Spitz,6,https://doi.org/10.1371/journal.pone.0223995.s003#row-206
+Schipperke (US),SKIP (US),Toy Spitz,44,https://doi.org/10.1371/journal.pone.0223995.s003#row-207
+Scottish Deerhound,DEER,UK Rural,38,https://doi.org/10.1371/journal.pone.0223995.s003#row-208
+Scottish Terrier,SCOT,Terrier,71,https://doi.org/10.1371/journal.pone.0223995.s003#row-209
+Sealyham Terrier,SEAL,(Terrier),29,https://doi.org/10.1371/journal.pone.0223995.s003#row-210
+Shetland Sheepdog (UK),SSHP (UK),UK Rural,34,https://doi.org/10.1371/journal.pone.0223995.s003#row-211
+Shetland Sheepdog (US),SSHP (US),UK Rural,56,https://doi.org/10.1371/journal.pone.0223995.s003#row-212
+Shih Tzu,SHIH,Asian Toy,90,https://doi.org/10.1371/journal.pone.0223995.s003#row-213
+Siberian Husky,HUSK,Asian/Arctic,115,https://doi.org/10.1371/journal.pone.0223995.s003#row-214
+Silky Terrier,SILK,Terrier,46,https://doi.org/10.1371/journal.pone.0223995.s003#row-215
+Skye Terrier,SKYE,(Terrier),11,https://doi.org/10.1371/journal.pone.0223995.s003#row-216
+Sloughi,SLOU,Mediterranean,21,https://doi.org/10.1371/journal.pone.0223995.s003#row-217
+Small Munsterlander,SMUN,(Pointer/Setter),8,https://doi.org/10.1371/journal.pone.0223995.s003#row-218
+Smooth Fox Terrier,SFOX,(Terrier),47,https://doi.org/10.1371/journal.pone.0223995.s003#row-219
+Soft Coated Wheaten Terrier (UK),SCWT (UK),Terrier,5,https://doi.org/10.1371/journal.pone.0223995.s003#row-220
+Soft Coated Wheaten Terrier (US),SCWT (US),Terrier,47,https://doi.org/10.1371/journal.pone.0223995.s003#row-221
+Spanish Greyhound,GALG,(UK Rural),25,https://doi.org/10.1371/journal.pone.0223995.s003#row-222
+Spanish Water Dog,SPWD,(Poodle),14,https://doi.org/10.1371/journal.pone.0223995.s003#row-223
+Staffordshire Bull Terrier,STAF,Euro Mastiff,74,https://doi.org/10.1371/journal.pone.0223995.s003#row-224
+Standard Schnauzer,SSNZ,Schnauzer,32,https://doi.org/10.1371/journal.pone.0223995.s003#row-225
+Sussex Spaniel,SUSX,(Spaniel),18,https://doi.org/10.1371/journal.pone.0223995.s003#row-226
+Swedish Vallhund,SVAL,Nordic Spitz,38,https://doi.org/10.1371/journal.pone.0223995.s003#row-227
+Taigan,TAIG,(Mediterranean),22,https://doi.org/10.1371/journal.pone.0223995.s003#row-228
+Tenterfield Terrier,TENT,(Terrier),10,https://doi.org/10.1371/journal.pone.0223995.s003#row-229
+Tibetan Mastiff (China),TIBM (China),Asian/Arctic,61,https://doi.org/10.1371/journal.pone.0223995.s003#row-230
+Tibetan Mastiff (US),TIBM (US),Asian/Arctic,36,https://doi.org/10.1371/journal.pone.0223995.s003#row-231
+Tibetan Spaniel,TIBS,Asian Toy,49,https://doi.org/10.1371/journal.pone.0223995.s003#row-232
+Tibetan Terrier,TIBT,Tibetan Terrier,69,https://doi.org/10.1371/journal.pone.0223995.s003#row-233
+Toy Manchester Terrier,TMNT,Pinscher,39,https://doi.org/10.1371/journal.pone.0223995.s003#row-234
+Treeing Walker Coonhound,TREE,(Scent hound),45,https://doi.org/10.1371/journal.pone.0223995.s003#row-235
+Vizsla (UK),VIZS (UK),Pointer/Setter,28,https://doi.org/10.1371/journal.pone.0223995.s003#row-236
+Vizsla (US),VIZS (US),Pointer/Setter,64,https://doi.org/10.1371/journal.pone.0223995.s003#row-237
+Volpino Italiano,VPIN,Small Spitz,19,https://doi.org/10.1371/journal.pone.0223995.s003#row-238
+Weimaraner (UK),WEIM (UK),Pointer/Setter,21,https://doi.org/10.1371/journal.pone.0223995.s003#row-239
+Weimaraner (US),WEIM (US),Pointer/Setter,43,https://doi.org/10.1371/journal.pone.0223995.s003#row-240
+Welsh Springer Spaniel,WSSP,Spaniel,54,https://doi.org/10.1371/journal.pone.0223995.s003#row-241
+Welsh Terrier (UK),WELT (UK),(Terrier),17,https://doi.org/10.1371/journal.pone.0223995.s003#row-242
+Welsh Terrier (US),WELT (US),(Terrier),49,https://doi.org/10.1371/journal.pone.0223995.s003#row-243
+West Highland White Terrier,WHWT,Terrier,77,https://doi.org/10.1371/journal.pone.0223995.s003#row-244
+Western Coyote,COYO (Western),Wild,19,https://doi.org/10.1371/journal.pone.0223995.s003#row-245
+Whippet (Racing),WHIP (Racing),UK Rural,9,https://doi.org/10.1371/journal.pone.0223995.s003#row-246
+Whippet (UK),WHIP (UK),UK Rural,37,https://doi.org/10.1371/journal.pone.0223995.s003#row-247
+Whippet (US),WHIP (US),UK Rural,30,https://doi.org/10.1371/journal.pone.0223995.s003#row-248
+White Swiss Shepherd,BBLS,(New World),36,https://doi.org/10.1371/journal.pone.0223995.s003#row-249
+Wire Fox Terrier,WFOX,Terrier,31,https://doi.org/10.1371/journal.pone.0223995.s003#row-250
+Wirehaired Pointing Griffon,WHPG,Pointer/Setter,20,https://doi.org/10.1371/journal.pone.0223995.s003#row-251
+Wirehaired Vizsla,WVIZ,(Pointer/Setter),17,https://doi.org/10.1371/journal.pone.0223995.s003#row-252
+Xoloitzcuintli,XOLO,New World,17,https://doi.org/10.1371/journal.pone.0223995.s003#row-253
+Yorkshire Terrier (UK),YORK (UK),Terrier,24,https://doi.org/10.1371/journal.pone.0223995.s003#row-254
+Yorkshire Terrier (US),YORK (US),Terrier,107,https://doi.org/10.1371/journal.pone.0223995.s003#row-255
