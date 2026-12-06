@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { COLOR_GENOTYPE_V1, COLOR_GENOTYPE_V1_LOCI, serializeColorGenotype, type ColorGenotypeV1, type ColorLocusV1 } from "../engines/colorGenotype.engine";
-import { resolveBaseCoatPattern, resolveBaseColorPhenotype, resolveColorPhenotypeWithIntensity, resolveColorPhenotypeWithMerle, resolveEumelaninPigment } from "../engines/colorExpression.engine";
+import { resolveBaseCoatPattern, resolveBaseColorPhenotype, resolveColorPhenotypeWithIntensity, resolveColorPhenotypeWithMerle, resolveColorPhenotypeWithWhiteSpotting, resolveEumelaninPigment, type WhiteSpottingExpressionContext } from "../engines/colorExpression.engine";
 
 const pairs: Record<ColorLocusV1, readonly [string, string]> = {
   A: ["DY", "a"], B: ["B", "b"], D: ["D", "d"], E: ["E", "e"], K: ["KB", "ky"],
@@ -148,4 +148,42 @@ const forwardModifiers = replace(replace(heterozygous, "M", ["M", "m"]), "H", ["
 assert.deepEqual(resolveColorPhenotypeWithMerle(reversedModifiers), resolveColorPhenotypeWithMerle(forwardModifiers));
 assert.throws(() => resolveColorPhenotypeWithMerle(replace(genotype, "M", ["M", "invalid"])), /Unsupported allele/);
 assert.throws(() => resolveColorPhenotypeWithMerle(replace(genotype, "H", ["H", "invalid"])), /Unsupported allele/);
-console.log("Color base phenotype, intensity and Merle expression checks passed.");
+
+// Fixture mappings are illustrative, not breed data or a universal hierarchy.
+const spottingContext: WhiteSpottingExpressionContext = { spottingByGenotype: {
+  "S/S": "NONE", "S/si": "MINIMAL", "S/sp": "PIEBALD", "S/sw": "EXTREME_WHITE",
+  "si/si": "IRISH", "si/sp": "PIEBALD", "si/sw": "EXTREME_WHITE",
+  "sp/sp": "PIEBALD", "sp/sw": "EXTREME_WHITE", "sw/sw": "EXTREME_WHITE",
+} };
+const spottingPairs = [
+  ["S", "S", "NONE"], ["S", "si", "MINIMAL"], ["S", "sp", "PIEBALD"], ["S", "sw", "EXTREME_WHITE"],
+  ["si", "si", "IRISH"], ["si", "sp", "PIEBALD"], ["si", "sw", "EXTREME_WHITE"],
+  ["sp", "sp", "PIEBALD"], ["sp", "sw", "EXTREME_WHITE"], ["sw", "sw", "EXTREME_WHITE"],
+] as const;
+for (const [first, second, expected] of spottingPairs) {
+  const current = replace(genotype, "S", [first, second]);
+  const before = serializeColorGenotype(current);
+  const result = resolveColorPhenotypeWithWhiteSpotting(current, spottingContext);
+  assert.deepEqual(result, { ...resolveColorPhenotypeWithMerle(current), whiteSpotting: expected });
+  assert.deepEqual(resolveColorPhenotypeWithWhiteSpotting(replace(current, "S", [second, first]), spottingContext), result);
+  assert.deepEqual(resolveColorPhenotypeWithWhiteSpotting(current, spottingContext), result);
+  assert.equal(serializeColorGenotype(current), before);
+}
+const alternativeContext: WhiteSpottingExpressionContext = { spottingByGenotype: { ...spottingContext.spottingByGenotype, "S/S": "IRISH" } };
+const solidSpotting = replace(genotype, "S", ["S", "S"]);
+assert.equal(resolveColorPhenotypeWithWhiteSpotting(solidSpotting, spottingContext).whiteSpotting, "NONE");
+assert.equal(resolveColorPhenotypeWithWhiteSpotting(solidSpotting, alternativeContext).whiteSpotting, "IRISH");
+const { "sw/sw": omitted, ...incomplete } = spottingContext.spottingByGenotype;
+void omitted;
+assert.throws(() => resolveColorPhenotypeWithWhiteSpotting(solidSpotting, { spottingByGenotype: incomplete } as WhiteSpottingExpressionContext), /sw\/sw/);
+assert.throws(() => resolveColorPhenotypeWithWhiteSpotting(solidSpotting, { spottingByGenotype: { ...spottingContext.spottingByGenotype, "sw/sw": "INVALID" } } as unknown as WhiteSpottingExpressionContext), /sw\/sw/);
+assert.throws(() => resolveColorPhenotypeWithWhiteSpotting(solidSpotting, { spottingByGenotype: { ...spottingContext.spottingByGenotype, "si/S": "IRISH" } } as unknown as WhiteSpottingExpressionContext), /Unsupported/);
+assert.throws(() => resolveColorPhenotypeWithWhiteSpotting(solidSpotting, null as unknown as WhiteSpottingExpressionContext), /context/);
+assert.throws(() => resolveColorPhenotypeWithWhiteSpotting(replace(genotype, "S", ["S", "invalid"]), spottingContext), /Unsupported allele/);
+const redDouble = replace(replace(replace(genotype, "E", ["e", "e"]), "M", ["M", "M"]), "H", ["H", "H"]);
+const redSpotting = resolveColorPhenotypeWithWhiteSpotting(redDouble, spottingContext);
+assert.equal(redSpotting.merleExpression, "NONE");
+assert.equal(redSpotting.doubleMerlePotential, true);
+assert.equal(redSpotting.harlequinApplicable, false);
+assert.deepEqual(redSpotting, { ...resolveColorPhenotypeWithMerle(redDouble), whiteSpotting: "PIEBALD" });
+console.log("Color expression and white spotting checks passed.");

@@ -9,6 +9,28 @@ export type PhaeomelaninIntensity = "VERY_LOW" | "LOW" | "MEDIUM" | "HIGH" | "VE
 export type ColorPhenotypeWithIntensity = BaseColorPhenotype & { phaeomelaninIntensity: PhaeomelaninIntensity | null };
 export type MerleExpression = "NONE" | "MERLE" | "DOUBLE_MERLE";
 export type ColorPhenotypeWithMerle = ColorPhenotypeWithIntensity & { merleExpression: MerleExpression; doubleMerlePotential: boolean; harlequinApplicable: boolean };
+export type WhiteSpottingState = "NONE" | "MINIMAL" | "IRISH" | "PIEBALD" | "EXTREME_WHITE";
+export type SpottingGeneticState = "S/S" | "S/si" | "S/sp" | "S/sw" | "si/si" | "si/sp" | "si/sw" | "sp/sp" | "sp/sw" | "sw/sw";
+export type WhiteSpottingExpressionContext = { spottingByGenotype: Readonly<Record<SpottingGeneticState, WhiteSpottingState>> };
+export type ColorPhenotypeWithWhiteSpotting = ColorPhenotypeWithMerle & { whiteSpotting: WhiteSpottingState };
+
+const SPOTTING_GENOTYPES: readonly SpottingGeneticState[] = ["S/S", "S/si", "S/sp", "S/sw", "si/si", "si/sp", "si/sw", "sp/sp", "sp/sw", "sw/sw"];
+const WHITE_SPOTTING_STATES: readonly WhiteSpottingState[] = ["NONE", "MINIMAL", "IRISH", "PIEBALD", "EXTREME_WHITE"];
+
+/** Uses an explicit complete context; S spotting remains separate from M/H depigmentation. */
+export function resolveColorPhenotypeWithWhiteSpotting(genotype: ColorGenotypeV1, context: WhiteSpottingExpressionContext): ColorPhenotypeWithWhiteSpotting {
+  const base = resolveColorPhenotypeWithMerle(genotype);
+  const mappings = context?.spottingByGenotype;
+  if (!mappings || typeof mappings !== "object" || Array.isArray(mappings)) throw new Error("Invalid white spotting expression context.");
+  for (const state of SPOTTING_GENOTYPES) {
+    if (!Object.hasOwn(mappings, state) || !WHITE_SPOTTING_STATES.includes(mappings[state])) throw new Error(`Missing or invalid white spotting mapping for ${state}.`);
+  }
+  if (Object.keys(mappings).some((key) => !SPOTTING_GENOTYPES.includes(key as SpottingGeneticState))) throw new Error("Unsupported white spotting genetic state mapping.");
+  const s = genotype.loci.find((entry) => entry.locus === "S")!;
+  const geneticState = resolveColorLocusV1(genotype.version, "S", s.alleles);
+  if (typeof geneticState !== "string" || !SPOTTING_GENOTYPES.includes(geneticState as SpottingGeneticState)) throw new Error("Unexpected S locus resolution.");
+  return { ...base, whiteSpotting: mappings[geneticState as SpottingGeneticState] };
+}
 
 /** Merle affects eumelanin regions; double-merle potential remains available for later white-pattern rules. */
 export function resolveColorPhenotypeWithMerle(genotype: ColorGenotypeV1): ColorPhenotypeWithMerle {

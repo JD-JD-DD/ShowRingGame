@@ -270,6 +270,8 @@ The intensity-extended phenotype composes that base with the I-locus level for p
 
 The Merle-extended phenotype retains double-merle potential separately even when recessive red suppresses Merle expression in eumelanin. Harlequin applies only to expressed Merle; for phenotype resolution H/H has the same modifier potential as H/h, including for existing historical dogs. This does not decide reproductive viability, alter lifecycle state, or implement white coverage or health consequences.
 
+White-spotting expression composes the Merle phenotype using an explicitly supplied complete mapping of all ten canonical S genotypes to supported spotting states. Missing, invalid, or unsupported mappings fail; no universal breed mapping or default is defined. S spotting remains separate from M/H depigmentation, and exact coverage and T/R expression remain deferred.
+
 ### Boundary notes
 
 Genetics is independently represented in shared rules and dedicated services. Player-visible categories are assembled through `dogVisibleCategories.service.ts` and presentation helpers; Stage 2 therefore does not assign visible phenotype presentation to Genetics.
