@@ -7,6 +7,24 @@ export type BaseCoatPatternResult = { pattern: BaseCoatPattern; maskApplicable: 
 export type BaseColorPhenotype = BaseCoatPatternResult & { eumelaninPigment: EumelaninPigment };
 export type PhaeomelaninIntensity = "VERY_LOW" | "LOW" | "MEDIUM" | "HIGH" | "VERY_HIGH";
 export type ColorPhenotypeWithIntensity = BaseColorPhenotype & { phaeomelaninIntensity: PhaeomelaninIntensity | null };
+export type MerleExpression = "NONE" | "MERLE" | "DOUBLE_MERLE";
+export type ColorPhenotypeWithMerle = ColorPhenotypeWithIntensity & { merleExpression: MerleExpression; doubleMerlePotential: boolean; harlequinApplicable: boolean };
+
+/** Merle affects eumelanin regions; double-merle potential remains available for later white-pattern rules. */
+export function resolveColorPhenotypeWithMerle(genotype: ColorGenotypeV1): ColorPhenotypeWithMerle {
+  const base = resolveColorPhenotypeWithIntensity(genotype);
+  const m = genotype.loci.find((entry) => entry.locus === "M")!;
+  const h = genotype.loci.find((entry) => entry.locus === "H")!;
+  const merleState = resolveColorLocusV1(genotype.version, "M", m.alleles);
+  const harlequinState = resolveColorLocusV1(genotype.version, "H", h.alleles);
+  if (!COLOR_ALLELES_V1.M.states.some((state) => state === merleState)) throw new Error("Unexpected M locus resolution.");
+  if (!COLOR_ALLELES_V1.H.states.some((state) => state === harlequinState)) throw new Error("Unexpected H locus resolution.");
+  const doubleMerlePotential = merleState === COLOR_ALLELES_V1.M.states[2];
+  const merleExpression: MerleExpression = base.pattern === "RECESSIVE_RED" || merleState === COLOR_ALLELES_V1.M.states[0]
+    ? "NONE" : doubleMerlePotential ? "DOUBLE_MERLE" : "MERLE";
+  const harlequinApplicable = merleExpression !== "NONE" && harlequinState !== COLOR_ALLELES_V1.H.states[0];
+  return { ...base, merleExpression, doubleMerlePotential, harlequinApplicable };
+}
 
 /** Intensity applies to phaeomelanin regions, not eumelanin, masks, or brindle stripes. */
 export function resolveColorPhenotypeWithIntensity(genotype: ColorGenotypeV1): ColorPhenotypeWithIntensity {

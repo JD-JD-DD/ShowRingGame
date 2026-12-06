@@ -268,6 +268,8 @@ Its base Color phenotype composes those existing pigment and pattern results as 
 
 The intensity-extended phenotype composes that base with the I-locus level for phaeomelanin regions; solid eumelanin has null intensity. It does not modify eumelanin pigment, masks, or brindle stripes and is not final visible Color.
 
+The Merle-extended phenotype retains double-merle potential separately even when recessive red suppresses Merle expression in eumelanin. Harlequin applies only to expressed Merle; for phenotype resolution H/H has the same modifier potential as H/h, including for existing historical dogs. This does not decide reproductive viability, alter lifecycle state, or implement white coverage or health consequences.
+
 ### Boundary notes
 
 Genetics is independently represented in shared rules and dedicated services. Player-visible categories are assembled through `dogVisibleCategories.service.ts` and presentation helpers; Stage 2 therefore does not assign visible phenotype presentation to Genetics.

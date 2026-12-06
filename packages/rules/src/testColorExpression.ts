@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { COLOR_GENOTYPE_V1, COLOR_GENOTYPE_V1_LOCI, serializeColorGenotype, type ColorGenotypeV1, type ColorLocusV1 } from "../engines/colorGenotype.engine";
-import { resolveBaseCoatPattern, resolveBaseColorPhenotype, resolveColorPhenotypeWithIntensity, resolveEumelaninPigment } from "../engines/colorExpression.engine";
+import { resolveBaseCoatPattern, resolveBaseColorPhenotype, resolveColorPhenotypeWithIntensity, resolveColorPhenotypeWithMerle, resolveEumelaninPigment } from "../engines/colorExpression.engine";
 
 const pairs: Record<ColorLocusV1, readonly [string, string]> = {
   A: ["DY", "a"], B: ["B", "b"], D: ["D", "d"], E: ["E", "e"], K: ["KB", "ky"],
@@ -119,4 +119,33 @@ assert.notEqual(beforeHeterozygous, serializeColorGenotype(mediumHomozygous));
 assert.equal(serializeColorGenotype(mediumHeterozygous), beforeHeterozygous);
 assert.throws(() => resolveColorPhenotypeWithIntensity(replace(genotype, "I", ["invalid", "IL"])), /Unsupported allele/);
 assert.throws(() => resolveColorPhenotypeWithIntensity(replace(genotype, "B", ["invalid", "b"])), /Unsupported allele/);
-console.log("Color base phenotype and intensity expression checks passed.");
+
+const merleCases = [
+  { alleles: ["m", "m"], state: "NONE", double: false },
+  { alleles: ["M", "m"], state: "MERLE", double: false },
+  { alleles: ["M", "M"], state: "DOUBLE_MERLE", double: true },
+] as const;
+const harlequinCases = [
+  { alleles: ["h", "h"], potential: false },
+  { alleles: ["H", "h"], potential: true },
+  { alleles: ["H", "H"], potential: true },
+] as const;
+let modifierCases = 0;
+for (const pattern of patternCases) for (const merle of merleCases) for (const harlequin of harlequinCases) {
+  let current = replace(replace(replace(genotype, "E", pattern.e), "K", pattern.k), "A", pattern.a);
+  current = replace(replace(current, "M", merle.alleles), "H", harlequin.alleles);
+  const before = serializeColorGenotype(current);
+  const expression = pattern.pattern === "RECESSIVE_RED" ? "NONE" : merle.state;
+  const expected = { ...resolveColorPhenotypeWithIntensity(current), merleExpression: expression, doubleMerlePotential: merle.double, harlequinApplicable: expression !== "NONE" && harlequin.potential };
+  assert.deepEqual(resolveColorPhenotypeWithMerle(current), expected);
+  assert.deepEqual(resolveColorPhenotypeWithMerle(current), resolveColorPhenotypeWithMerle(current));
+  assert.equal(serializeColorGenotype(current), before);
+  modifierCases++;
+}
+assert.equal(modifierCases, 63);
+const reversedModifiers = replace(replace(heterozygous, "M", ["m", "M"]), "H", ["h", "H"]);
+const forwardModifiers = replace(replace(heterozygous, "M", ["M", "m"]), "H", ["H", "h"]);
+assert.deepEqual(resolveColorPhenotypeWithMerle(reversedModifiers), resolveColorPhenotypeWithMerle(forwardModifiers));
+assert.throws(() => resolveColorPhenotypeWithMerle(replace(genotype, "M", ["M", "invalid"])), /Unsupported allele/);
+assert.throws(() => resolveColorPhenotypeWithMerle(replace(genotype, "H", ["H", "invalid"])), /Unsupported allele/);
+console.log("Color base phenotype, intensity and Merle expression checks passed.");
