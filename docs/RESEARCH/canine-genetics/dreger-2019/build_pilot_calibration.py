@@ -128,7 +128,7 @@ def main():
     if args.all:
         progress = []
         prepared = {}
-        for batch_number in (1, 2, 3):
+        for batch_number in (1, 2, 3, 4):
             codes = prepared_batch(DERIVED / f"calibration_batch_10b_{batch_number}.json", released_names, coverage, output)
             if set(prepared) & codes: raise ValueError("A breed occurs in multiple calibration batches.")
             prepared.update({code: batch_number for code in codes})
@@ -136,7 +136,7 @@ def main():
             cov = coverage[code]
             selected_rows = [r for r in output if r["breed_code2"] == code and r["evidence_status"] == "PUBLISHED_OBSERVATION" and r["identity_classification"] != "AMBIGUOUS"]
             present = {r["canonical_locus"] for r in selected_rows}
-            progress.append(dict(breed_code2=code, breed_name=names[code], pilot_profile="COMPLETED" if code in PILOTS else "NOT_PILOT", verified_dreger_correspondence="YES" if cov["verified_research_populations"] else "NO", initial_release_scope="TARGET_RESEARCH_SUPPORTED" if cov["verified_research_populations"] else "DEFERRED_RESEARCH_BACKLOG", correspondence_status=cov["overall_research_coverage"], unresolved_correspondence=cov["outstanding_identity_questions"], verified_populations=cov["verified_research_populations"], candidate_populations=cov["candidate_research_populations"], loci_with_verified_s2=" | ".join(locus for locus in LOCI if locus in present), loci_without_verified_s2=" | ".join(locus for locus in LOCI if locus not in present), additional_evidence_required="YES; S2 is partial and mapping or population calibration requires review", calibration_status="PILOT_ACCEPTED_PROVISIONAL" if code in PILOTS else "BATCH_10B_1_ACCEPTED_PROVISIONAL" if prepared.get(code) == 1 else "BATCH_10B_2_ACCEPTED_PROVISIONAL" if prepared.get(code) == 2 else "BATCH_10B_3_PREPARED_PROVISIONAL" if prepared.get(code) == 3 else "NOT_STARTED"))
+            progress.append(dict(breed_code2=code, breed_name=names[code], pilot_profile="COMPLETED" if code in PILOTS else "NOT_PILOT", verified_dreger_correspondence="YES" if cov["verified_research_populations"] else "NO", initial_release_scope="TARGET_RESEARCH_SUPPORTED" if cov["verified_research_populations"] else "DEFERRED_RESEARCH_BACKLOG", correspondence_status=cov["overall_research_coverage"], unresolved_correspondence=cov["outstanding_identity_questions"], verified_populations=cov["verified_research_populations"], candidate_populations=cov["candidate_research_populations"], loci_with_verified_s2=" | ".join(locus for locus in LOCI if locus in present), loci_without_verified_s2=" | ".join(locus for locus in LOCI if locus not in present), additional_evidence_required="YES; S2 is partial and mapping or population calibration requires review", calibration_status="PILOT_ACCEPTED_PROVISIONAL" if code in PILOTS else f"BATCH_10B_{prepared[code]}_ACCEPTED_PROVISIONAL" if prepared.get(code) in (1, 2) else f"BATCH_10B_{prepared[code]}_PREPARED_PROVISIONAL" if prepared.get(code) in (3, 4) else "NOT_STARTED"))
         with (DERIVED / "catalog_research_progress.csv").open("w", encoding="utf-8", newline="") as f:
             writer = csv.DictWriter(f, fieldnames=list(progress[0]), lineterminator="\n"); writer.writeheader(); writer.writerows(progress)
     print(f"Breeds={len(selected_codes)}; loci per breed={len(LOCI)}; rows={len(output)}; missing or unverified rows={sum(r['evidence_status'] != 'PUBLISHED_OBSERVATION' for r in output)}; output={output_name}")
