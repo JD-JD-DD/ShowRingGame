@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { COLOR_GENOTYPE_V1, COLOR_GENOTYPE_V1_LOCI, serializeColorGenotype, type ColorGenotypeV1, type ColorLocusV1 } from "../engines/colorGenotype.engine";
-import { resolveBaseCoatPattern, resolveBaseColorPhenotype, resolveColorPhenotypeWithIntensity, resolveColorPhenotypeWithMerle, resolveColorPhenotypeWithWhiteSpotting, resolveEumelaninPigment, type WhiteSpottingExpressionContext } from "../engines/colorExpression.engine";
+import { resolveBaseCoatPattern, resolveBaseColorPhenotype, resolveColorPhenotypeWithIntensity, resolveColorPhenotypeWithMerle, resolveColorPhenotypeWithWhiteSpotting, resolveColorPhenotypeWithTickingRoaning, resolveEumelaninPigment, type WhiteSpottingExpressionContext, type WhiteSpottingState } from "../engines/colorExpression.engine";
 
 const pairs: Record<ColorLocusV1, readonly [string, string]> = {
   A: ["DY", "a"], B: ["B", "b"], D: ["D", "d"], E: ["E", "e"], K: ["KB", "ky"],
@@ -186,4 +186,40 @@ assert.equal(redSpotting.merleExpression, "NONE");
 assert.equal(redSpotting.doubleMerlePotential, true);
 assert.equal(redSpotting.harlequinApplicable, false);
 assert.deepEqual(redSpotting, { ...resolveColorPhenotypeWithMerle(redDouble), whiteSpotting: "PIEBALD" });
-console.log("Color expression and white spotting checks passed.");
+
+const trCases = [
+  { alleles: ["t", "t"], expression: "NONE" },
+  { alleles: ["T", "t"], expression: "TICKING" },
+  { alleles: ["T", "T"], expression: "TICKING" },
+  { alleles: ["TR", "t"], expression: "ROANING" },
+  { alleles: ["TR", "T"], expression: "ROANING" },
+  { alleles: ["TR", "TR"], expression: "ROANING" },
+] as const;
+const whiteStates: readonly WhiteSpottingState[] = ["NONE", "MINIMAL", "IRISH", "PIEBALD", "EXTREME_WHITE"];
+let tickingCases = 0;
+for (const white of whiteStates) for (const tr of trCases) {
+  const context: WhiteSpottingExpressionContext = { spottingByGenotype: { ...spottingContext.spottingByGenotype, "S/sp": white } };
+  const current = replace(genotype, "T/R", tr.alleles);
+  const before = serializeColorGenotype(current);
+  const result = resolveColorPhenotypeWithTickingRoaning(current, context);
+  assert.deepEqual(result, { ...resolveColorPhenotypeWithWhiteSpotting(current, context), tickingRoaning: white === "NONE" ? "NONE" : tr.expression });
+  assert.deepEqual(resolveColorPhenotypeWithTickingRoaning(replace(current, "T/R", [tr.alleles[1], tr.alleles[0]]), context), result);
+  assert.deepEqual(resolveColorPhenotypeWithTickingRoaning(current, context), result);
+  assert.equal(serializeColorGenotype(current), before);
+  tickingCases++;
+}
+assert.equal(tickingCases, 30);
+const noWhite: WhiteSpottingExpressionContext = { spottingByGenotype: { ...spottingContext.spottingByGenotype, "S/sp": "NONE" } };
+const merleHarlequin = replace(replace(replace(genotype, "M", ["M", "M"]), "H", ["H", "H"]), "T/R", ["TR", "t"]);
+const merleWithoutSpotting = resolveColorPhenotypeWithTickingRoaning(merleHarlequin, noWhite);
+assert.equal(merleWithoutSpotting.merleExpression, "DOUBLE_MERLE");
+assert.equal(merleWithoutSpotting.harlequinApplicable, true);
+assert.equal(merleWithoutSpotting.tickingRoaning, "NONE");
+const lowIntensity = replace(replace(replace(genotype, "E", ["e", "e"]), "I", ["IL", "IL"]), "T/R", ["TR", "T"]);
+const lowWithoutSpotting = resolveColorPhenotypeWithTickingRoaning(lowIntensity, noWhite);
+assert.equal(lowWithoutSpotting.phaeomelaninIntensity, "VERY_LOW");
+assert.equal(lowWithoutSpotting.tickingRoaning, "NONE");
+assert.throws(() => resolveColorPhenotypeWithTickingRoaning(replace(genotype, "T/R", ["T", "invalid"]), noWhite), /Unsupported allele/);
+assert.throws(() => resolveColorPhenotypeWithTickingRoaning(genotype, { spottingByGenotype: incomplete } as WhiteSpottingExpressionContext), /sw\/sw/);
+assert.throws(() => resolveColorPhenotypeWithTickingRoaning(genotype, { spottingByGenotype: { ...spottingContext.spottingByGenotype, "S/sp": "INVALID" } } as unknown as WhiteSpottingExpressionContext), /S\/sp/);
+console.log("Color expression, white spotting and ticking/roaning checks passed.");

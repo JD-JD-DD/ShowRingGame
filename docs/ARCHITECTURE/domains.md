@@ -270,7 +270,9 @@ The intensity-extended phenotype composes that base with the I-locus level for p
 
 The Merle-extended phenotype retains double-merle potential separately even when recessive red suppresses Merle expression in eumelanin. Harlequin applies only to expressed Merle; for phenotype resolution H/H has the same modifier potential as H/h, including for existing historical dogs. This does not decide reproductive viability, alter lifecycle state, or implement white coverage or health consequences.
 
-White-spotting expression composes the Merle phenotype using an explicitly supplied complete mapping of all ten canonical S genotypes to supported spotting states. Missing, invalid, or unsupported mappings fail; no universal breed mapping or default is defined. S spotting remains separate from M/H depigmentation, and exact coverage and T/R expression remain deferred.
+White-spotting expression composes the Merle phenotype using an explicitly supplied complete mapping of all ten canonical S genotypes to supported spotting states. Missing, invalid, or unsupported mappings fail; no universal breed mapping or default is defined. S spotting remains separate from M/H depigmentation, and exact coverage remains deferred.
+
+The simplified T/R expression layer applies ticking or roaning only where S-derived white spotting is present. M/H depigmentation and low pigment intensity do not independently activate it; density, age-dependent changes, breed-specific modifiers, and physical boundaries remain deferred.
 
 ### Boundary notes
 

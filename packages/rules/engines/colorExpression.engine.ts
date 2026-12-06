@@ -13,6 +13,23 @@ export type WhiteSpottingState = "NONE" | "MINIMAL" | "IRISH" | "PIEBALD" | "EXT
 export type SpottingGeneticState = "S/S" | "S/si" | "S/sp" | "S/sw" | "si/si" | "si/sp" | "si/sw" | "sp/sp" | "sp/sw" | "sw/sw";
 export type WhiteSpottingExpressionContext = { spottingByGenotype: Readonly<Record<SpottingGeneticState, WhiteSpottingState>> };
 export type ColorPhenotypeWithWhiteSpotting = ColorPhenotypeWithMerle & { whiteSpotting: WhiteSpottingState };
+export type TickingRoaningExpression = "NONE" | "TICKING" | "ROANING";
+export type ColorPhenotypeWithTickingRoaning = ColorPhenotypeWithWhiteSpotting & { tickingRoaning: TickingRoaningExpression };
+
+/** Applies simplified T/R expression only to S-derived white spotting regions. */
+export function resolveColorPhenotypeWithTickingRoaning(genotype: ColorGenotypeV1, context: WhiteSpottingExpressionContext): ColorPhenotypeWithTickingRoaning {
+  const base = resolveColorPhenotypeWithWhiteSpotting(genotype, context);
+  const tr = genotype.loci.find((entry) => entry.locus === "T/R")!;
+  const state = resolveColorLocusV1(genotype.version, "T/R", tr.alleles);
+  let potential: TickingRoaningExpression;
+  switch (state) {
+    case "t/t": potential = "NONE"; break;
+    case "T/t": case "T/T": potential = "TICKING"; break;
+    case "TR/t": case "TR/T": case "TR/TR": potential = "ROANING"; break;
+    default: throw new Error("Unexpected T/R locus resolution.");
+  }
+  return { ...base, tickingRoaning: base.whiteSpotting === "NONE" ? "NONE" : potential };
+}
 
 const SPOTTING_GENOTYPES: readonly SpottingGeneticState[] = ["S/S", "S/si", "S/sp", "S/sw", "si/si", "si/sp", "si/sw", "sp/sp", "sp/sw", "sw/sw"];
 const WHITE_SPOTTING_STATES: readonly WhiteSpottingState[] = ["NONE", "MINIMAL", "IRISH", "PIEBALD", "EXTREME_WHITE"];
