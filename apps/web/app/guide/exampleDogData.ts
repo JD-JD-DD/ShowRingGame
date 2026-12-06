@@ -86,6 +86,7 @@ export const exampleDogProfile: DogProfileDto = {
     visibleTitlePrefix: "CH",
     visibleTitleSuffix: null,
     breedName: "Dachshund",
+    coatProfile: null,
     regNumber: "DT713761101",
     sex: "F",
     sexLabel: "Female",

@@ -52,7 +52,14 @@ assert.ok(page.indexOf('aria-label="Kennel run dog navigation"') < page.indexOf(
 assert.doesNotMatch(page, /Show Profile|DogStatusBadges|Legacy Producer|Health Clear/, "hero removes production-only label and badge clutter");
 assert.doesNotMatch(page, /href=\{`\/dogs\/\$\{header\.dogId\}\/ribbon-room`\}/, "hero no longer duplicates Ribbon Room");
 assert.match(readSections, /Ribbon Room/, "Show Career retains Ribbon Room");
-assert.match(page, /breedName\} · COLOR · \{header\.sexLabel\}/, "hero preserves the approved breed/color/sex identity line");
+assert.match(page, /breedName\} · \{header\.sexLabel\}/, "hero preserves the breed and sex identity line");
+assert.match(dogService, /breed:\s*\{\s*select:\s*\{ name: true, coatProfile: true \}/, "profile loads the breed coat profile in its existing query");
+assert.match(dogService, /coatProfile: dog\.breed\.coatProfile/, "profile supplies breed metadata without a viewer or lifecycle condition");
+assert.match(dogMapper, /coatProfile: string \| null/);
+assert.match(dogMapper, /coatProfile: input\.header\.coatProfile/);
+assert.match(page, /Coat Profile<\/dt><dd[^>]*>\{header\.coatProfile \?\? "Not assigned"\}<\/dd>/, "hero displays the assigned value or the null fallback for every viewer");
+assert.doesNotMatch(page, /groomingDifficulty|breedSize|· COLOR ·/);
+assert.doesNotMatch(dogMapper, /groomingDifficulty|breedSize/);
 assert.match(page, /Registration[\s\S]*Game Age[\s\S]*Owner[\s\S]*Breeder[\s\S]*Kennel Run[\s\S]*Health/, "hero has the approved fact grid");
 assert.match(page, /\{header\.lifecycleLabel\} · \{profile\.snapshot\.showEligibilityLabel\} · \{profile\.snapshot\.breedingEligibilityLabel\}<\/span>\{profile\.snapshot\.healthTestingSummary\.badgeStatus[\s\S]*<HealthClearBadge[\s\S]*fullClearance=\{profile\.snapshot\.healthTestingSummary\.hasFullClearance\}/, "health indicator renders immediately after the authoritative lifecycle and eligibility status line");
 assert.match(page, /Health<\/dt><dd[^>]*>\{profile\.healthTesting\.summaryLabel\}<\/dd>/, "Health fact retains its text-only summary");

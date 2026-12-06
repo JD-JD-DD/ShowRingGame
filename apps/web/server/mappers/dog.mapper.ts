@@ -32,6 +32,7 @@ export type DogProfileHeaderDto = {
   visibleTitlePrefix: string | null;
   visibleTitleSuffix: string | null;
   breedName: string;
+  coatProfile: string | null;
   regNumber: string;
   sex: "M" | "F";
   sexLabel: string;
@@ -478,6 +479,7 @@ export function mapDogProfile(input: DogProfileMapperInput): DogProfileDto {
       visibleTitlePrefix: input.header.visibleTitlePrefix,
       visibleTitleSuffix: input.header.visibleTitleSuffix,
       breedName: input.header.breedName,
+      coatProfile: input.header.coatProfile,
       regNumber: input.header.regNumber,
       sex: input.header.sex,
       sexLabel: input.header.sexLabel,

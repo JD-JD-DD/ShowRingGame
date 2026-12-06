@@ -264,7 +264,7 @@ export default async function DogPage({ params, searchParams }: PageProps) {
             </div>
           </div>
           <div className="order-2 max-w-2xl">
-              <div className="theme-label text-sm font-semibold uppercase tracking-[0.18em]">{header.breedName} · COLOR · {header.sexLabel}</div>
+              <div className="theme-label text-sm font-semibold uppercase tracking-[0.18em]">{header.breedName} · {header.sexLabel}</div>
               <div className="mt-3">
                 <h1 className="dog-heading text-4xl font-semibold tracking-tight sm:text-6xl">
                   {headerDisplayName}
@@ -362,6 +362,7 @@ export default async function DogPage({ params, searchParams }: PageProps) {
                 <div><dt className="theme-label text-xs font-semibold uppercase tracking-[0.14em]">Breeder</dt><dd className="theme-heading mt-1 text-base font-semibold">{profile.snapshot.breeder?.name ?? (header.originLabel === "Foundation Dog" ? "Foundation" : "Breeder unknown")}</dd></div>
                 <div><dt className="theme-label text-xs font-semibold uppercase tracking-[0.14em]">Kennel Run</dt><dd className="theme-heading mt-1 text-base font-semibold">{profile.currentRun?.name ?? "Unassigned"}</dd></div>
                 <div><dt className="theme-label text-xs font-semibold uppercase tracking-[0.14em]">Health</dt><dd className="theme-heading mt-1 text-base font-semibold">{profile.healthTesting.summaryLabel}</dd></div>
+                <div><dt className="theme-label text-xs font-semibold uppercase tracking-[0.14em]">Coat Profile</dt><dd className="theme-heading mt-1 text-base font-semibold">{header.coatProfile ?? "Not assigned"}</dd></div>
               </dl>
             </div>
         </section>

@@ -930,7 +930,7 @@ export async function getDogProfile(args: {
       traitFeet: true,
       traitTopline: true,
       breed: {
-        select: { name: true },
+        select: { name: true, coatProfile: true },
       },
       ownerKennel: {
         select: { id: true, name: true, slug: true },
@@ -1671,6 +1671,7 @@ export async function getDogProfile(args: {
       visibleTitlePrefix: dog.visibleTitlePrefix,
       visibleTitleSuffix: dog.visibleTitleSuffix,
       breedName: dog.breed.name,
+      coatProfile: dog.breed.coatProfile,
       regNumber: dog.regNumber,
       sex: dog.sex,
       sexLabel: formatSexLabel(dog.sex),
