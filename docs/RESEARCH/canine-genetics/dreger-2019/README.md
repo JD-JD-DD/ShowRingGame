@@ -30,3 +30,41 @@ The [general Dryad publication policy](https://datadryad.org/publication_policy)
 - Published sample frequencies are observations, not automatically approved ShowRing founder frequencies. Preserve population subdivisions and sampling context.
 - Missing tests do not establish allele absence. Preserve the original allele nomenclature until an explicit reconciliation is approved.
 - Do not read these research files during gameplay or bypass the [canonical Color reference-data contracts](../../../ARCHITECTURE/breed-color-evidence.md). Research evidence, simulation calibration, and show-standard acceptance remain separate.
+
+## Offline structured extraction
+
+Run from any directory with Python 3.9 or later; only the Python standard library is required:
+
+```powershell
+python docs/RESEARCH/canine-genetics/dreger-2019/extract_research.py
+```
+
+The script checks all three original SHA-256 digests before and after extraction, reads the workbook and S2 only, and writes deterministic UTF-8 CSVs in `derived/`. Re-running overwrites those derived files only. It does not read the S3 content, access a database, map ShowRing breed codes, or populate runtime reference data.
+
+The workbook contains one worksheet (`Sheet1`): a `Sample name` column and 17 marker columns, listed explicitly in the extractor. Its 12,802 data rows have 239 distinct original breed labels and 277 breed/population groups after splitting a trailing numeric sample suffix and an optional `^` population separator. These are **row counts**, not verified unique individuals: 135 sample labels recur. Rows are retained without deduplication because the source does not establish whether repeated labels refer to the same individual. The 2019 article describes 11,790 canids; the difference from the workbook row count remains unresolved.
+
+The S2 DOCX contains five tables (a–e) covering ASIP, MC1R, TYRP1, CBD103, MITF, PSMB71, RALY, FGF5, KRT71, Ear Set, BMP3, and T. The extractor preserves the S2 table's original gene and displayed allele labels, its `KB or kbr` classification, frequency strings, sample sizes, asterisk annotations, and original breed/population labels. Merged cells are expanded for reading; the merged KRT71 sample-size header is treated as one field. The S2 footnote explains a value rounded to `0.00*`; no values are normalized or corrected.
+
+### Derived outputs and limitations
+
+- `derived/allele_observations.csv`: original workbook breed and population labels, marker column, raw allele symbol, tested row count, missing/untested row count, unresolved row count, raw symbol count, callable allele count, calculated frequency, and source. Two raw symbols are counted only where the entire column uses exactly two nucleotide symbols (`A`, `C`, `G`, `T`) or insertion/deletion symbols (`I`, `D`) in two-character calls. This is a **syntactic marker-level interpretation**, not a verified mapping to the paper's biological allele names. Frequencies have 12 decimal places; blank means no interpretable denominator. A marker with more than two observed symbols is quarantined in full, with blank allele/count/frequency fields.
+- `derived/unresolved_genotypes.csv`: workbook row number, original sample label, breed, population, marker, original call, reason, and source for every nonmissing call in a quarantined or otherwise uninterpretable marker column. This preserves calls without asserting absence.
+- `derived/published_allele_frequencies.csv`: exact original S2 breed/population label plus parsed breed, population and combined designation; original gene and displayed allele label; published sample-size and frequency strings; and S2 table/row reference. Combined rows are published summaries only and are never added to workbook counts.
+
+The workbook `-` and blank calls are counted as missing/untested, not reference alleles. For every breed/population and marker, the extractor asserts `tested + missing + unresolved = source rows` and `sum(raw symbol counts) = 2 × tested`; it also checks frequency numerators against denominators. Eight markers meet the conservative two-symbol test. The other nine—ASIP_recessive_black, MC1R_Eg, MC1R_e, CBD103, TYRP1_bc, TYRP1_bs, PSMB7, KRT71, and T-box_transcription_factor—contain more than two raw symbols and are quarantined pending an authoritative encoding explanation. This policy does not establish that any observed call is biologically invalid.
+
+The retained markers include non-Color traits: FGF5 and KRT71 (coat length/curl), T-box_transcription_factor (tail), Skull_shape_CFA32_8196098, and Ear_morphology_chr10_11072007. RALY is included as a tested marker even though it is not a separate locus in the current Color model. Other Color mechanisms absent from this paper's tested markers must not be inferred.
+
+### Representative cross-source review
+
+The following is a **candidate comparison**, not an allele reconciliation: the workbook calls its marker `MC1R_Em` and uses raw `G`; S2 reports `EM` under `MC1R`. Similar numbers do not prove the raw-symbol-to-biological-allele mapping. Breed abbreviations below are research labels, not ShowRing code assignments. Population labels are kept as supplied; `UK` and `UK Show` are not silently equated.
+
+| Research breed / S2 label | Workbook population: tested rows, raw G frequency | S2 population: published n, EM frequency | Observation |
+| --- | --- | --- | --- |
+| Labrador Retriever / LAB | US_Field: 180, 0.130556; US_Show: 93, 0.005376; UK: 106, 0.028302 | US Field: 175, 0.13; US Show: 92, 0.01; UK Show: 104, 0.03 | Candidate frequency values are consistent with two-decimal rounding; sample counts differ and UK population names differ. |
+| Golden Retriever / GOLD | UK: 39, 0; US: 143, 0 | UK: 39, 0.00; US: 141, 0.00 | Candidate values agree numerically; UK n matches and US n differs. |
+| Dobermann Pinscher / DOBP | Unspecified: 115, 0.160870 | DOBP: 115, 0.16 | Candidate frequency is consistent with rounding and n matches. |
+| Great Dane / DANE | Unspecified: 87, 0.551724 | DANE: 85, 0.55 | Candidate frequency is consistent with rounding; n differs. |
+| Wirehaired Vizsla / WVIZ | Unspecified: 15, 0 | WVIZ: 13, 0.00 | Candidate values agree numerically; n differs. |
+
+Until the study's sample identity, population-label correspondence, and marker encoding are independently established, none of these are confirmed biological allele matches. Multi-marker haplotype reconstruction and comparisons for quarantined markers remain unresolved; in particular, `KB or kbr` is not split. No discrepancy is silently repaired. The sample-size differences may have several causes and require investigation.
