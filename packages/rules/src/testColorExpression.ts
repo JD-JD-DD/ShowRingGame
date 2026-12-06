@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { COLOR_GENOTYPE_V1, COLOR_GENOTYPE_V1_LOCI, serializeColorGenotype, type ColorGenotypeV1, type ColorLocusV1 } from "../engines/colorGenotype.engine";
-import { resolveEumelaninPigment } from "../engines/colorExpression.engine";
+import { resolveBaseCoatPattern, resolveEumelaninPigment } from "../engines/colorExpression.engine";
 
 const pairs: Record<ColorLocusV1, readonly [string, string]> = {
   A: ["DY", "a"], B: ["B", "b"], D: ["D", "d"], E: ["E", "e"], K: ["KB", "ky"],
@@ -38,4 +38,33 @@ assert.throws(() => resolveEumelaninPigment(replace(genotype, "B", ["B", "X"])),
 assert.throws(() => resolveEumelaninPigment(replace(genotype, "E", ["e", "X"])), /Unsupported allele/);
 assert.throws(() => resolveEumelaninPigment({ ...genotype, loci: genotype.loci.filter((entry) => entry.locus !== "D") }), /Missing Color locus/);
 assert.throws(() => resolveEumelaninPigment({ ...genotype, version: "future" } as unknown as ColorGenotypeV1), /Unsupported/);
-console.log("Color B/D expression checks passed.");
+
+const eStates = ["Em", "E", "e"] as const;
+const kStates = ["KB", "kbr", "ky"] as const;
+const aPatterns = { DY: "DOMINANT_YELLOW", SY: "SHADED_YELLOW", AG: "AGOUTI", BS: "BLACK_SADDLE", BB: "BLACK_BACK", a: "SOLID_EUMELANIN" } as const;
+let matrixCount = 0;
+for (const e of eStates) for (const k of kStates) for (const [a, mapped] of Object.entries(aPatterns)) {
+  const current = replace(replace(replace(genotype, "E", [e, e]), "K", [k, k]), "A", [a, a]);
+  const before = serializeColorGenotype(current);
+  const pattern = e === "e" ? "RECESSIVE_RED" : k === "KB" ? "SOLID_EUMELANIN" : mapped;
+  const hasPhaeomelanin = pattern !== "RECESSIVE_RED" && pattern !== "SOLID_EUMELANIN";
+  assert.deepEqual(resolveBaseCoatPattern(current), { pattern, maskApplicable: hasPhaeomelanin && e === "Em", brindleApplicable: hasPhaeomelanin && k === "kbr" });
+  assert.equal(serializeColorGenotype(current), before);
+  matrixCount++;
+}
+assert.equal(matrixCount, 54);
+const heterozygous = replace(replace(replace(genotype, "E", ["Em", "e"]), "K", ["kbr", "ky"]), "A", ["AG", "a"]);
+assert.deepEqual(resolveBaseCoatPattern(heterozygous), { pattern: "AGOUTI", maskApplicable: true, brindleApplicable: true });
+const reversed = replace(replace(replace(heterozygous, "E", ["e", "Em"]), "K", ["ky", "kbr"]), "A", ["a", "AG"]);
+assert.deepEqual(resolveBaseCoatPattern(reversed), resolveBaseCoatPattern(heterozygous));
+const unaffected: Partial<Record<ColorLocusV1, readonly [string, string]>> = {
+  B: ["b", "b"], D: ["d", "d"], M: ["m", "m"], H: ["h", "h"], S: ["sw", "sw"], I: ["IL", "IL"], "T/R": ["TR", "TR"],
+};
+for (const [locus, alleles] of Object.entries(unaffected) as Array<[ColorLocusV1, readonly [string, string]]>) {
+  assert.deepEqual(resolveBaseCoatPattern(replace(heterozygous, locus, alleles)), resolveBaseCoatPattern(heterozygous));
+}
+assert.deepEqual(resolveBaseCoatPattern(replace(replace(heterozygous, "K", ["KB", "ky"]), "A", ["DY", "DY"])), resolveBaseCoatPattern(replace(replace(heterozygous, "K", ["ky", "ky"]), "A", ["a", "a"])));
+assert.throws(() => resolveBaseCoatPattern(replace(heterozygous, "A", ["invalid", "a"])), /Unsupported allele/);
+assert.throws(() => resolveBaseCoatPattern(replace(heterozygous, "D", ["invalid", "d"])), /Unsupported allele/);
+assert.throws(() => resolveBaseCoatPattern({ ...heterozygous, loci: heterozygous.loci.filter((entry) => entry.locus !== "E") }), /Missing Color locus/);
+console.log("Color B/D and E/K/A expression checks passed.");

@@ -2,6 +2,35 @@ import { assertDefinedColorAlleles, COLOR_ALLELES_V1, resolveColorLocusV1 } from
 import type { ColorGenotypeV1 } from "./colorGenotype.engine";
 
 export type EumelaninPigment = "BLACK" | "BROWN" | "DILUTED_BLACK" | "DILUTED_BROWN";
+export type BaseCoatPattern = "RECESSIVE_RED" | "SOLID_EUMELANIN" | "DOMINANT_YELLOW" | "SHADED_YELLOW" | "AGOUTI" | "BLACK_SADDLE" | "BLACK_BACK";
+export type BaseCoatPatternResult = { pattern: BaseCoatPattern; maskApplicable: boolean; brindleApplicable: boolean };
+
+/** Resolves E/K/A pattern potential; it is not a final visible Color. */
+export function resolveBaseCoatPattern(genotype: ColorGenotypeV1): BaseCoatPatternResult {
+  assertDefinedColorAlleles(genotype);
+  const e = genotype.loci.find((entry) => entry.locus === "E")!;
+  const k = genotype.loci.find((entry) => entry.locus === "K")!;
+  const a = genotype.loci.find((entry) => entry.locus === "A")!;
+  const eState = resolveColorLocusV1(genotype.version, "E", e.alleles);
+  if (eState === "e") return { pattern: "RECESSIVE_RED", maskApplicable: false, brindleApplicable: false };
+  if (eState !== "E" && eState !== "Em") throw new Error("Unexpected E locus resolution.");
+  const kState = resolveColorLocusV1(genotype.version, "K", k.alleles);
+  if (kState === "KB") return { pattern: "SOLID_EUMELANIN", maskApplicable: false, brindleApplicable: false };
+  if (kState !== "ky" && kState !== "kbr") throw new Error("Unexpected K locus resolution.");
+  const aState = resolveColorLocusV1(genotype.version, "A", a.alleles);
+  let pattern: BaseCoatPattern;
+  switch (aState) {
+    case "DY": pattern = "DOMINANT_YELLOW"; break;
+    case "SY": pattern = "SHADED_YELLOW"; break;
+    case "AG": pattern = "AGOUTI"; break;
+    case "BS": pattern = "BLACK_SADDLE"; break;
+    case "BB": pattern = "BLACK_BACK"; break;
+    case "a": pattern = "SOLID_EUMELANIN"; break;
+    default: throw new Error("Unexpected A locus resolution.");
+  }
+  const hasPhaeomelanin = pattern !== "SOLID_EUMELANIN";
+  return { pattern, maskApplicable: hasPhaeomelanin && eState === "Em", brindleApplicable: hasPhaeomelanin && kState === "kbr" };
+}
 
 /** Underlying pigment only: this does not determine whether it is visible. */
 export function resolveEumelaninPigment(genotype: ColorGenotypeV1): EumelaninPigment {

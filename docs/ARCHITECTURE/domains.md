@@ -262,6 +262,8 @@ The I locus is a simplified additive representation of polygenic phaeomelanin in
 
 `colorExpression.engine.ts` resolves an internal underlying eumelanin pigment from the validated B and D locus states. It does not determine visible coat Color; other loci do not affect this component.
 
+The same module separately resolves E/K/A base pattern, mask applicability, and brindle applicability from validated locus states. Brindle applies only to phaeomelanin regions; neither this result nor the B/D pigment result alone determines final visible Color. White-spotting effects on mask coverage remain deferred.
+
 ### Boundary notes
 
 Genetics is independently represented in shared rules and dedicated services. Player-visible categories are assembled through `dogVisibleCategories.service.ts` and presentation helpers; Stage 2 therefore does not assign visible phenotype presentation to Genetics.
