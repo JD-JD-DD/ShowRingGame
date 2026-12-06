@@ -6,6 +6,7 @@ export * from "./clock.engine";
 export * from "./conditioning.engine";
 export * from "./colorGenotype.engine";
 export * from "./colorAlleles.engine";
+export * from "./colorExpression.engine";
 export * from "./colorInheritance.engine";
 export * from "./coi.engine";
 export * from "./directionalCategory.engine";

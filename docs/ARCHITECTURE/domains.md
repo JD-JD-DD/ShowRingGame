@@ -260,6 +260,8 @@ The T/R locus represents simplified functional USH2A-associated haplotypes. Its 
 
 The I locus is a simplified additive representation of polygenic phaeomelanin intensity, not a literal single molecular gene. Its intensity score is separate from D-locus dilution and does not determine final visible Color.
 
+`colorExpression.engine.ts` resolves an internal underlying eumelanin pigment from the validated B and D locus states. It does not determine visible coat Color; other loci do not affect this component.
+
 ### Boundary notes
 
 Genetics is independently represented in shared rules and dedicated services. Player-visible categories are assembled through `dogVisibleCategories.service.ts` and presentation helpers; Stage 2 therefore does not assign visible phenotype presentation to Genetics.

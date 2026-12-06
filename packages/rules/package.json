@@ -15,6 +15,7 @@
     "test:color-genotype-contract": "tsx src/testColorGenotypeContract.ts",
     "test:color-inheritance": "tsx src/testColorInheritance.ts",
     "test:color-alleles": "tsx src/testColorAlleles.ts",
+    "test:color-expression": "tsx src/testColorExpression.ts",
     "test:legacy-genotype-reconstruction": "tsx src/testLegacyGenotypeReconstruction.ts",
     "test:polygenic-inheritance": "tsx src/testPolygenicInheritance.ts",
     "test:genetics-calibration-simulation": "tsx src/testGeneticsCalibrationSimulation.ts",
