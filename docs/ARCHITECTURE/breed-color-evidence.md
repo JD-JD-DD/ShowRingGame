@@ -119,6 +119,14 @@ Stage 11 is complete and the persistence contract is ready for Stage 12 foundati
 
 The persistence helper requires the recorded expression revision when validating an initialized snapshot; payload versions remain embedded. Activation eligibility, transaction boundaries, concurrency and reproductive coordination remain for Stages 12–14. Existing pregnancies, historical records, viability policy and the deferred breed backlog remain preserved.
 
+### Stage 12 closeout: foundation Color
+
+Stage 12 is complete and ready for Stage 13 offspring inheritance development. Offline foundation Color regressions cover pending, initializing and active states, pinned reference revisions, explicit failure for missing profiles, viable sampling and persistence tuple validation. The shared foundation insert includes Color in its existing Dog transaction and retains registration collision retries; pending and initializing paths do not load Color reference profiles. Runtime tracing configuration includes the reference CSVs. No breed activation or population initialization is implied by this closeout. Database rollback and deployed artifact tracing were not exercised by the offline checks.
+
+An additional existing conformation foundation population diagnostic exited successfully but reported an overall calibration gate of `FAIL`, including representative scarcity and multi-trait repair gates. It does not exercise the Color integration; its meaning and relationship to current conformation calibration require separate investigation. This observation is not evidence that the Color integration failed.
+
+Stage 14 must establish a consistent activation lock order coordinating the existing per-breed foundation advisory lock and Breed row lock with all other activation and breeding writers. It must choose and document a stable historical founder identity and deterministic retry convention, coordinate deployment of pinned reference revisions and process-cache freshness, and verify final population completeness before activation, including concurrent foundation creation and whelping. These requirements do not authorize fabricated missing ancestors or changes to existing pregnancies.
+
 ## Incremental Color release and activation
 
 Release 1B initially targets the 187 breeds with verified Dreger research correspondence. Every included breed must pass reference-data readiness and applicable release validation; correspondence alone is insufficient. The remaining 127 released breeds form a subsequent research and activation backlog. Full-catalog Color coverage is not required for the initial release.
