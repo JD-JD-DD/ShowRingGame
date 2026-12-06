@@ -12,6 +12,7 @@
     "audit:health": "tsx src/auditHealthDistribution.ts",
     "test:coi": "tsx src/testCoi.ts",
     "test:genotype-contract": "tsx src/testGenotypeContract.ts",
+    "test:color-genotype-contract": "tsx src/testColorGenotypeContract.ts",
     "test:legacy-genotype-reconstruction": "tsx src/testLegacyGenotypeReconstruction.ts",
     "test:polygenic-inheritance": "tsx src/testPolygenicInheritance.ts",
     "test:genetics-calibration-simulation": "tsx src/testGeneticsCalibrationSimulation.ts",

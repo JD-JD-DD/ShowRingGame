@@ -252,6 +252,8 @@ Provides genotype/inheritance, genetic-background, trait conversion, pedigree lo
 
 - `genotype.engine.ts`, `polygenicInheritance.engine.ts`, `coi.engine.ts`, trait/foundation engines; genetics constants; `breedGeneticBackground.service.ts`, `puppyGenetics.service.ts`, `phenotypePersistence.service.ts`.
 
+`colorGenotype.engine.ts` defines a separate, versioned structural Color genotype contract. Version 1 requires one diploid symbolic allele pair for each approved locus A, B, D, E, K, M, S, I, T/R, and H. Canonical JSON sorts locus entries and preserves allele order; validation currently checks identifier syntax, not biological allele validity. Future versions require explicit definitions and transitions. This contract has no persistence, inheritance, phenotype, or player-facing integration yet and does not alter conformation or health genetics.
+
 ### Boundary notes
 
 Genetics is independently represented in shared rules and dedicated services. Player-visible categories are assembled through `dogVisibleCategories.service.ts` and presentation helpers; Stage 2 therefore does not assign visible phenotype presentation to Genetics.
