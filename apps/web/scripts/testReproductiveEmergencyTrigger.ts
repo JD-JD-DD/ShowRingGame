@@ -3,7 +3,7 @@ import { readFileSync } from "node:fs";
 import { join } from "node:path";
 
 const root = process.cwd();
-const source = (path: string) => readFileSync(join(root, path), "utf8");
+const source = (path: string) => readFileSync(join(root, path), "utf8").replace(/\r\n/g, "\n");
 const breedingService = source("apps/web/server/services/breeding.service.ts");
 const noticeService = source("apps/web/server/services/kennelNotice.service.ts");
 const eligibilityService = source(

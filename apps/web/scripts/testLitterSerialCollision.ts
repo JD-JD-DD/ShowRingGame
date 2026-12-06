@@ -19,7 +19,7 @@ const fakeClient = {
           litter.breedCode2 === where.breedCode2_serial7.breedCode2 &&
           litter.serial7 === where.breedCode2_serial7.serial7
       ) ?? null,
-    create: async ({ data }: { data: { breedCode2: string; serial7: string } }) => {
+    create: async ({ data }: { data: { id: string; breedCode2: string; serial7: string } }) => {
       createAttempts += 1;
       if (
         createdLitters.some(
@@ -33,6 +33,7 @@ const fakeClient = {
         };
       }
       createdLitters.push(data);
+      return { id: data.id };
     },
   },
 };
@@ -105,7 +106,7 @@ async function main() {
     dogRegistrationReservation: { createMany: async () => ({ count: 1 }) },
     litter: {
       findUnique: async () => null,
-      create: async () => undefined,
+      create: async ({ data }: { data: { id: string } }) => ({ id: data.id }),
     },
   };
   const freshRetry = await createLitterWithCollisionRetry({
