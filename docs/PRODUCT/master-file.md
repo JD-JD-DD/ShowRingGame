@@ -440,7 +440,7 @@ Breeding creates future dogs under biological constraints. Pregnancy, whelping, 
 - Biological breeding eligibility is distinct from offer/contract eligibility.
 - Pregnancy timing, breeding ages, dam cutoff, stud recovery, post-whelp show rest, reproductive recovery, health, mortality, and litter history are meaningful constraints.
 - Litter serial identity and breeder attribution are immutable. Custom litter names are presentation metadata and breeder notes are private, non-gameplay information.
-- **Hereditary viability — approved design, pending implementation:** Allele inheritance is probabilistic. Established lethal genetic combinations produce their scientifically supported biological consequences; deterministic lethal conditions do not require another mortality roll. During litter generation, evaluate applicable lethal conditions in biological developmental order, stopping further viability checks for a candidate once a lethal outcome is established. Do not replace or reroll nonviable offspring. Only embryonic H/H nonviability is in Color Release 1B scope.
+- **Hereditary viability — approved design:** Allele inheritance is probabilistic. Established lethal genetic combinations produce their scientifically supported biological consequences; deterministic lethal conditions do not require another mortality roll. During litter generation, evaluate applicable lethal conditions in biological developmental order, stopping further viability checks for a candidate once a lethal outcome is established. Do not replace or reroll nonviable offspring. Only embryonic H/H nonviability is in Color Release 1B scope; the Stage 13 integration is implemented, while breed activation remains subject to Stage 14 prerequisites.
 
 ### Rules
 

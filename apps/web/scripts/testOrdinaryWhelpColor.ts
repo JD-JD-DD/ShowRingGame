@@ -56,7 +56,7 @@ async function main() {
   const staleAttempt = { id: "attempt-1", sireId: "sire", damId: "dam", breedCode2, colorViabilityPolicy: null, colorDatasetRevision: null, sire: { colorGenotype: null, colorPhenotype: null, colorDatasetRevision: null }, dam: { colorGenotype: null, colorPhenotype: null, colorDatasetRevision: null } };
   for (const pendingState of ["PENDING", "INITIALIZING"] as const) {
     state = pendingState;
-    const readsBefore = parentReads;
+    const readsBefore: number = parentReads;
     const pending = await prepareWhelpColorForAttempt({ tx, attempt: staleAttempt, candidateCount: 1 });
     assert.equal(pending.plan, undefined);
     assert.equal(parentReads, readsBefore);
