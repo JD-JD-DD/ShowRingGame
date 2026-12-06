@@ -756,6 +756,9 @@ model Breed {
   groupName      String?
   isActive       Boolean @default(false)
   releaseVersion Int?
+  coatProfile String?
+  groomingDifficulty Int?
+  breedSize String?
 
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt

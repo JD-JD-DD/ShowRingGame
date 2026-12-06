@@ -128,6 +128,7 @@ Supplies durable breed identity and profile/configuration records referenced by 
 ### Canonical persisted fields
 
 - **Stored authoritative:** `Breed.code2`, name, group, active/release state; persisted judging-profile and background snapshot identity/version fields.
+- **Grooming reference:** nullable `Breed.coatProfile`, `Breed.groomingDifficulty`, and `Breed.breedSize` are the persistence authority for current breed-level grooming reference values. Coat Profile is intended for later player presentation; Difficulty and Breed Size are internal. The fields are initially unpopulated, with no importer or consumer in this stage; they are not per-dog Coat Condition or historical snapshots.
 - **Snapshot:** a `ShowResult` references a specific breed judging profile/rules version, preserving event context separately from current `Breed` fields.
 - **Mutable reference state:** current name/group/activity/release/profile records where writers permit changes.
 
