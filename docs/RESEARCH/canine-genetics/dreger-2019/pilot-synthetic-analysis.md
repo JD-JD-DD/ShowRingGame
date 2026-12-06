@@ -1,5 +1,7 @@
 # Pilot Color synthetic population analysis
 
+**Stage 9F.4 acceptance:** All eleven `pilot-11-v1` profiles are accepted as provisional simulation calibration, and no further pilot frequency refinement is required before Stage 10. Independent locus sampling remains the initial approach. The concerns and limitations below remain open for Alpha feedback and evidence-supported refinement; acceptance does not equate mechanical correctness with proven population realism. See [Color evidence and Stage 10 readiness](../../../ARCHITECTURE/breed-color-evidence.md#stage-9f4-pilot-acceptance-and-stage-10-readiness).
+
 Stage 9F.3, `pilot-11-v1`, seed `showring-pilot-9F3-v1`. From `apps/web`, run:
 
 ```powershell

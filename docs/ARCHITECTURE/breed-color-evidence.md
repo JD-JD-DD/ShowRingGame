@@ -80,3 +80,11 @@ node ../../node_modules/tsx/dist/cli.mjs scripts/validateBreedColorReferenceData
 ```
 
 The eleven pilot profiles are authored under revision `pilot-11-v1` for synthetic testing; their research evidence uses separate revisions. The readiness arguments above are placeholders to replace with the explicit revision and version values. The equivalent package command is `pnpm run validate:breed-color --` followed by the same arguments. The command reads the catalog and five files once per invocation and does not mutate data or access the database.
+
+### Stage 9F.4: pilot acceptance and Stage 10 readiness
+
+The eleven pilot profiles (LR, GR, WV, DP, GW, AS, BC, GD, DL, PS, and QK) are accepted as provisional simulation calibration. Stage 9 is complete and ready for Stage 10 breed dataset expansion: 314 released breed profiles are required, eleven pilots are complete, and 303 remain. The archived Dreger research has verified correspondence for 183 released breeds; correspondence is research coverage, not a completed or initialization-ready Color profile.
+
+The [synthetic population analysis](../RESEARCH/canine-genetics/dreger-2019/pilot-synthetic-analysis.md) validated eleven profiles using 110,000 founder candidates and 33,000 offspring candidates across three successive generations. No mechanical or reference-data defects were identified; deterministic reproducibility, twelve Color regressions, and web TypeScript validation passed. Independent locus sampling remains the initial calibration approach. No further pilot frequency refinement is required before Stage 10.
+
+Retain the report's calibration concerns for subsequent Alpha feedback and evidence-supported refinement, including Great Dane viability-aware and correlation review, Cocker parti-color, German Wirehaired Pointer spotting and roaning, and Doberman mask and saddle proportions. Existing v1 limitations remain: Dalmatian spotting development, progressive greying, precise mantle markings, advanced merle variants, and breed-population correlations. Mechanical correctness remains distinct from Alpha realism calibration; acceptance does not resolve these limitations or authorize historical changes.

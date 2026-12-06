@@ -20,10 +20,14 @@ PILOTS = {"LR", "GR", "WV", "DP", "AS", "GD", "BC", "GW", "DL", "PS", "QK"}
 COLOR_GENES = {"ASIP", "MC1R", "TYRP1", "CBD103", "MITF", "PSMB71", "RALY"}
 # Explicit physical-variety records, retained for review rather than merging identities.
 VARIETIES = {"DH": ("DACH", "Dachshund"), "PM": ("MPOO", "Poodle (Miniature)"), "TP": ("TPOO", "Poodle (Toy)")}
-# Owner-approved pilot correspondences only; these never change catalog identity.
-PILOT_ALIASES = {
+# Reviewed naming correspondences; these never change catalog identity.
+DOCUMENTED_ALIASES = {
     "DP": ("Doberman Pinscher", "DOBP", "Dobermann Pinscher", "https://www.fci.be/en/nomenclature/DOBERMANN-143.html"),
     "PS": ("Poodle Standard", "SPOO", "Poodle (Standard)", "https://www.akc.org/dog-breeds/poodle-standard/"),
+    "SP": ("Spinone Italiano", "SPIN", "Italian Spinone", "https://www.fci.be/en/nomenclature/ITALIAN-SPINONE-165.html"),
+    "SI": ("Shiba Inu", "SHIB", "Japanese Shiba Inu", "https://ngdc.cncb.ac.cn/idog/dogph/breed/getBreedDetail.action?breedId=217"),
+    "CR": ("Curly-Coated Retriever", "CCRT", "Curly Coated Retriever", S1),
+    "FR": ("Flat-Coated Retriever", "FCR", "Flat Coated Retriever", S1),
 }
 
 def read(path):
@@ -90,11 +94,11 @@ def main():
             candidate = next(iter(matches)); classification = "DIRECT_MATCH"; reason = "S1 breed name matches catalog name (case-insensitive); breed identity only."
         elif len(matches) > 1:
             reason = "Multiple S1 identifiers share this breed name."
-        elif code in PILOT_ALIASES:
-            expected_catalog, candidate, expected_s1, support_reference = PILOT_ALIASES[code]
+        elif code in DOCUMENTED_ALIASES:
+            expected_catalog, candidate, expected_s1, support_reference = DOCUMENTED_ALIASES[code]
             if name != expected_catalog or len(by_id[candidate]) != 1 or by_id[candidate][0]["original_breed_name"] != expected_s1:
-                raise ValueError(f"Pilot correspondence no longer matches catalog and S1: {code}")
-            classification = "DOCUMENTED_ALIAS"; reason = "Owner-approved research correspondence with cited breed reference; no change to catalog or breeding identity."
+                raise ValueError(f"Documented correspondence no longer matches catalog and S1: {code}")
+            classification = "DOCUMENTED_ALIAS"; reason = ("Owner-approved research correspondence with cited breed reference; no change to catalog or breeding identity." if code in PILOTS else "Documented research naming correspondence; no change to catalog or breeding identity.")
         elif code in VARIETIES:
             candidate, expected = VARIETIES[code]
             if not any(expected.casefold() in row["original_breed_name"].casefold() for row in by_id[candidate]): raise ValueError(f"Missing expected S1 variety {code}")

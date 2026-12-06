@@ -53,7 +53,7 @@ PR,Parson Russell Terrier,PRUS,,ASIP | CBD103 | MC1R | MITF | PSMB71 | RALY | TY
 AP,Affenpinscher,AFFN,,ASIP | CBD103 | MC1R | MITF | PSMB71 | RALY | TYRP1,,S2 does not cover all v1 mechanisms; unspecified or unverified is not absence,VERIFIED_S2_PARTIAL,
 CK,Cavalier King Charles Spaniel,CKCS,,ASIP | CBD103 | MC1R | MITF | PSMB71 | RALY | TYRP1,,S2 does not cover all v1 mechanisms; unspecified or unverified is not absence,VERIFIED_S2_PARTIAL,
 HV,Havanese,HAVA,,ASIP | CBD103 | MC1R | MITF | PSMB71 | RALY | TYRP1,,S2 does not cover all v1 mechanisms; unspecified or unverified is not absence,VERIFIED_S2_PARTIAL,
-SI,Shiba Inu,,,,,S2 does not cover all v1 mechanisms; unspecified or unverified is not absence,UNKNOWN_IDENTITY,"No exact S1 breed name; alias, absence, or variety relationship requires review."
+SI,Shiba Inu,SHIB,,ASIP | CBD103 | MC1R | MITF | PSMB71 | RALY | TYRP1,,S2 does not cover all v1 mechanisms; unspecified or unverified is not absence,VERIFIED_S2_PARTIAL,
 LA,Lhasa Apso,LHAS (UK) | LHAS (US) | LHAS combined,,ASIP | CBD103 | MC1R | MITF | PSMB71 | RALY | TYRP1,,S2 does not cover all v1 mechanisms; unspecified or unverified is not absence,VERIFIED_S2_PARTIAL,
 BS,Boston Terrier,BOST,,ASIP | CBD103 | MC1R | MITF | PSMB71 | RALY | TYRP1,,S2 does not cover all v1 mechanisms; unspecified or unverified is not absence,VERIFIED_S2_PARTIAL,
 KM,Komondor,KOMO,,ASIP | CBD103 | MC1R | MITF | PSMB71 | RALY | TYRP1,,S2 does not cover all v1 mechanisms; unspecified or unverified is not absence,VERIFIED_S2_PARTIAL,
@@ -63,7 +63,7 @@ OH,Otterhound,OTTR,,ASIP | CBD103 | MC1R | MITF | PSMB71 | RALY | TYRP1,,S2 does
 HR,Harrier,HARR,,ASIP | CBD103 | MC1R | MITF | PSMB71 | RALY | TYRP1,,S2 does not cover all v1 mechanisms; unspecified or unverified is not absence,VERIFIED_S2_PARTIAL,
 WV,Wirehaired Vizsla,WVIZ,,ASIP | CBD103 | MC1R | MITF | PSMB71 | RALY | TYRP1,,S2 does not cover all v1 mechanisms; unspecified or unverified is not absence,VERIFIED_S2_PARTIAL,
 PT,Pointer,PNTR,,ASIP | CBD103 | MC1R | MITF | PSMB71 | RALY | TYRP1,,S2 does not cover all v1 mechanisms; unspecified or unverified is not absence,VERIFIED_S2_PARTIAL,
-SP,Spinone Italiano,,,,,S2 does not cover all v1 mechanisms; unspecified or unverified is not absence,UNKNOWN_IDENTITY,"No exact S1 breed name; alias, absence, or variety relationship requires review."
+SP,Spinone Italiano,SPIN,,ASIP | CBD103 | MC1R | MITF | PSMB71 | RALY | TYRP1,,S2 does not cover all v1 mechanisms; unspecified or unverified is not absence,VERIFIED_S2_PARTIAL,
 WP,Whippet,WHIP (Racing) | WHIP combined,WHIP (UK Show) | WHIP (US Show),ASIP | CBD103 | MC1R | MITF | PSMB71 | RALY | TYRP1,ASIP | CBD103 | MC1R | MITF | PSMB71 | RALY | TYRP1,S2 does not cover all v1 mechanisms; unspecified or unverified is not absence,VERIFIED_S2_PARTIAL,"WHIP (UK Show): Breed matches S1, but S2 population label does not exactly match an S1 abbreviation. | WHIP (US Show): Breed matches S1, but S2 population label does not exactly match an S1 abbreviation."
 RB,Redbone Coonhound,,,,,S2 does not cover all v1 mechanisms; unspecified or unverified is not absence,VERIFIED_S1_ONLY,S1 breed name matches; no verified corresponding S2 identifier.
 SA,Saint Bernard,,,,,S2 does not cover all v1 mechanisms; unspecified or unverified is not absence,UNKNOWN_IDENTITY,"No exact S1 breed name; alias, absence, or variety relationship requires review."
@@ -103,7 +103,7 @@ AV,Belgian Tervuren,TERV,,ASIP | CBD103 | MC1R | MITF | PSMB71 | RALY | TYRP1,,S
 BE,Beauceron,BEAU,,ASIP | CBD103 | MC1R | MITF | PSMB71 | RALY | TYRP1,,S2 does not cover all v1 mechanisms; unspecified or unverified is not absence,VERIFIED_S2_PARTIAL,
 DA,Dogo Argentino,,,,,S2 does not cover all v1 mechanisms; unspecified or unverified is not absence,UNKNOWN_IDENTITY,"No exact S1 breed name; alias, absence, or variety relationship requires review."
 KB,Kerry Blue Terrier,KERY,,ASIP | CBD103 | MC1R | MITF | PSMB71 | RALY | TYRP1,,S2 does not cover all v1 mechanisms; unspecified or unverified is not absence,VERIFIED_S2_PARTIAL,
-CR,Curly-Coated Retriever,,,,,S2 does not cover all v1 mechanisms; unspecified or unverified is not absence,UNKNOWN_IDENTITY,"No exact S1 breed name; alias, absence, or variety relationship requires review."
+CR,Curly-Coated Retriever,CCRT,,ASIP | CBD103 | MC1R | MITF | PSMB71 | RALY | TYRP1,,S2 does not cover all v1 mechanisms; unspecified or unverified is not absence,VERIFIED_S2_PARTIAL,
 LG,Lagotto Romagnolo,LAGO,,ASIP | CBD103 | MC1R | MITF | PSMB71 | RALY | TYRP1,,S2 does not cover all v1 mechanisms; unspecified or unverified is not absence,VERIFIED_S2_PARTIAL,
 SM,Small Munsterlander,SMUN,,ASIP | CBD103 | MC1R | MITF | PSMB71 | RALY | TYRP1,,S2 does not cover all v1 mechanisms; unspecified or unverified is not absence,VERIFIED_S2_PARTIAL,
 AF,Afghan Hound,AFGH,,ASIP | CBD103 | MC1R | MITF | PSMB71 | RALY | TYRP1,,S2 does not cover all v1 mechanisms; unspecified or unverified is not absence,VERIFIED_S2_PARTIAL,
@@ -124,7 +124,7 @@ JD,Korean Jindo,JIND,,ASIP | CBD103 | MC1R | MITF | PSMB71 | RALY | TYRP1,,S2 do
 CD,Carolina Dog,,,,,S2 does not cover all v1 mechanisms; unspecified or unverified is not absence,UNKNOWN_IDENTITY,"No exact S1 breed name; alias, absence, or variety relationship requires review."
 AU,Australian Terrier,AUST,,ASIP | CBD103 | MC1R | MITF | PSMB71 | RALY | TYRP1,,S2 does not cover all v1 mechanisms; unspecified or unverified is not absence,VERIFIED_S2_PARTIAL,
 MT,Manchester Terrier,MANT (UK) | MANT (US) | MANT combined,,ASIP | CBD103 | MC1R | MITF | PSMB71 | RALY | TYRP1,,S2 does not cover all v1 mechanisms; unspecified or unverified is not absence,VERIFIED_S2_PARTIAL,
-FR,Flat-Coated Retriever,,,,,S2 does not cover all v1 mechanisms; unspecified or unverified is not absence,UNKNOWN_IDENTITY,"No exact S1 breed name; alias, absence, or variety relationship requires review."
+FR,Flat-Coated Retriever,FCR,,ASIP | CBD103 | MC1R | MITF | PSMB71 | RALY | TYRP1,,S2 does not cover all v1 mechanisms; unspecified or unverified is not absence,VERIFIED_S2_PARTIAL,
 GW,German Wirehaired Pointer,GWHP,,ASIP | CBD103 | MC1R | MITF | PSMB71 | RALY | TYRP1,,S2 does not cover all v1 mechanisms; unspecified or unverified is not absence,VERIFIED_S2_PARTIAL,
 BJ,Basenji,,,,,S2 does not cover all v1 mechanisms; unspecified or unverified is not absence,UNKNOWN_IDENTITY,"No exact S1 breed name; alias, absence, or variety relationship requires review."
 BT,Black and Tan Coonhound,,,,,S2 does not cover all v1 mechanisms; unspecified or unverified is not absence,UNKNOWN_IDENTITY,"No exact S1 breed name; alias, absence, or variety relationship requires review."
