@@ -276,6 +276,8 @@ The simplified T/R expression layer applies ticking or roaning only where S-deri
 
 `colorNormalization.engine.ts` derives a separate visible-eumelanin component from structured expression. It describes broad coat pigment applicability before exact marking coverage or physical placement; S spotting, including extreme white, does not by itself suppress pigment in this stage. The underlying expression is retained unchanged, and this component is not a complete visible Color classification.
 
+Merle normalization separately classifies pattern as NONE, MERLE, or HARLEQUIN and M/H depigmentation as NONE, HARLEQUIN_PATTERN, or EXTENSIVE_WHITE. Double-merle potential takes depigmentation precedence even under recessive red. These are simplified simulation classifications, not exact biological predictions of white coverage; S spotting and T/R remain separate.
+
 ### Boundary notes
 
 Genetics is independently represented in shared rules and dedicated services. Player-visible categories are assembled through `dogVisibleCategories.service.ts` and presentation helpers; Stage 2 therefore does not assign visible phenotype presentation to Genetics.
