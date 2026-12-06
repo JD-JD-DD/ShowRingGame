@@ -1,0 +1,315 @@
+showring_code2,showring_breed_name,verified_research_populations,candidate_research_populations,available_color_markers,candidate_s2_markers,missing_marker_coverage,overall_research_coverage,outstanding_identity_questions
+LR,Labrador Retriever,,LAB (UK Show) | LAB (US Field) | LAB (US Show) | LAB combined,,ASIP | CBD103 | MC1R | MITF | PSMB71 | RALY | TYRP1,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; candidate association from prior archive review is unverified.
+GR,Golden Retriever,,GOLD (UK) | GOLD (US) | GOLD combined,,ASIP | CBD103 | MC1R | MITF | PSMB71 | RALY | TYRP1,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; candidate association from prior archive review is unverified.
+GP,German Shorthaired Pointer,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
+SL,Saluki,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
+IW,Irish Wolfhound,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
+BG,Beagle,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
+BX,Boxer,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
+RT,Rottweiler,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
+LB,Leonberger,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
+SB,Staffordshire Bull Terrier,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
+BO,Bedlington Terrier,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
+NW,Norwich Terrier,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
+CH,Chihuahua,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
+IG,Italian Greyhound,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
+BQ,Brussels Griffon,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
+PS,Poodle Standard,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
+BD,Bulldog,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
+FB,French Bulldog,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
+GM,German Shepherd Dog,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
+BC,Border Collie,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
+AS,Australian Shepherd,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
+CB,Chesapeake Bay Retriever,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
+VZ,Vizsla,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
+WM,Weimaraner,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
+GH,Greyhound,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
+PH,Pharaoh Hound,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
+GD,Great Dane,,DANE,,ASIP | CBD103 | MC1R | MITF | PSMB71 | RALY | TYRP1,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; candidate association from prior archive review is unverified.
+MD,Bernese Mountain Dog,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
+CC,Cane Corso,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
+SC,Scottish Terrier,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
+WT,Welsh Terrier,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
+PP,Papillon,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
+TP,Toy Poodle,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
+CI,Chinese Crested,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
+DL,Dalmatian,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
+CO,Chow Chow,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
+SK,Schipperke,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
+AY,Belgian Sheepdog,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
+BR,Briard,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
+PU,Puli,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
+PB,American Pit Bull Terrier,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
+BZ,Borzoi,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
+DT,Nova Scotia Duck Tolling Retriever,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
+GS,Gordon Setter,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
+IS,Irish Setter,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
+BL,Bloodhound,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
+TM,Tibetan Mastiff,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
+SY,Samoyed,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
+AT,Airedale Terrier,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
+BU,Bull Terrier,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
+PR,Parson Russell Terrier,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
+AP,Affenpinscher,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
+CK,Cavalier King Charles Spaniel,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
+HV,Havanese,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
+SI,Shiba Inu,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
+LA,Lhasa Apso,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
+BS,Boston Terrier,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
+KM,Komondor,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
+CG,Canaan Dog,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
+AB,American Bulldog,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
+OH,Otterhound,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
+HR,Harrier,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
+WV,Wirehaired Vizsla,,WVIZ,,ASIP | CBD103 | MC1R | MITF | PSMB71 | RALY | TYRP1,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; candidate association from prior archive review is unverified.
+PT,Pointer,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
+SP,Spinone Italiano,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
+WP,Whippet,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
+RB,Redbone Coonhound,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
+SA,Saint Bernard,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
+SW,Greater Swiss Mountain Dog,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
+SH,Siberian Husky,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
+ST,American Staffordshire Terrier,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
+TB,Border Terrier,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
+DD,Dandie Dinmont Terrier,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
+ML,Maltese,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
+SZ,Shih Tzu,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
+YT,Yorkshire Terrier,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
+AE,American Eskimo Dog,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
+TS,Tibetan Spaniel,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
+XL,Xoloitzcuintli,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
+OE,Old English Sheepdog,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
+BM,Belgian Malinois,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
+BV,Bouvier des Flandres,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
+PV,Petit Basset Griffon Vendeen,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
+BY,Brittany,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
+ES,English Setter,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
+BI,Bracco Italiano,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
+SD,Scottish Deerhound,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
+IH,Ibizan Hound,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
+EX,English Foxhound,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
+DP,Doberman Pinscher,,DOBP,,ASIP | CBD103 | MC1R | MITF | PSMB71 | RALY | TYRP1,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; candidate association from prior archive review is unverified.
+DB,Dogue de Bordeaux,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
+WH,West Highland White Terrier,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
+TF,Toy Fox Terrier,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
+PK,Pekingese,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
+JC,Japanese Chin,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
+MP,Miniature Pinscher,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
+PM,Poodle Miniature,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
+TT,Tibetan Terrier,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
+CU,Coton de Tulear,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
+SS,Shetland Sheepdog,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
+AV,Belgian Tervuren,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
+BE,Beauceron,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
+DA,Dogo Argentino,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
+KB,Kerry Blue Terrier,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
+CR,Curly-Coated Retriever,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
+LG,Lagotto Romagnolo,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
+SM,Small Munsterlander,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
+AF,Afghan Hound,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
+BH,Basset Hound,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
+AX,American Foxhound,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
+NF,Newfoundland,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
+AK,Akita,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
+AM,Alaskan Malamute,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
+NT,Norfolk Terrier,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
+PE,Pomeranian,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
+ET,English Toy Spaniel,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
+BW,Biewer Terrier,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
+EU,Eurasier,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
+DS,Dutch Shepherd,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
+SV,Swedish Vallhund,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
+PG,Polish Lowland Sheepdog,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
+JD,Korean Jindo,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
+CD,Carolina Dog,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
+AU,Australian Terrier,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
+MT,Manchester Terrier,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
+FR,Flat-Coated Retriever,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
+GW,German Wirehaired Pointer,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
+BJ,Basenji,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
+BT,Black and Tan Coonhound,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
+KH,Keeshond,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
+CN,Chinook,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
+PL,Phalene,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
+RS,Russian Toy,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
+PQ,Peruvian Inca Orchid,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
+KR,Kromfohrlander,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
+CP,Catalan Sheepdog,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
+BB,Boerboel,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
+FL,Finnish Lapphund,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
+WS,White Swiss Shepherd,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
+TD,Taiwan Dog,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
+GV,Grand Basset Griffon Vendeen,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
+AH,American Hairless Terrier,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
+IT,Irish Terrier,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
+SN,Soft Coated Wheaten Terrier,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
+AZ,Azawakh,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
+AN,Anatolian Shepherd,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
+MB,Miniature Bull Terrier,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
+CT,Cairn Terrier,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
+GI,Glen of Imaal Terrier,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
+LW,Lowchen,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
+TR,Thai Ridgeback,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
+LK,Belgian Laekenois,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
+PX,Pumi,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
+KG,Kangal Dog,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
+CA,Central Asian Shepherd,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
+BA,Bouvier des Ardennes,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
+NG,New Guinea Singing Dog,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
+DR,Drever,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
+PO,Porcelaine,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
+BK,Bluetick Coonhound,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
+SJ,Skye Terrier,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
+MI,Mudi,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
+BP,Bergamasco Sheepdog,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
+AD,Appenzeller Sennenhund,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
+SF,Saarloos Wolfdog,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
+AC,Azores Cattle Dog,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
+FA,Fila Brasileiro,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
+TA,Thai Bangkaew Dog,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
+PA,Podenco Andaluz,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
+AR,Artois Hound,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
+CY,Cesky Terrier,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
+LT,Lakeland Terrier,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
+SE,Sealyham Terrier,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
+RA,Rat Terrier,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
+EN,Entlebucher Mountain Dog,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
+CS,Caucasian Shepherd,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
+PD,Perro de Presa Canario,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
+PY,Pyrenean Shepherd,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
+SR,South Russian Ovcharka,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
+AA,Basque Shepherd,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
+HS,Hamiltonstovare,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
+BN,Black Norwegian Elkhound,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
+TW,Treeing Walker Coonhound,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
+BF,Bullmastiff,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
+TI,Tosa Inu,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
+CE,Cirneco dell'Etna,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
+NE,Norwegian Elkhound,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
+SG,Sloughi,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
+PC,Podenco Canario,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
+PZ,Portuguese Podengo,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
+FS,Finnish Spitz,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
+KD,Karelian Bear Dog,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
+HH,Halden Hound,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
+HY,Hygen Hound,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
+GB,Grand Bleu de Gascogne,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
+RR,Rhodesian Ridgeback,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
+KK,Alaskan Klee Kai,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
+ZB,Bolognese,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
+VL,Czechoslovakian Vlciak,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
+JA,Japanese Akitainu,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
+GG,German Spitz,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
+KN,Kai Ken,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
+NB,Norrbottenspets,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
+PN,Pyrenean Mastiff,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
+YL,Yakutian Laika,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
+YY,Australian Cattle Dog,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
+AW,American Water Spaniel,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
+YK,Boykin Spaniel,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
+CL,Clumber Spaniel,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
+QK,Cocker Spaniel,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
+EG,English Cocker Spaniel,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
+ER,English Springer Spaniel,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
+EC,American English Coonhound,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
+DH,Dachshund,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
+QR,Black Russian Terrier,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
+ZF,Bichon Frise,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
+ZX,Chinese Shar-Pei,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
+VC,Bearded Collie,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
+WC,Cardigan Welsh Corgi,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
+OL,Collie,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
+FD,Field Spaniel,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
+RW,Irish Red and White Setter,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
+UW,Irish Water Spaniel,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
+GN,German Pinscher,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
+GZ,Giant Schnauzer,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
+GY,Great Pyrenees,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
+KU,Kuvasz,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
+MF,Mastiff,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
+NM,Neapolitan Mastiff,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
+MZ,Miniature Schnauzer,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
+NL,Norwegian Lundehund,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
+IC,Icelandic Sheepdog,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
+NR,Norwegian Buhund,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
+SU,Sussex Spaniel,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
+WE,Welsh Springer Spaniel,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
+WG,Wirehaired Pointing Griffon,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
+LP,Plott,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
+QQ,Portuguese Podengo Pequeno,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
+WD,Portuguese Water Dog,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
+ZS,Standard Schnauzer,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
+RU,Russell Terrier,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
+XF,Smooth Fox Terrier,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
+WF,Wire Fox Terrier,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
+UG,Pug,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
+SQ,Silky Terrier,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
+PW,Pembroke Welsh Corgi,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
+FV,Basset Fauve de Bretagne,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
+RD,Silken Windhound,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
+FW,Danish-Swedish Farmdogs,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
+TC,Toy Manchester Terrier,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
+TE,Teddy Roosevelt Terrier,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
+WA,Spanish Water Dog,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
+RE,Russian Tsvetnaya Bolonka,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
+ND,Nederlandse Kooikerhondje,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
+MA,Miniature American Shepherd,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
+LH,Lancashire Heeler,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
+PJ,Berger Picard,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
+TG,Barbet,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
+HO,Hovawart,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
+LN,Nenets Herding Laika,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
+AL,American Leopard Hound,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
+AI,Australian Kelpie,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
+AQ,Australian Stumpy Tail Cattle Dog,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
+AO,Barbado da Terceira,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
+MS,Bavarian Mountain Scent Hound,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
+LU,Blue Picardy Spaniel,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
+OM,Bohemian Shepherd,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
+RQ,Braque du Bourbonnais,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
+FP,Braque Francais Pyrenean,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
+RI,Braque Saint-Germain,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
+RZ,Brazilian Terrier,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
+RO,Broholmer,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
+LO,Calupoh,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
+CM,Canadian Eskimo Dog,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
+LD,Catahoula Leopard Dog,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
+RN,Croatian Sheepdog,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
+DW,Deutscher Wachtelhund,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
+DE,Drentsche Patrijshond,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
+EM,Estrela Mountain Dog,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
+FE,French Spaniel,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
+GL,German Longhaired Pointer,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
+HA,Hanoverian Scenthound,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
+HK,Hokkaido,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
+JG,Jagdterrier,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
+JS,Japanese Spitz,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
+JT,Japanese Terrier,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
+KI,Kishu Ken,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
+LI,Lapponian Herder,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
+LM,Large Munsterlander,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
+LC,Lucas Terrier,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
+MC,Mountain Cur,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
+OD,Old Danish Pointer,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
+PI,Pont-Audemer Spaniel,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
+OR,Portuguese Pointer,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
+OT,Portuguese Sheepdog,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
+UD,Pudelpointer,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
+RF,Rafeiro do Alentejo,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
+RM,Romanian Carpathian Shepherd,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
+RH,Romanian Mioritic Shepherd Dog,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
+HP,Schapendoes,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
+EI,Segugio Italiano,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
+HI,Shikoku Ken,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
+LV,Slovensky Cuvac,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
+LE,Slovensky Kopov,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
+OV,Slovakian Wirehaired Pointer,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
+PF,Spanish Mastiff,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
+TY,Stabyhoun,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
+WI,Swedish Lapphund,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
+TO,Tornjak,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
+TH,Transylvania Hound,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
+TN,Treeing Tennessee Brindle,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
+VI,Volpino Italiano,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
+WR,Wetterhoun,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.
+WK,Working Kelpie,,,,,UNKNOWN: breed correspondence not verified,UNKNOWN_IDENTITY,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.

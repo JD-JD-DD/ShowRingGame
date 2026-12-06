@@ -1,0 +1,606 @@
+showring_code2,showring_breed_name,research_identifier,research_breed_name,research_population,research_population_label,combined_population,match_classification,mapping_rationale,source_reference
+LR,Labrador Retriever,LAB,Labrador Retriever,UK Show,LAB (UK Show),,AMBIGUOUS,S1 published abbreviation definitions are not archived; candidate association from prior archive review is unverified.,https://doi.org/10.1371/journal.pone.0223995.s004; README.md#representative-cross-source-review
+LR,Labrador Retriever,LAB,Labrador Retriever,US Field,LAB (US Field),,AMBIGUOUS,S1 published abbreviation definitions are not archived; candidate association from prior archive review is unverified.,https://doi.org/10.1371/journal.pone.0223995.s004; README.md#representative-cross-source-review
+LR,Labrador Retriever,LAB,Labrador Retriever,US Show,LAB (US Show),,AMBIGUOUS,S1 published abbreviation definitions are not archived; candidate association from prior archive review is unverified.,https://doi.org/10.1371/journal.pone.0223995.s004; README.md#representative-cross-source-review
+LR,Labrador Retriever,LAB,Labrador Retriever,,LAB combined,combined,AMBIGUOUS,S1 published abbreviation definitions are not archived; candidate association from prior archive review is unverified.,https://doi.org/10.1371/journal.pone.0223995.s004; README.md#representative-cross-source-review
+GR,Golden Retriever,GOLD,Golden Retriever,UK,GOLD (UK),,AMBIGUOUS,S1 published abbreviation definitions are not archived; candidate association from prior archive review is unverified.,https://doi.org/10.1371/journal.pone.0223995.s004; README.md#representative-cross-source-review
+GR,Golden Retriever,GOLD,Golden Retriever,US,GOLD (US),,AMBIGUOUS,S1 published abbreviation definitions are not archived; candidate association from prior archive review is unverified.,https://doi.org/10.1371/journal.pone.0223995.s004; README.md#representative-cross-source-review
+GR,Golden Retriever,GOLD,Golden Retriever,,GOLD combined,combined,AMBIGUOUS,S1 published abbreviation definitions are not archived; candidate association from prior archive review is unverified.,https://doi.org/10.1371/journal.pone.0223995.s004; README.md#representative-cross-source-review
+GP,German Shorthaired Pointer,,,,,,AMBIGUOUS,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.,https://doi.org/10.1371/journal.pone.0223995.s004
+SL,Saluki,,,,,,AMBIGUOUS,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.,https://doi.org/10.1371/journal.pone.0223995.s004
+IW,Irish Wolfhound,,,,,,AMBIGUOUS,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.,https://doi.org/10.1371/journal.pone.0223995.s004
+BG,Beagle,,,,,,AMBIGUOUS,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.,https://doi.org/10.1371/journal.pone.0223995.s004
+BX,Boxer,,,,,,AMBIGUOUS,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.,https://doi.org/10.1371/journal.pone.0223995.s004
+RT,Rottweiler,,,,,,AMBIGUOUS,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.,https://doi.org/10.1371/journal.pone.0223995.s004
+LB,Leonberger,,,,,,AMBIGUOUS,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.,https://doi.org/10.1371/journal.pone.0223995.s004
+SB,Staffordshire Bull Terrier,,,,,,AMBIGUOUS,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.,https://doi.org/10.1371/journal.pone.0223995.s004
+BO,Bedlington Terrier,,,,,,AMBIGUOUS,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.,https://doi.org/10.1371/journal.pone.0223995.s004
+NW,Norwich Terrier,,,,,,AMBIGUOUS,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.,https://doi.org/10.1371/journal.pone.0223995.s004
+CH,Chihuahua,,,,,,AMBIGUOUS,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.,https://doi.org/10.1371/journal.pone.0223995.s004
+IG,Italian Greyhound,,,,,,AMBIGUOUS,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.,https://doi.org/10.1371/journal.pone.0223995.s004
+BQ,Brussels Griffon,,,,,,AMBIGUOUS,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.,https://doi.org/10.1371/journal.pone.0223995.s004
+PS,Poodle Standard,,,,,,AMBIGUOUS,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.,https://doi.org/10.1371/journal.pone.0223995.s004
+BD,Bulldog,,,,,,AMBIGUOUS,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.,https://doi.org/10.1371/journal.pone.0223995.s004
+FB,French Bulldog,,,,,,AMBIGUOUS,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.,https://doi.org/10.1371/journal.pone.0223995.s004
+GM,German Shepherd Dog,,,,,,AMBIGUOUS,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.,https://doi.org/10.1371/journal.pone.0223995.s004
+BC,Border Collie,,,,,,AMBIGUOUS,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.,https://doi.org/10.1371/journal.pone.0223995.s004
+AS,Australian Shepherd,,,,,,AMBIGUOUS,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.,https://doi.org/10.1371/journal.pone.0223995.s004
+CB,Chesapeake Bay Retriever,,,,,,AMBIGUOUS,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.,https://doi.org/10.1371/journal.pone.0223995.s004
+VZ,Vizsla,,,,,,AMBIGUOUS,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.,https://doi.org/10.1371/journal.pone.0223995.s004
+WM,Weimaraner,,,,,,AMBIGUOUS,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.,https://doi.org/10.1371/journal.pone.0223995.s004
+GH,Greyhound,,,,,,AMBIGUOUS,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.,https://doi.org/10.1371/journal.pone.0223995.s004
+PH,Pharaoh Hound,,,,,,AMBIGUOUS,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.,https://doi.org/10.1371/journal.pone.0223995.s004
+GD,Great Dane,DANE,Great Dane,,DANE,,AMBIGUOUS,S1 published abbreviation definitions are not archived; candidate association from prior archive review is unverified.,https://doi.org/10.1371/journal.pone.0223995.s004; README.md#representative-cross-source-review
+MD,Bernese Mountain Dog,,,,,,AMBIGUOUS,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.,https://doi.org/10.1371/journal.pone.0223995.s004
+CC,Cane Corso,,,,,,AMBIGUOUS,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.,https://doi.org/10.1371/journal.pone.0223995.s004
+SC,Scottish Terrier,,,,,,AMBIGUOUS,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.,https://doi.org/10.1371/journal.pone.0223995.s004
+WT,Welsh Terrier,,,,,,AMBIGUOUS,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.,https://doi.org/10.1371/journal.pone.0223995.s004
+PP,Papillon,,,,,,AMBIGUOUS,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.,https://doi.org/10.1371/journal.pone.0223995.s004
+TP,Toy Poodle,,,,,,AMBIGUOUS,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.,https://doi.org/10.1371/journal.pone.0223995.s004
+CI,Chinese Crested,,,,,,AMBIGUOUS,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.,https://doi.org/10.1371/journal.pone.0223995.s004
+DL,Dalmatian,,,,,,AMBIGUOUS,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.,https://doi.org/10.1371/journal.pone.0223995.s004
+CO,Chow Chow,,,,,,AMBIGUOUS,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.,https://doi.org/10.1371/journal.pone.0223995.s004
+SK,Schipperke,,,,,,AMBIGUOUS,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.,https://doi.org/10.1371/journal.pone.0223995.s004
+AY,Belgian Sheepdog,,,,,,AMBIGUOUS,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.,https://doi.org/10.1371/journal.pone.0223995.s004
+BR,Briard,,,,,,AMBIGUOUS,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.,https://doi.org/10.1371/journal.pone.0223995.s004
+PU,Puli,,,,,,AMBIGUOUS,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.,https://doi.org/10.1371/journal.pone.0223995.s004
+PB,American Pit Bull Terrier,,,,,,AMBIGUOUS,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.,https://doi.org/10.1371/journal.pone.0223995.s004
+BZ,Borzoi,,,,,,AMBIGUOUS,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.,https://doi.org/10.1371/journal.pone.0223995.s004
+DT,Nova Scotia Duck Tolling Retriever,,,,,,AMBIGUOUS,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.,https://doi.org/10.1371/journal.pone.0223995.s004
+GS,Gordon Setter,,,,,,AMBIGUOUS,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.,https://doi.org/10.1371/journal.pone.0223995.s004
+IS,Irish Setter,,,,,,AMBIGUOUS,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.,https://doi.org/10.1371/journal.pone.0223995.s004
+BL,Bloodhound,,,,,,AMBIGUOUS,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.,https://doi.org/10.1371/journal.pone.0223995.s004
+TM,Tibetan Mastiff,,,,,,AMBIGUOUS,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.,https://doi.org/10.1371/journal.pone.0223995.s004
+SY,Samoyed,,,,,,AMBIGUOUS,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.,https://doi.org/10.1371/journal.pone.0223995.s004
+AT,Airedale Terrier,,,,,,AMBIGUOUS,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.,https://doi.org/10.1371/journal.pone.0223995.s004
+BU,Bull Terrier,,,,,,AMBIGUOUS,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.,https://doi.org/10.1371/journal.pone.0223995.s004
+PR,Parson Russell Terrier,,,,,,AMBIGUOUS,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.,https://doi.org/10.1371/journal.pone.0223995.s004
+AP,Affenpinscher,,,,,,AMBIGUOUS,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.,https://doi.org/10.1371/journal.pone.0223995.s004
+CK,Cavalier King Charles Spaniel,,,,,,AMBIGUOUS,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.,https://doi.org/10.1371/journal.pone.0223995.s004
+HV,Havanese,,,,,,AMBIGUOUS,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.,https://doi.org/10.1371/journal.pone.0223995.s004
+SI,Shiba Inu,,,,,,AMBIGUOUS,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.,https://doi.org/10.1371/journal.pone.0223995.s004
+LA,Lhasa Apso,,,,,,AMBIGUOUS,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.,https://doi.org/10.1371/journal.pone.0223995.s004
+BS,Boston Terrier,,,,,,AMBIGUOUS,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.,https://doi.org/10.1371/journal.pone.0223995.s004
+KM,Komondor,,,,,,AMBIGUOUS,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.,https://doi.org/10.1371/journal.pone.0223995.s004
+CG,Canaan Dog,,,,,,AMBIGUOUS,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.,https://doi.org/10.1371/journal.pone.0223995.s004
+AB,American Bulldog,,,,,,AMBIGUOUS,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.,https://doi.org/10.1371/journal.pone.0223995.s004
+OH,Otterhound,,,,,,AMBIGUOUS,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.,https://doi.org/10.1371/journal.pone.0223995.s004
+HR,Harrier,,,,,,AMBIGUOUS,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.,https://doi.org/10.1371/journal.pone.0223995.s004
+WV,Wirehaired Vizsla,WVIZ,Wirehaired Vizsla,,WVIZ,,AMBIGUOUS,S1 published abbreviation definitions are not archived; candidate association from prior archive review is unverified.,https://doi.org/10.1371/journal.pone.0223995.s004; README.md#representative-cross-source-review
+PT,Pointer,,,,,,AMBIGUOUS,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.,https://doi.org/10.1371/journal.pone.0223995.s004
+SP,Spinone Italiano,,,,,,AMBIGUOUS,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.,https://doi.org/10.1371/journal.pone.0223995.s004
+WP,Whippet,,,,,,AMBIGUOUS,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.,https://doi.org/10.1371/journal.pone.0223995.s004
+RB,Redbone Coonhound,,,,,,AMBIGUOUS,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.,https://doi.org/10.1371/journal.pone.0223995.s004
+SA,Saint Bernard,,,,,,AMBIGUOUS,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.,https://doi.org/10.1371/journal.pone.0223995.s004
+SW,Greater Swiss Mountain Dog,,,,,,AMBIGUOUS,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.,https://doi.org/10.1371/journal.pone.0223995.s004
+SH,Siberian Husky,,,,,,AMBIGUOUS,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.,https://doi.org/10.1371/journal.pone.0223995.s004
+ST,American Staffordshire Terrier,,,,,,AMBIGUOUS,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.,https://doi.org/10.1371/journal.pone.0223995.s004
+TB,Border Terrier,,,,,,AMBIGUOUS,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.,https://doi.org/10.1371/journal.pone.0223995.s004
+DD,Dandie Dinmont Terrier,,,,,,AMBIGUOUS,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.,https://doi.org/10.1371/journal.pone.0223995.s004
+ML,Maltese,,,,,,AMBIGUOUS,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.,https://doi.org/10.1371/journal.pone.0223995.s004
+SZ,Shih Tzu,,,,,,AMBIGUOUS,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.,https://doi.org/10.1371/journal.pone.0223995.s004
+YT,Yorkshire Terrier,,,,,,AMBIGUOUS,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.,https://doi.org/10.1371/journal.pone.0223995.s004
+AE,American Eskimo Dog,,,,,,AMBIGUOUS,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.,https://doi.org/10.1371/journal.pone.0223995.s004
+TS,Tibetan Spaniel,,,,,,AMBIGUOUS,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.,https://doi.org/10.1371/journal.pone.0223995.s004
+XL,Xoloitzcuintli,,,,,,AMBIGUOUS,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.,https://doi.org/10.1371/journal.pone.0223995.s004
+OE,Old English Sheepdog,,,,,,AMBIGUOUS,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.,https://doi.org/10.1371/journal.pone.0223995.s004
+BM,Belgian Malinois,,,,,,AMBIGUOUS,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.,https://doi.org/10.1371/journal.pone.0223995.s004
+BV,Bouvier des Flandres,,,,,,AMBIGUOUS,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.,https://doi.org/10.1371/journal.pone.0223995.s004
+PV,Petit Basset Griffon Vendeen,,,,,,AMBIGUOUS,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.,https://doi.org/10.1371/journal.pone.0223995.s004
+BY,Brittany,,,,,,AMBIGUOUS,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.,https://doi.org/10.1371/journal.pone.0223995.s004
+ES,English Setter,,,,,,AMBIGUOUS,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.,https://doi.org/10.1371/journal.pone.0223995.s004
+BI,Bracco Italiano,,,,,,AMBIGUOUS,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.,https://doi.org/10.1371/journal.pone.0223995.s004
+SD,Scottish Deerhound,,,,,,AMBIGUOUS,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.,https://doi.org/10.1371/journal.pone.0223995.s004
+IH,Ibizan Hound,,,,,,AMBIGUOUS,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.,https://doi.org/10.1371/journal.pone.0223995.s004
+EX,English Foxhound,,,,,,AMBIGUOUS,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.,https://doi.org/10.1371/journal.pone.0223995.s004
+DP,Doberman Pinscher,DOBP,Dobermann Pinscher,,DOBP,,AMBIGUOUS,S1 published abbreviation definitions are not archived; candidate association from prior archive review is unverified.,https://doi.org/10.1371/journal.pone.0223995.s004; README.md#representative-cross-source-review
+DB,Dogue de Bordeaux,,,,,,AMBIGUOUS,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.,https://doi.org/10.1371/journal.pone.0223995.s004
+WH,West Highland White Terrier,,,,,,AMBIGUOUS,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.,https://doi.org/10.1371/journal.pone.0223995.s004
+TF,Toy Fox Terrier,,,,,,AMBIGUOUS,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.,https://doi.org/10.1371/journal.pone.0223995.s004
+PK,Pekingese,,,,,,AMBIGUOUS,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.,https://doi.org/10.1371/journal.pone.0223995.s004
+JC,Japanese Chin,,,,,,AMBIGUOUS,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.,https://doi.org/10.1371/journal.pone.0223995.s004
+MP,Miniature Pinscher,,,,,,AMBIGUOUS,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.,https://doi.org/10.1371/journal.pone.0223995.s004
+PM,Poodle Miniature,,,,,,AMBIGUOUS,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.,https://doi.org/10.1371/journal.pone.0223995.s004
+TT,Tibetan Terrier,,,,,,AMBIGUOUS,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.,https://doi.org/10.1371/journal.pone.0223995.s004
+CU,Coton de Tulear,,,,,,AMBIGUOUS,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.,https://doi.org/10.1371/journal.pone.0223995.s004
+SS,Shetland Sheepdog,,,,,,AMBIGUOUS,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.,https://doi.org/10.1371/journal.pone.0223995.s004
+AV,Belgian Tervuren,,,,,,AMBIGUOUS,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.,https://doi.org/10.1371/journal.pone.0223995.s004
+BE,Beauceron,,,,,,AMBIGUOUS,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.,https://doi.org/10.1371/journal.pone.0223995.s004
+DA,Dogo Argentino,,,,,,AMBIGUOUS,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.,https://doi.org/10.1371/journal.pone.0223995.s004
+KB,Kerry Blue Terrier,,,,,,AMBIGUOUS,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.,https://doi.org/10.1371/journal.pone.0223995.s004
+CR,Curly-Coated Retriever,,,,,,AMBIGUOUS,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.,https://doi.org/10.1371/journal.pone.0223995.s004
+LG,Lagotto Romagnolo,,,,,,AMBIGUOUS,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.,https://doi.org/10.1371/journal.pone.0223995.s004
+SM,Small Munsterlander,,,,,,AMBIGUOUS,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.,https://doi.org/10.1371/journal.pone.0223995.s004
+AF,Afghan Hound,,,,,,AMBIGUOUS,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.,https://doi.org/10.1371/journal.pone.0223995.s004
+BH,Basset Hound,,,,,,AMBIGUOUS,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.,https://doi.org/10.1371/journal.pone.0223995.s004
+AX,American Foxhound,,,,,,AMBIGUOUS,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.,https://doi.org/10.1371/journal.pone.0223995.s004
+NF,Newfoundland,,,,,,AMBIGUOUS,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.,https://doi.org/10.1371/journal.pone.0223995.s004
+AK,Akita,,,,,,AMBIGUOUS,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.,https://doi.org/10.1371/journal.pone.0223995.s004
+AM,Alaskan Malamute,,,,,,AMBIGUOUS,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.,https://doi.org/10.1371/journal.pone.0223995.s004
+NT,Norfolk Terrier,,,,,,AMBIGUOUS,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.,https://doi.org/10.1371/journal.pone.0223995.s004
+PE,Pomeranian,,,,,,AMBIGUOUS,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.,https://doi.org/10.1371/journal.pone.0223995.s004
+ET,English Toy Spaniel,,,,,,AMBIGUOUS,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.,https://doi.org/10.1371/journal.pone.0223995.s004
+BW,Biewer Terrier,,,,,,AMBIGUOUS,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.,https://doi.org/10.1371/journal.pone.0223995.s004
+EU,Eurasier,,,,,,AMBIGUOUS,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.,https://doi.org/10.1371/journal.pone.0223995.s004
+DS,Dutch Shepherd,,,,,,AMBIGUOUS,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.,https://doi.org/10.1371/journal.pone.0223995.s004
+SV,Swedish Vallhund,,,,,,AMBIGUOUS,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.,https://doi.org/10.1371/journal.pone.0223995.s004
+PG,Polish Lowland Sheepdog,,,,,,AMBIGUOUS,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.,https://doi.org/10.1371/journal.pone.0223995.s004
+JD,Korean Jindo,,,,,,AMBIGUOUS,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.,https://doi.org/10.1371/journal.pone.0223995.s004
+CD,Carolina Dog,,,,,,AMBIGUOUS,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.,https://doi.org/10.1371/journal.pone.0223995.s004
+AU,Australian Terrier,,,,,,AMBIGUOUS,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.,https://doi.org/10.1371/journal.pone.0223995.s004
+MT,Manchester Terrier,,,,,,AMBIGUOUS,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.,https://doi.org/10.1371/journal.pone.0223995.s004
+FR,Flat-Coated Retriever,,,,,,AMBIGUOUS,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.,https://doi.org/10.1371/journal.pone.0223995.s004
+GW,German Wirehaired Pointer,,,,,,AMBIGUOUS,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.,https://doi.org/10.1371/journal.pone.0223995.s004
+BJ,Basenji,,,,,,AMBIGUOUS,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.,https://doi.org/10.1371/journal.pone.0223995.s004
+BT,Black and Tan Coonhound,,,,,,AMBIGUOUS,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.,https://doi.org/10.1371/journal.pone.0223995.s004
+KH,Keeshond,,,,,,AMBIGUOUS,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.,https://doi.org/10.1371/journal.pone.0223995.s004
+CN,Chinook,,,,,,AMBIGUOUS,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.,https://doi.org/10.1371/journal.pone.0223995.s004
+PL,Phalene,,,,,,AMBIGUOUS,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.,https://doi.org/10.1371/journal.pone.0223995.s004
+RS,Russian Toy,,,,,,AMBIGUOUS,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.,https://doi.org/10.1371/journal.pone.0223995.s004
+PQ,Peruvian Inca Orchid,,,,,,AMBIGUOUS,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.,https://doi.org/10.1371/journal.pone.0223995.s004
+KR,Kromfohrlander,,,,,,AMBIGUOUS,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.,https://doi.org/10.1371/journal.pone.0223995.s004
+CP,Catalan Sheepdog,,,,,,AMBIGUOUS,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.,https://doi.org/10.1371/journal.pone.0223995.s004
+BB,Boerboel,,,,,,AMBIGUOUS,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.,https://doi.org/10.1371/journal.pone.0223995.s004
+FL,Finnish Lapphund,,,,,,AMBIGUOUS,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.,https://doi.org/10.1371/journal.pone.0223995.s004
+WS,White Swiss Shepherd,,,,,,AMBIGUOUS,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.,https://doi.org/10.1371/journal.pone.0223995.s004
+TD,Taiwan Dog,,,,,,AMBIGUOUS,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.,https://doi.org/10.1371/journal.pone.0223995.s004
+GV,Grand Basset Griffon Vendeen,,,,,,AMBIGUOUS,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.,https://doi.org/10.1371/journal.pone.0223995.s004
+AH,American Hairless Terrier,,,,,,AMBIGUOUS,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.,https://doi.org/10.1371/journal.pone.0223995.s004
+IT,Irish Terrier,,,,,,AMBIGUOUS,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.,https://doi.org/10.1371/journal.pone.0223995.s004
+SN,Soft Coated Wheaten Terrier,,,,,,AMBIGUOUS,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.,https://doi.org/10.1371/journal.pone.0223995.s004
+AZ,Azawakh,,,,,,AMBIGUOUS,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.,https://doi.org/10.1371/journal.pone.0223995.s004
+AN,Anatolian Shepherd,,,,,,AMBIGUOUS,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.,https://doi.org/10.1371/journal.pone.0223995.s004
+MB,Miniature Bull Terrier,,,,,,AMBIGUOUS,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.,https://doi.org/10.1371/journal.pone.0223995.s004
+CT,Cairn Terrier,,,,,,AMBIGUOUS,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.,https://doi.org/10.1371/journal.pone.0223995.s004
+GI,Glen of Imaal Terrier,,,,,,AMBIGUOUS,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.,https://doi.org/10.1371/journal.pone.0223995.s004
+LW,Lowchen,,,,,,AMBIGUOUS,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.,https://doi.org/10.1371/journal.pone.0223995.s004
+TR,Thai Ridgeback,,,,,,AMBIGUOUS,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.,https://doi.org/10.1371/journal.pone.0223995.s004
+LK,Belgian Laekenois,,,,,,AMBIGUOUS,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.,https://doi.org/10.1371/journal.pone.0223995.s004
+PX,Pumi,,,,,,AMBIGUOUS,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.,https://doi.org/10.1371/journal.pone.0223995.s004
+KG,Kangal Dog,,,,,,AMBIGUOUS,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.,https://doi.org/10.1371/journal.pone.0223995.s004
+CA,Central Asian Shepherd,,,,,,AMBIGUOUS,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.,https://doi.org/10.1371/journal.pone.0223995.s004
+BA,Bouvier des Ardennes,,,,,,AMBIGUOUS,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.,https://doi.org/10.1371/journal.pone.0223995.s004
+NG,New Guinea Singing Dog,,,,,,AMBIGUOUS,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.,https://doi.org/10.1371/journal.pone.0223995.s004
+DR,Drever,,,,,,AMBIGUOUS,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.,https://doi.org/10.1371/journal.pone.0223995.s004
+PO,Porcelaine,,,,,,AMBIGUOUS,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.,https://doi.org/10.1371/journal.pone.0223995.s004
+BK,Bluetick Coonhound,,,,,,AMBIGUOUS,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.,https://doi.org/10.1371/journal.pone.0223995.s004
+SJ,Skye Terrier,,,,,,AMBIGUOUS,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.,https://doi.org/10.1371/journal.pone.0223995.s004
+MI,Mudi,,,,,,AMBIGUOUS,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.,https://doi.org/10.1371/journal.pone.0223995.s004
+BP,Bergamasco Sheepdog,,,,,,AMBIGUOUS,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.,https://doi.org/10.1371/journal.pone.0223995.s004
+AD,Appenzeller Sennenhund,,,,,,AMBIGUOUS,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.,https://doi.org/10.1371/journal.pone.0223995.s004
+SF,Saarloos Wolfdog,,,,,,AMBIGUOUS,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.,https://doi.org/10.1371/journal.pone.0223995.s004
+AC,Azores Cattle Dog,,,,,,AMBIGUOUS,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.,https://doi.org/10.1371/journal.pone.0223995.s004
+FA,Fila Brasileiro,,,,,,AMBIGUOUS,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.,https://doi.org/10.1371/journal.pone.0223995.s004
+TA,Thai Bangkaew Dog,,,,,,AMBIGUOUS,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.,https://doi.org/10.1371/journal.pone.0223995.s004
+PA,Podenco Andaluz,,,,,,AMBIGUOUS,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.,https://doi.org/10.1371/journal.pone.0223995.s004
+AR,Artois Hound,,,,,,AMBIGUOUS,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.,https://doi.org/10.1371/journal.pone.0223995.s004
+CY,Cesky Terrier,,,,,,AMBIGUOUS,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.,https://doi.org/10.1371/journal.pone.0223995.s004
+LT,Lakeland Terrier,,,,,,AMBIGUOUS,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.,https://doi.org/10.1371/journal.pone.0223995.s004
+SE,Sealyham Terrier,,,,,,AMBIGUOUS,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.,https://doi.org/10.1371/journal.pone.0223995.s004
+RA,Rat Terrier,,,,,,AMBIGUOUS,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.,https://doi.org/10.1371/journal.pone.0223995.s004
+EN,Entlebucher Mountain Dog,,,,,,AMBIGUOUS,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.,https://doi.org/10.1371/journal.pone.0223995.s004
+CS,Caucasian Shepherd,,,,,,AMBIGUOUS,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.,https://doi.org/10.1371/journal.pone.0223995.s004
+PD,Perro de Presa Canario,,,,,,AMBIGUOUS,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.,https://doi.org/10.1371/journal.pone.0223995.s004
+PY,Pyrenean Shepherd,,,,,,AMBIGUOUS,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.,https://doi.org/10.1371/journal.pone.0223995.s004
+SR,South Russian Ovcharka,,,,,,AMBIGUOUS,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.,https://doi.org/10.1371/journal.pone.0223995.s004
+AA,Basque Shepherd,,,,,,AMBIGUOUS,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.,https://doi.org/10.1371/journal.pone.0223995.s004
+HS,Hamiltonstovare,,,,,,AMBIGUOUS,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.,https://doi.org/10.1371/journal.pone.0223995.s004
+BN,Black Norwegian Elkhound,,,,,,AMBIGUOUS,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.,https://doi.org/10.1371/journal.pone.0223995.s004
+TW,Treeing Walker Coonhound,,,,,,AMBIGUOUS,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.,https://doi.org/10.1371/journal.pone.0223995.s004
+BF,Bullmastiff,,,,,,AMBIGUOUS,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.,https://doi.org/10.1371/journal.pone.0223995.s004
+TI,Tosa Inu,,,,,,AMBIGUOUS,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.,https://doi.org/10.1371/journal.pone.0223995.s004
+CE,Cirneco dell'Etna,,,,,,AMBIGUOUS,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.,https://doi.org/10.1371/journal.pone.0223995.s004
+NE,Norwegian Elkhound,,,,,,AMBIGUOUS,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.,https://doi.org/10.1371/journal.pone.0223995.s004
+SG,Sloughi,,,,,,AMBIGUOUS,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.,https://doi.org/10.1371/journal.pone.0223995.s004
+PC,Podenco Canario,,,,,,AMBIGUOUS,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.,https://doi.org/10.1371/journal.pone.0223995.s004
+PZ,Portuguese Podengo,,,,,,AMBIGUOUS,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.,https://doi.org/10.1371/journal.pone.0223995.s004
+FS,Finnish Spitz,,,,,,AMBIGUOUS,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.,https://doi.org/10.1371/journal.pone.0223995.s004
+KD,Karelian Bear Dog,,,,,,AMBIGUOUS,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.,https://doi.org/10.1371/journal.pone.0223995.s004
+HH,Halden Hound,,,,,,AMBIGUOUS,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.,https://doi.org/10.1371/journal.pone.0223995.s004
+HY,Hygen Hound,,,,,,AMBIGUOUS,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.,https://doi.org/10.1371/journal.pone.0223995.s004
+GB,Grand Bleu de Gascogne,,,,,,AMBIGUOUS,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.,https://doi.org/10.1371/journal.pone.0223995.s004
+RR,Rhodesian Ridgeback,,,,,,AMBIGUOUS,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.,https://doi.org/10.1371/journal.pone.0223995.s004
+KK,Alaskan Klee Kai,,,,,,AMBIGUOUS,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.,https://doi.org/10.1371/journal.pone.0223995.s004
+ZB,Bolognese,,,,,,AMBIGUOUS,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.,https://doi.org/10.1371/journal.pone.0223995.s004
+VL,Czechoslovakian Vlciak,,,,,,AMBIGUOUS,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.,https://doi.org/10.1371/journal.pone.0223995.s004
+JA,Japanese Akitainu,,,,,,AMBIGUOUS,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.,https://doi.org/10.1371/journal.pone.0223995.s004
+GG,German Spitz,,,,,,AMBIGUOUS,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.,https://doi.org/10.1371/journal.pone.0223995.s004
+KN,Kai Ken,,,,,,AMBIGUOUS,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.,https://doi.org/10.1371/journal.pone.0223995.s004
+NB,Norrbottenspets,,,,,,AMBIGUOUS,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.,https://doi.org/10.1371/journal.pone.0223995.s004
+PN,Pyrenean Mastiff,,,,,,AMBIGUOUS,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.,https://doi.org/10.1371/journal.pone.0223995.s004
+YL,Yakutian Laika,,,,,,AMBIGUOUS,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.,https://doi.org/10.1371/journal.pone.0223995.s004
+YY,Australian Cattle Dog,,,,,,AMBIGUOUS,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.,https://doi.org/10.1371/journal.pone.0223995.s004
+AW,American Water Spaniel,,,,,,AMBIGUOUS,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.,https://doi.org/10.1371/journal.pone.0223995.s004
+YK,Boykin Spaniel,,,,,,AMBIGUOUS,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.,https://doi.org/10.1371/journal.pone.0223995.s004
+CL,Clumber Spaniel,,,,,,AMBIGUOUS,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.,https://doi.org/10.1371/journal.pone.0223995.s004
+QK,Cocker Spaniel,,,,,,AMBIGUOUS,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.,https://doi.org/10.1371/journal.pone.0223995.s004
+EG,English Cocker Spaniel,,,,,,AMBIGUOUS,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.,https://doi.org/10.1371/journal.pone.0223995.s004
+ER,English Springer Spaniel,,,,,,AMBIGUOUS,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.,https://doi.org/10.1371/journal.pone.0223995.s004
+EC,American English Coonhound,,,,,,AMBIGUOUS,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.,https://doi.org/10.1371/journal.pone.0223995.s004
+DH,Dachshund,,,,,,AMBIGUOUS,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.,https://doi.org/10.1371/journal.pone.0223995.s004
+QR,Black Russian Terrier,,,,,,AMBIGUOUS,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.,https://doi.org/10.1371/journal.pone.0223995.s004
+ZF,Bichon Frise,,,,,,AMBIGUOUS,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.,https://doi.org/10.1371/journal.pone.0223995.s004
+ZX,Chinese Shar-Pei,,,,,,AMBIGUOUS,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.,https://doi.org/10.1371/journal.pone.0223995.s004
+VC,Bearded Collie,,,,,,AMBIGUOUS,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.,https://doi.org/10.1371/journal.pone.0223995.s004
+WC,Cardigan Welsh Corgi,,,,,,AMBIGUOUS,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.,https://doi.org/10.1371/journal.pone.0223995.s004
+OL,Collie,,,,,,AMBIGUOUS,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.,https://doi.org/10.1371/journal.pone.0223995.s004
+FD,Field Spaniel,,,,,,AMBIGUOUS,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.,https://doi.org/10.1371/journal.pone.0223995.s004
+RW,Irish Red and White Setter,,,,,,AMBIGUOUS,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.,https://doi.org/10.1371/journal.pone.0223995.s004
+UW,Irish Water Spaniel,,,,,,AMBIGUOUS,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.,https://doi.org/10.1371/journal.pone.0223995.s004
+GN,German Pinscher,,,,,,AMBIGUOUS,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.,https://doi.org/10.1371/journal.pone.0223995.s004
+GZ,Giant Schnauzer,,,,,,AMBIGUOUS,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.,https://doi.org/10.1371/journal.pone.0223995.s004
+GY,Great Pyrenees,,,,,,AMBIGUOUS,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.,https://doi.org/10.1371/journal.pone.0223995.s004
+KU,Kuvasz,,,,,,AMBIGUOUS,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.,https://doi.org/10.1371/journal.pone.0223995.s004
+MF,Mastiff,,,,,,AMBIGUOUS,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.,https://doi.org/10.1371/journal.pone.0223995.s004
+NM,Neapolitan Mastiff,,,,,,AMBIGUOUS,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.,https://doi.org/10.1371/journal.pone.0223995.s004
+MZ,Miniature Schnauzer,,,,,,AMBIGUOUS,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.,https://doi.org/10.1371/journal.pone.0223995.s004
+NL,Norwegian Lundehund,,,,,,AMBIGUOUS,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.,https://doi.org/10.1371/journal.pone.0223995.s004
+IC,Icelandic Sheepdog,,,,,,AMBIGUOUS,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.,https://doi.org/10.1371/journal.pone.0223995.s004
+NR,Norwegian Buhund,,,,,,AMBIGUOUS,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.,https://doi.org/10.1371/journal.pone.0223995.s004
+SU,Sussex Spaniel,,,,,,AMBIGUOUS,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.,https://doi.org/10.1371/journal.pone.0223995.s004
+WE,Welsh Springer Spaniel,,,,,,AMBIGUOUS,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.,https://doi.org/10.1371/journal.pone.0223995.s004
+WG,Wirehaired Pointing Griffon,,,,,,AMBIGUOUS,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.,https://doi.org/10.1371/journal.pone.0223995.s004
+LP,Plott,,,,,,AMBIGUOUS,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.,https://doi.org/10.1371/journal.pone.0223995.s004
+QQ,Portuguese Podengo Pequeno,,,,,,AMBIGUOUS,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.,https://doi.org/10.1371/journal.pone.0223995.s004
+WD,Portuguese Water Dog,,,,,,AMBIGUOUS,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.,https://doi.org/10.1371/journal.pone.0223995.s004
+ZS,Standard Schnauzer,,,,,,AMBIGUOUS,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.,https://doi.org/10.1371/journal.pone.0223995.s004
+RU,Russell Terrier,,,,,,AMBIGUOUS,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.,https://doi.org/10.1371/journal.pone.0223995.s004
+XF,Smooth Fox Terrier,,,,,,AMBIGUOUS,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.,https://doi.org/10.1371/journal.pone.0223995.s004
+WF,Wire Fox Terrier,,,,,,AMBIGUOUS,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.,https://doi.org/10.1371/journal.pone.0223995.s004
+UG,Pug,,,,,,AMBIGUOUS,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.,https://doi.org/10.1371/journal.pone.0223995.s004
+SQ,Silky Terrier,,,,,,AMBIGUOUS,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.,https://doi.org/10.1371/journal.pone.0223995.s004
+PW,Pembroke Welsh Corgi,,,,,,AMBIGUOUS,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.,https://doi.org/10.1371/journal.pone.0223995.s004
+FV,Basset Fauve de Bretagne,,,,,,AMBIGUOUS,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.,https://doi.org/10.1371/journal.pone.0223995.s004
+RD,Silken Windhound,,,,,,AMBIGUOUS,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.,https://doi.org/10.1371/journal.pone.0223995.s004
+FW,Danish-Swedish Farmdogs,,,,,,AMBIGUOUS,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.,https://doi.org/10.1371/journal.pone.0223995.s004
+TC,Toy Manchester Terrier,,,,,,AMBIGUOUS,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.,https://doi.org/10.1371/journal.pone.0223995.s004
+TE,Teddy Roosevelt Terrier,,,,,,AMBIGUOUS,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.,https://doi.org/10.1371/journal.pone.0223995.s004
+WA,Spanish Water Dog,,,,,,AMBIGUOUS,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.,https://doi.org/10.1371/journal.pone.0223995.s004
+RE,Russian Tsvetnaya Bolonka,,,,,,AMBIGUOUS,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.,https://doi.org/10.1371/journal.pone.0223995.s004
+ND,Nederlandse Kooikerhondje,,,,,,AMBIGUOUS,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.,https://doi.org/10.1371/journal.pone.0223995.s004
+MA,Miniature American Shepherd,,,,,,AMBIGUOUS,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.,https://doi.org/10.1371/journal.pone.0223995.s004
+LH,Lancashire Heeler,,,,,,AMBIGUOUS,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.,https://doi.org/10.1371/journal.pone.0223995.s004
+PJ,Berger Picard,,,,,,AMBIGUOUS,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.,https://doi.org/10.1371/journal.pone.0223995.s004
+TG,Barbet,,,,,,AMBIGUOUS,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.,https://doi.org/10.1371/journal.pone.0223995.s004
+HO,Hovawart,,,,,,AMBIGUOUS,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.,https://doi.org/10.1371/journal.pone.0223995.s004
+LN,Nenets Herding Laika,,,,,,AMBIGUOUS,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.,https://doi.org/10.1371/journal.pone.0223995.s004
+AL,American Leopard Hound,,,,,,AMBIGUOUS,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.,https://doi.org/10.1371/journal.pone.0223995.s004
+AI,Australian Kelpie,,,,,,AMBIGUOUS,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.,https://doi.org/10.1371/journal.pone.0223995.s004
+AQ,Australian Stumpy Tail Cattle Dog,,,,,,AMBIGUOUS,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.,https://doi.org/10.1371/journal.pone.0223995.s004
+AO,Barbado da Terceira,,,,,,AMBIGUOUS,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.,https://doi.org/10.1371/journal.pone.0223995.s004
+MS,Bavarian Mountain Scent Hound,,,,,,AMBIGUOUS,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.,https://doi.org/10.1371/journal.pone.0223995.s004
+LU,Blue Picardy Spaniel,,,,,,AMBIGUOUS,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.,https://doi.org/10.1371/journal.pone.0223995.s004
+OM,Bohemian Shepherd,,,,,,AMBIGUOUS,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.,https://doi.org/10.1371/journal.pone.0223995.s004
+RQ,Braque du Bourbonnais,,,,,,AMBIGUOUS,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.,https://doi.org/10.1371/journal.pone.0223995.s004
+FP,Braque Francais Pyrenean,,,,,,AMBIGUOUS,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.,https://doi.org/10.1371/journal.pone.0223995.s004
+RI,Braque Saint-Germain,,,,,,AMBIGUOUS,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.,https://doi.org/10.1371/journal.pone.0223995.s004
+RZ,Brazilian Terrier,,,,,,AMBIGUOUS,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.,https://doi.org/10.1371/journal.pone.0223995.s004
+RO,Broholmer,,,,,,AMBIGUOUS,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.,https://doi.org/10.1371/journal.pone.0223995.s004
+LO,Calupoh,,,,,,AMBIGUOUS,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.,https://doi.org/10.1371/journal.pone.0223995.s004
+CM,Canadian Eskimo Dog,,,,,,AMBIGUOUS,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.,https://doi.org/10.1371/journal.pone.0223995.s004
+LD,Catahoula Leopard Dog,,,,,,AMBIGUOUS,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.,https://doi.org/10.1371/journal.pone.0223995.s004
+RN,Croatian Sheepdog,,,,,,AMBIGUOUS,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.,https://doi.org/10.1371/journal.pone.0223995.s004
+DW,Deutscher Wachtelhund,,,,,,AMBIGUOUS,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.,https://doi.org/10.1371/journal.pone.0223995.s004
+DE,Drentsche Patrijshond,,,,,,AMBIGUOUS,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.,https://doi.org/10.1371/journal.pone.0223995.s004
+EM,Estrela Mountain Dog,,,,,,AMBIGUOUS,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.,https://doi.org/10.1371/journal.pone.0223995.s004
+FE,French Spaniel,,,,,,AMBIGUOUS,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.,https://doi.org/10.1371/journal.pone.0223995.s004
+GL,German Longhaired Pointer,,,,,,AMBIGUOUS,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.,https://doi.org/10.1371/journal.pone.0223995.s004
+HA,Hanoverian Scenthound,,,,,,AMBIGUOUS,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.,https://doi.org/10.1371/journal.pone.0223995.s004
+HK,Hokkaido,,,,,,AMBIGUOUS,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.,https://doi.org/10.1371/journal.pone.0223995.s004
+JG,Jagdterrier,,,,,,AMBIGUOUS,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.,https://doi.org/10.1371/journal.pone.0223995.s004
+JS,Japanese Spitz,,,,,,AMBIGUOUS,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.,https://doi.org/10.1371/journal.pone.0223995.s004
+JT,Japanese Terrier,,,,,,AMBIGUOUS,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.,https://doi.org/10.1371/journal.pone.0223995.s004
+KI,Kishu Ken,,,,,,AMBIGUOUS,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.,https://doi.org/10.1371/journal.pone.0223995.s004
+LI,Lapponian Herder,,,,,,AMBIGUOUS,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.,https://doi.org/10.1371/journal.pone.0223995.s004
+LM,Large Munsterlander,,,,,,AMBIGUOUS,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.,https://doi.org/10.1371/journal.pone.0223995.s004
+LC,Lucas Terrier,,,,,,AMBIGUOUS,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.,https://doi.org/10.1371/journal.pone.0223995.s004
+MC,Mountain Cur,,,,,,AMBIGUOUS,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.,https://doi.org/10.1371/journal.pone.0223995.s004
+OD,Old Danish Pointer,,,,,,AMBIGUOUS,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.,https://doi.org/10.1371/journal.pone.0223995.s004
+PI,Pont-Audemer Spaniel,,,,,,AMBIGUOUS,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.,https://doi.org/10.1371/journal.pone.0223995.s004
+OR,Portuguese Pointer,,,,,,AMBIGUOUS,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.,https://doi.org/10.1371/journal.pone.0223995.s004
+OT,Portuguese Sheepdog,,,,,,AMBIGUOUS,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.,https://doi.org/10.1371/journal.pone.0223995.s004
+UD,Pudelpointer,,,,,,AMBIGUOUS,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.,https://doi.org/10.1371/journal.pone.0223995.s004
+RF,Rafeiro do Alentejo,,,,,,AMBIGUOUS,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.,https://doi.org/10.1371/journal.pone.0223995.s004
+RM,Romanian Carpathian Shepherd,,,,,,AMBIGUOUS,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.,https://doi.org/10.1371/journal.pone.0223995.s004
+RH,Romanian Mioritic Shepherd Dog,,,,,,AMBIGUOUS,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.,https://doi.org/10.1371/journal.pone.0223995.s004
+HP,Schapendoes,,,,,,AMBIGUOUS,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.,https://doi.org/10.1371/journal.pone.0223995.s004
+EI,Segugio Italiano,,,,,,AMBIGUOUS,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.,https://doi.org/10.1371/journal.pone.0223995.s004
+HI,Shikoku Ken,,,,,,AMBIGUOUS,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.,https://doi.org/10.1371/journal.pone.0223995.s004
+LV,Slovensky Cuvac,,,,,,AMBIGUOUS,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.,https://doi.org/10.1371/journal.pone.0223995.s004
+LE,Slovensky Kopov,,,,,,AMBIGUOUS,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.,https://doi.org/10.1371/journal.pone.0223995.s004
+OV,Slovakian Wirehaired Pointer,,,,,,AMBIGUOUS,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.,https://doi.org/10.1371/journal.pone.0223995.s004
+PF,Spanish Mastiff,,,,,,AMBIGUOUS,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.,https://doi.org/10.1371/journal.pone.0223995.s004
+TY,Stabyhoun,,,,,,AMBIGUOUS,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.,https://doi.org/10.1371/journal.pone.0223995.s004
+WI,Swedish Lapphund,,,,,,AMBIGUOUS,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.,https://doi.org/10.1371/journal.pone.0223995.s004
+TO,Tornjak,,,,,,AMBIGUOUS,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.,https://doi.org/10.1371/journal.pone.0223995.s004
+TH,Transylvania Hound,,,,,,AMBIGUOUS,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.,https://doi.org/10.1371/journal.pone.0223995.s004
+TN,Treeing Tennessee Brindle,,,,,,AMBIGUOUS,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.,https://doi.org/10.1371/journal.pone.0223995.s004
+VI,Volpino Italiano,,,,,,AMBIGUOUS,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.,https://doi.org/10.1371/journal.pone.0223995.s004
+WR,Wetterhoun,,,,,,AMBIGUOUS,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.,https://doi.org/10.1371/journal.pone.0223995.s004
+WK,Working Kelpie,,,,,,AMBIGUOUS,S1 published abbreviation definitions are not archived; no verified correspondence can be established offline.,https://doi.org/10.1371/journal.pone.0223995.s004
+,,ABUL,,,ABUL,,NO_MATCH,No verified correspondence; missing published S1 abbreviation definitions. Not an assertion that no match exists.,https://doi.org/10.1371/journal.pone.0223995.s004
+,,ACKR,,,ACKR,,NO_MATCH,No verified correspondence; missing published S1 abbreviation definitions. Not an assertion that no match exists.,https://doi.org/10.1371/journal.pone.0223995.s004
+,,AESK,,,AESK,,NO_MATCH,No verified correspondence; missing published S1 abbreviation definitions. Not an assertion that no match exists.,https://doi.org/10.1371/journal.pone.0223995.s004
+,,AFFN,,,AFFN,,NO_MATCH,No verified correspondence; missing published S1 abbreviation definitions. Not an assertion that no match exists.,https://doi.org/10.1371/journal.pone.0223995.s004
+,,AFGH,,,AFGH,,NO_MATCH,No verified correspondence; missing published S1 abbreviation definitions. Not an assertion that no match exists.,https://doi.org/10.1371/journal.pone.0223995.s004
+,,AIRT,,,AIRT,,NO_MATCH,No verified correspondence; missing published S1 abbreviation definitions. Not an assertion that no match exists.,https://doi.org/10.1371/journal.pone.0223995.s004
+,,AKIT,,,AKIT,,NO_MATCH,No verified correspondence; missing published S1 abbreviation definitions. Not an assertion that no match exists.,https://doi.org/10.1371/journal.pone.0223995.s004
+,,AMAL,,,AMAL,,NO_MATCH,No verified correspondence; missing published S1 abbreviation definitions. Not an assertion that no match exists.,https://doi.org/10.1371/journal.pone.0223995.s004
+,,AMST,,,AMST,,NO_MATCH,No verified correspondence; missing published S1 abbreviation definitions. Not an assertion that no match exists.,https://doi.org/10.1371/journal.pone.0223995.s004
+,,ANAT,,,ANAT,,NO_MATCH,No verified correspondence; missing published S1 abbreviation definitions. Not an assertion that no match exists.,https://doi.org/10.1371/journal.pone.0223995.s004
+,,AUCD,,,AUCD,,NO_MATCH,No verified correspondence; missing published S1 abbreviation definitions. Not an assertion that no match exists.,https://doi.org/10.1371/journal.pone.0223995.s004
+,,AUSS,,,AUSS,,NO_MATCH,No verified correspondence; missing published S1 abbreviation definitions. Not an assertion that no match exists.,https://doi.org/10.1371/journal.pone.0223995.s004
+,,AUST,,,AUST,,NO_MATCH,No verified correspondence; missing published S1 abbreviation definitions. Not an assertion that no match exists.,https://doi.org/10.1371/journal.pone.0223995.s004
+,,AWSP,,,AWSP,,NO_MATCH,No verified correspondence; missing published S1 abbreviation definitions. Not an assertion that no match exists.,https://doi.org/10.1371/journal.pone.0223995.s004
+,,AZWK,,,AZWK,,NO_MATCH,No verified correspondence; missing published S1 abbreviation definitions. Not an assertion that no match exists.,https://doi.org/10.1371/journal.pone.0223995.s004
+,,BARB,,,BARB,,NO_MATCH,No verified correspondence; missing published S1 abbreviation definitions. Not an assertion that no match exists.,https://doi.org/10.1371/journal.pone.0223995.s004
+,,BASS,,UK,BASS (UK),,NO_MATCH,No verified correspondence; missing published S1 abbreviation definitions. Not an assertion that no match exists.,https://doi.org/10.1371/journal.pone.0223995.s004
+,,BASS,,US,BASS (US),,NO_MATCH,No verified correspondence; missing published S1 abbreviation definitions. Not an assertion that no match exists.,https://doi.org/10.1371/journal.pone.0223995.s004
+,,BASS,,,BASS combined,combined,NO_MATCH,No verified correspondence; missing published S1 abbreviation definitions. Not an assertion that no match exists.,https://doi.org/10.1371/journal.pone.0223995.s004
+,,BBLS,,,BBLS,,NO_MATCH,No verified correspondence; missing published S1 abbreviation definitions. Not an assertion that no match exists.,https://doi.org/10.1371/journal.pone.0223995.s004
+,,BEAG,,UK,BEAG (UK),,NO_MATCH,No verified correspondence; missing published S1 abbreviation definitions. Not an assertion that no match exists.,https://doi.org/10.1371/journal.pone.0223995.s004
+,,BEAG,,US Field,BEAG (US Field),,NO_MATCH,No verified correspondence; missing published S1 abbreviation definitions. Not an assertion that no match exists.,https://doi.org/10.1371/journal.pone.0223995.s004
+,,BEAG,,US Show,BEAG (US Show),,NO_MATCH,No verified correspondence; missing published S1 abbreviation definitions. Not an assertion that no match exists.,https://doi.org/10.1371/journal.pone.0223995.s004
+,,BEAG,,,BEAG combined,combined,NO_MATCH,No verified correspondence; missing published S1 abbreviation definitions. Not an assertion that no match exists.,https://doi.org/10.1371/journal.pone.0223995.s004
+,,BEAU,,,BEAU,,NO_MATCH,No verified correspondence; missing published S1 abbreviation definitions. Not an assertion that no match exists.,https://doi.org/10.1371/journal.pone.0223995.s004
+,,BEDT,,,BEDT,,NO_MATCH,No verified correspondence; missing published S1 abbreviation definitions. Not an assertion that no match exists.,https://doi.org/10.1371/journal.pone.0223995.s004
+,,BELS,,,BELS,,NO_MATCH,No verified correspondence; missing published S1 abbreviation definitions. Not an assertion that no match exists.,https://doi.org/10.1371/journal.pone.0223995.s004
+,,BERD,,,BERD,,NO_MATCH,No verified correspondence; missing published S1 abbreviation definitions. Not an assertion that no match exists.,https://doi.org/10.1371/journal.pone.0223995.s004
+,,BERG,,,BERG,,NO_MATCH,No verified correspondence; missing published S1 abbreviation definitions. Not an assertion that no match exists.,https://doi.org/10.1371/journal.pone.0223995.s004
+,,BICH,,,BICH,,NO_MATCH,No verified correspondence; missing published S1 abbreviation definitions. Not an assertion that no match exists.,https://doi.org/10.1371/journal.pone.0223995.s004
+,,BIEW,,,BIEW,,NO_MATCH,No verified correspondence; missing published S1 abbreviation definitions. Not an assertion that no match exists.,https://doi.org/10.1371/journal.pone.0223995.s004
+,,BLAB,,,BLAB,,NO_MATCH,No verified correspondence; missing published S1 abbreviation definitions. Not an assertion that no match exists.,https://doi.org/10.1371/journal.pone.0223995.s004
+,,BLDH,,,BLDH,,NO_MATCH,No verified correspondence; missing published S1 abbreviation definitions. Not an assertion that no match exists.,https://doi.org/10.1371/journal.pone.0223995.s004
+,,BMAL,,,BMAL,,NO_MATCH,No verified correspondence; missing published S1 abbreviation definitions. Not an assertion that no match exists.,https://doi.org/10.1371/journal.pone.0223995.s004
+,,BMD,,,BMD,,NO_MATCH,No verified correspondence; missing published S1 abbreviation definitions. Not an assertion that no match exists.,https://doi.org/10.1371/journal.pone.0223995.s004
+,,BOER,,,BOER,,NO_MATCH,No verified correspondence; missing published S1 abbreviation definitions. Not an assertion that no match exists.,https://doi.org/10.1371/journal.pone.0223995.s004
+,,BOLO,,,BOLO,,NO_MATCH,No verified correspondence; missing published S1 abbreviation definitions. Not an assertion that no match exists.,https://doi.org/10.1371/journal.pone.0223995.s004
+,,BORD,,,BORD,,NO_MATCH,No verified correspondence; missing published S1 abbreviation definitions. Not an assertion that no match exists.,https://doi.org/10.1371/journal.pone.0223995.s004
+,,BORT,,,BORT,,NO_MATCH,No verified correspondence; missing published S1 abbreviation definitions. Not an assertion that no match exists.,https://doi.org/10.1371/journal.pone.0223995.s004
+,,BORZ,,,BORZ,,NO_MATCH,No verified correspondence; missing published S1 abbreviation definitions. Not an assertion that no match exists.,https://doi.org/10.1371/journal.pone.0223995.s004
+,,BOST,,,BOST,,NO_MATCH,No verified correspondence; missing published S1 abbreviation definitions. Not an assertion that no match exists.,https://doi.org/10.1371/journal.pone.0223995.s004
+,,BOUV,,,BOUV,,NO_MATCH,No verified correspondence; missing published S1 abbreviation definitions. Not an assertion that no match exists.,https://doi.org/10.1371/journal.pone.0223995.s004
+,,BOX,,,BOX,,NO_MATCH,No verified correspondence; missing published S1 abbreviation definitions. Not an assertion that no match exists.,https://doi.org/10.1371/journal.pone.0223995.s004
+,,BOYK,,,BOYK,,NO_MATCH,No verified correspondence; missing published S1 abbreviation definitions. Not an assertion that no match exists.,https://doi.org/10.1371/journal.pone.0223995.s004
+,,BPIC,,,BPIC,,NO_MATCH,No verified correspondence; missing published S1 abbreviation definitions. Not an assertion that no match exists.,https://doi.org/10.1371/journal.pone.0223995.s004
+,,BRAC,,,BRAC,,NO_MATCH,No verified correspondence; missing published S1 abbreviation definitions. Not an assertion that no match exists.,https://doi.org/10.1371/journal.pone.0223995.s004
+,,BRIA,,,BRIA,,NO_MATCH,No verified correspondence; missing published S1 abbreviation definitions. Not an assertion that no match exists.,https://doi.org/10.1371/journal.pone.0223995.s004
+,,BRIT,,,BRIT,,NO_MATCH,No verified correspondence; missing published S1 abbreviation definitions. Not an assertion that no match exists.,https://doi.org/10.1371/journal.pone.0223995.s004
+,,BRTR,,,BRTR,,NO_MATCH,No verified correspondence; missing published S1 abbreviation definitions. Not an assertion that no match exists.,https://doi.org/10.1371/journal.pone.0223995.s004
+,,BRUS,,,BRUS,,NO_MATCH,No verified correspondence; missing published S1 abbreviation definitions. Not an assertion that no match exists.,https://doi.org/10.1371/journal.pone.0223995.s004
+,,BULD,,,BULD,,NO_MATCH,No verified correspondence; missing published S1 abbreviation definitions. Not an assertion that no match exists.,https://doi.org/10.1371/journal.pone.0223995.s004
+,,BULM,,UK,BULM (UK),,NO_MATCH,No verified correspondence; missing published S1 abbreviation definitions. Not an assertion that no match exists.,https://doi.org/10.1371/journal.pone.0223995.s004
+,,BULM,,US,BULM (US),,NO_MATCH,No verified correspondence; missing published S1 abbreviation definitions. Not an assertion that no match exists.,https://doi.org/10.1371/journal.pone.0223995.s004
+,,BULM,,,BULM combined,combined,NO_MATCH,No verified correspondence; missing published S1 abbreviation definitions. Not an assertion that no match exists.,https://doi.org/10.1371/journal.pone.0223995.s004
+,,BULT,,,BULT,,NO_MATCH,No verified correspondence; missing published S1 abbreviation definitions. Not an assertion that no match exists.,https://doi.org/10.1371/journal.pone.0223995.s004
+,,CAAN,,,CAAN,,NO_MATCH,No verified correspondence; missing published S1 abbreviation definitions. Not an assertion that no match exists.,https://doi.org/10.1371/journal.pone.0223995.s004
+,,CAIR,,,CAIR,,NO_MATCH,No verified correspondence; missing published S1 abbreviation definitions. Not an assertion that no match exists.,https://doi.org/10.1371/journal.pone.0223995.s004
+,,CANE,,,CANE,,NO_MATCH,No verified correspondence; missing published S1 abbreviation definitions. Not an assertion that no match exists.,https://doi.org/10.1371/journal.pone.0223995.s004
+,,CARD,,,CARD,,NO_MATCH,No verified correspondence; missing published S1 abbreviation definitions. Not an assertion that no match exists.,https://doi.org/10.1371/journal.pone.0223995.s004
+,,CASD,,,CASD,,NO_MATCH,No verified correspondence; missing published S1 abbreviation definitions. Not an assertion that no match exists.,https://doi.org/10.1371/journal.pone.0223995.s004
+,,CAUC,,,CAUC,,NO_MATCH,No verified correspondence; missing published S1 abbreviation definitions. Not an assertion that no match exists.,https://doi.org/10.1371/journal.pone.0223995.s004
+,,CCRT,,,CCRT,,NO_MATCH,No verified correspondence; missing published S1 abbreviation definitions. Not an assertion that no match exists.,https://doi.org/10.1371/journal.pone.0223995.s004
+,,CESK,,,CESK,,NO_MATCH,No verified correspondence; missing published S1 abbreviation definitions. Not an assertion that no match exists.,https://doi.org/10.1371/journal.pone.0223995.s004
+,,CHIH,,,CHIH,,NO_MATCH,No verified correspondence; missing published S1 abbreviation definitions. Not an assertion that no match exists.,https://doi.org/10.1371/journal.pone.0223995.s004
+,,CHIN,,,CHIN,,NO_MATCH,No verified correspondence; missing published S1 abbreviation definitions. Not an assertion that no match exists.,https://doi.org/10.1371/journal.pone.0223995.s004
+,,CHOW,,,CHOW,,NO_MATCH,No verified correspondence; missing published S1 abbreviation definitions. Not an assertion that no match exists.,https://doi.org/10.1371/journal.pone.0223995.s004
+,,CIRN,,,CIRN,,NO_MATCH,No verified correspondence; missing published S1 abbreviation definitions. Not an assertion that no match exists.,https://doi.org/10.1371/journal.pone.0223995.s004
+,,CKCS,,,CKCS,,NO_MATCH,No verified correspondence; missing published S1 abbreviation definitions. Not an assertion that no match exists.,https://doi.org/10.1371/journal.pone.0223995.s004
+,,CLSP,,,CLSP,,NO_MATCH,No verified correspondence; missing published S1 abbreviation definitions. Not an assertion that no match exists.,https://doi.org/10.1371/journal.pone.0223995.s004
+,,COLL,,UK,COLL (UK),,NO_MATCH,No verified correspondence; missing published S1 abbreviation definitions. Not an assertion that no match exists.,https://doi.org/10.1371/journal.pone.0223995.s004
+,,COLL,,US,COLL (US),,NO_MATCH,No verified correspondence; missing published S1 abbreviation definitions. Not an assertion that no match exists.,https://doi.org/10.1371/journal.pone.0223995.s004
+,,COLL,,,COLL combined,combined,NO_MATCH,No verified correspondence; missing published S1 abbreviation definitions. Not an assertion that no match exists.,https://doi.org/10.1371/journal.pone.0223995.s004
+,,COOK,,,COOK,,NO_MATCH,No verified correspondence; missing published S1 abbreviation definitions. Not an assertion that no match exists.,https://doi.org/10.1371/journal.pone.0223995.s004
+,,COTO,,,COTO,,NO_MATCH,No verified correspondence; missing published S1 abbreviation definitions. Not an assertion that no match exists.,https://doi.org/10.1371/journal.pone.0223995.s004
+,,COYO,,Eastern,COYO (Eastern),,NO_MATCH,No verified correspondence; missing published S1 abbreviation definitions. Not an assertion that no match exists.,https://doi.org/10.1371/journal.pone.0223995.s004
+,,COYO,,Western,COYO (Western),,NO_MATCH,No verified correspondence; missing published S1 abbreviation definitions. Not an assertion that no match exists.,https://doi.org/10.1371/journal.pone.0223995.s004
+,,CPBR,,,CPBR,,NO_MATCH,No verified correspondence; missing published S1 abbreviation definitions. Not an assertion that no match exists.,https://doi.org/10.1371/journal.pone.0223995.s004
+,,CRES,,,CRES,,NO_MATCH,No verified correspondence; missing published S1 abbreviation definitions. Not an assertion that no match exists.,https://doi.org/10.1371/journal.pone.0223995.s004
+,,DACH,,Miniature Longhair,DACH (Miniature Longhair),,NO_MATCH,No verified correspondence; missing published S1 abbreviation definitions. Not an assertion that no match exists.,https://doi.org/10.1371/journal.pone.0223995.s004
+,,DACH,,Miniature Shorthair,DACH (Miniature Shorthair),,NO_MATCH,No verified correspondence; missing published S1 abbreviation definitions. Not an assertion that no match exists.,https://doi.org/10.1371/journal.pone.0223995.s004
+,,DACH,,Miniature Wirehair,DACH (Miniature Wirehair),,NO_MATCH,No verified correspondence; missing published S1 abbreviation definitions. Not an assertion that no match exists.,https://doi.org/10.1371/journal.pone.0223995.s004
+,,DACH,,Standard Longhair,DACH (Standard Longhair),,NO_MATCH,No verified correspondence; missing published S1 abbreviation definitions. Not an assertion that no match exists.,https://doi.org/10.1371/journal.pone.0223995.s004
+,,DACH,,Standard Shorthair,DACH (Standard Shorthair),,NO_MATCH,No verified correspondence; missing published S1 abbreviation definitions. Not an assertion that no match exists.,https://doi.org/10.1371/journal.pone.0223995.s004
+,,DACH,,Standard Wirehair,DACH (Standard Wirehair),,NO_MATCH,No verified correspondence; missing published S1 abbreviation definitions. Not an assertion that no match exists.,https://doi.org/10.1371/journal.pone.0223995.s004
+,,DACH,,,DACH combined,combined,NO_MATCH,No verified correspondence; missing published S1 abbreviation definitions. Not an assertion that no match exists.,https://doi.org/10.1371/journal.pone.0223995.s004
+,,DALM,,UK,DALM (UK),,NO_MATCH,No verified correspondence; missing published S1 abbreviation definitions. Not an assertion that no match exists.,https://doi.org/10.1371/journal.pone.0223995.s004
+,,DALM,,US,DALM (US),,NO_MATCH,No verified correspondence; missing published S1 abbreviation definitions. Not an assertion that no match exists.,https://doi.org/10.1371/journal.pone.0223995.s004
+,,DALM,,,DALM combined,combined,NO_MATCH,No verified correspondence; missing published S1 abbreviation definitions. Not an assertion that no match exists.,https://doi.org/10.1371/journal.pone.0223995.s004
+,,DANE,,,DANE,,NO_MATCH,No verified correspondence; missing published S1 abbreviation definitions. Not an assertion that no match exists.,https://doi.org/10.1371/journal.pone.0223995.s004
+,,DDBX,,,DDBX,,NO_MATCH,No verified correspondence; missing published S1 abbreviation definitions. Not an assertion that no match exists.,https://doi.org/10.1371/journal.pone.0223995.s004
+,,DDMT,,,DDMT,,NO_MATCH,No verified correspondence; missing published S1 abbreviation definitions. Not an assertion that no match exists.,https://doi.org/10.1371/journal.pone.0223995.s004
+,,DEER,,,DEER,,NO_MATCH,No verified correspondence; missing published S1 abbreviation definitions. Not an assertion that no match exists.,https://doi.org/10.1371/journal.pone.0223995.s004
+,,DING,,,DING,,NO_MATCH,No verified correspondence; missing published S1 abbreviation definitions. Not an assertion that no match exists.,https://doi.org/10.1371/journal.pone.0223995.s004
+,,DOBP,,,DOBP,,NO_MATCH,No verified correspondence; missing published S1 abbreviation definitions. Not an assertion that no match exists.,https://doi.org/10.1371/journal.pone.0223995.s004
+,,DOGO,,,DOGO,,NO_MATCH,No verified correspondence; missing published S1 abbreviation definitions. Not an assertion that no match exists.,https://doi.org/10.1371/journal.pone.0223995.s004
+,,ECKR,,Field,ECKR (Field),,NO_MATCH,No verified correspondence; missing published S1 abbreviation definitions. Not an assertion that no match exists.,https://doi.org/10.1371/journal.pone.0223995.s004
+,,ECKR,,Show,ECKR (Show),,NO_MATCH,No verified correspondence; missing published S1 abbreviation definitions. Not an assertion that no match exists.,https://doi.org/10.1371/journal.pone.0223995.s004
+,,ECKR,,,ECKR combined,combined,NO_MATCH,No verified correspondence; missing published S1 abbreviation definitions. Not an assertion that no match exists.,https://doi.org/10.1371/journal.pone.0223995.s004
+,,ESET,,,ESET,,NO_MATCH,No verified correspondence; missing published S1 abbreviation definitions. Not an assertion that no match exists.,https://doi.org/10.1371/journal.pone.0223995.s004
+,,ESSP,,UK Field,ESSP (UK Field),,NO_MATCH,No verified correspondence; missing published S1 abbreviation definitions. Not an assertion that no match exists.,https://doi.org/10.1371/journal.pone.0223995.s004
+,,ESSP,,UK Show,ESSP (UK Show),,NO_MATCH,No verified correspondence; missing published S1 abbreviation definitions. Not an assertion that no match exists.,https://doi.org/10.1371/journal.pone.0223995.s004
+,,ESSP,,US Show,ESSP (US Show),,NO_MATCH,No verified correspondence; missing published S1 abbreviation definitions. Not an assertion that no match exists.,https://doi.org/10.1371/journal.pone.0223995.s004
+,,ESSP,,,ESSP combined,combined,NO_MATCH,No verified correspondence; missing published S1 abbreviation definitions. Not an assertion that no match exists.,https://doi.org/10.1371/journal.pone.0223995.s004
+,,EURA,,,EURA,,NO_MATCH,No verified correspondence; missing published S1 abbreviation definitions. Not an assertion that no match exists.,https://doi.org/10.1371/journal.pone.0223995.s004
+,,FBUL,,,FBUL,,NO_MATCH,No verified correspondence; missing published S1 abbreviation definitions. Not an assertion that no match exists.,https://doi.org/10.1371/journal.pone.0223995.s004
+,,FCR,,,FCR,,NO_MATCH,No verified correspondence; missing published S1 abbreviation definitions. Not an assertion that no match exists.,https://doi.org/10.1371/journal.pone.0223995.s004
+,,FIEL,,,FIEL,,NO_MATCH,No verified correspondence; missing published S1 abbreviation definitions. Not an assertion that no match exists.,https://doi.org/10.1371/journal.pone.0223995.s004
+,,FLAP,,,FLAP,,NO_MATCH,No verified correspondence; missing published S1 abbreviation definitions. Not an assertion that no match exists.,https://doi.org/10.1371/journal.pone.0223995.s004
+,,FOXH,,,FOXH,,NO_MATCH,No verified correspondence; missing published S1 abbreviation definitions. Not an assertion that no match exists.,https://doi.org/10.1371/journal.pone.0223995.s004
+,,GALG,,,GALG,,NO_MATCH,No verified correspondence; missing published S1 abbreviation definitions. Not an assertion that no match exists.,https://doi.org/10.1371/journal.pone.0223995.s004
+,,GLEN,,,GLEN,,NO_MATCH,No verified correspondence; missing published S1 abbreviation definitions. Not an assertion that no match exists.,https://doi.org/10.1371/journal.pone.0223995.s004
+,,GOLD,,UK,GOLD (UK),,NO_MATCH,No verified correspondence; missing published S1 abbreviation definitions. Not an assertion that no match exists.,https://doi.org/10.1371/journal.pone.0223995.s004
+,,GOLD,,US,GOLD (US),,NO_MATCH,No verified correspondence; missing published S1 abbreviation definitions. Not an assertion that no match exists.,https://doi.org/10.1371/journal.pone.0223995.s004
+,,GOLD,,,GOLD combined,combined,NO_MATCH,No verified correspondence; missing published S1 abbreviation definitions. Not an assertion that no match exists.,https://doi.org/10.1371/journal.pone.0223995.s004
+,,GORD,,,GORD,,NO_MATCH,No verified correspondence; missing published S1 abbreviation definitions. Not an assertion that no match exists.,https://doi.org/10.1371/journal.pone.0223995.s004
+,,GPIN,,,GPIN,,NO_MATCH,No verified correspondence; missing published S1 abbreviation definitions. Not an assertion that no match exists.,https://doi.org/10.1371/journal.pone.0223995.s004
+,,GPYR,,,GPYR,,NO_MATCH,No verified correspondence; missing published S1 abbreviation definitions. Not an assertion that no match exists.,https://doi.org/10.1371/journal.pone.0223995.s004
+,,GREY,,Racing,GREY (Racing),,NO_MATCH,No verified correspondence; missing published S1 abbreviation definitions. Not an assertion that no match exists.,https://doi.org/10.1371/journal.pone.0223995.s004
+,,GREY,,Show,GREY (Show),,NO_MATCH,No verified correspondence; missing published S1 abbreviation definitions. Not an assertion that no match exists.,https://doi.org/10.1371/journal.pone.0223995.s004
+,,GREY,,,GREY combined,combined,NO_MATCH,No verified correspondence; missing published S1 abbreviation definitions. Not an assertion that no match exists.,https://doi.org/10.1371/journal.pone.0223995.s004
+,,GSD,,,GSD,,NO_MATCH,No verified correspondence; missing published S1 abbreviation definitions. Not an assertion that no match exists.,https://doi.org/10.1371/journal.pone.0223995.s004
+,,GSHP,,UK,GSHP (UK),,NO_MATCH,No verified correspondence; missing published S1 abbreviation definitions. Not an assertion that no match exists.,https://doi.org/10.1371/journal.pone.0223995.s004
+,,GSHP,,US,GSHP (US),,NO_MATCH,No verified correspondence; missing published S1 abbreviation definitions. Not an assertion that no match exists.,https://doi.org/10.1371/journal.pone.0223995.s004
+,,GSHP,,,GSHP combined,combined,NO_MATCH,No verified correspondence; missing published S1 abbreviation definitions. Not an assertion that no match exists.,https://doi.org/10.1371/journal.pone.0223995.s004
+,,GSNZ,,,GSNZ,,NO_MATCH,No verified correspondence; missing published S1 abbreviation definitions. Not an assertion that no match exists.,https://doi.org/10.1371/journal.pone.0223995.s004
+,,GSPZ,,UK,GSPZ (UK),,NO_MATCH,No verified correspondence; missing published S1 abbreviation definitions. Not an assertion that no match exists.,https://doi.org/10.1371/journal.pone.0223995.s004
+,,GSPZ,,US,GSPZ (US),,NO_MATCH,No verified correspondence; missing published S1 abbreviation definitions. Not an assertion that no match exists.,https://doi.org/10.1371/journal.pone.0223995.s004
+,,GSPZ,,,GSPZ combined,combined,NO_MATCH,No verified correspondence; missing published S1 abbreviation definitions. Not an assertion that no match exists.,https://doi.org/10.1371/journal.pone.0223995.s004
+,,GWHP,,,GWHP,,NO_MATCH,No verified correspondence; missing published S1 abbreviation definitions. Not an assertion that no match exists.,https://doi.org/10.1371/journal.pone.0223995.s004
+,,HARR,,,HARR,,NO_MATCH,No verified correspondence; missing published S1 abbreviation definitions. Not an assertion that no match exists.,https://doi.org/10.1371/journal.pone.0223995.s004
+,,HAVA,,,HAVA,,NO_MATCH,No verified correspondence; missing published S1 abbreviation definitions. Not an assertion that no match exists.,https://doi.org/10.1371/journal.pone.0223995.s004
+,,HUSK,,,HUSK,,NO_MATCH,No verified correspondence; missing published S1 abbreviation definitions. Not an assertion that no match exists.,https://doi.org/10.1371/journal.pone.0223995.s004
+,,IBIZ,,,IBIZ,,NO_MATCH,No verified correspondence; missing published S1 abbreviation definitions. Not an assertion that no match exists.,https://doi.org/10.1371/journal.pone.0223995.s004
+,,ICES,,,ICES,,NO_MATCH,No verified correspondence; missing published S1 abbreviation definitions. Not an assertion that no match exists.,https://doi.org/10.1371/journal.pone.0223995.s004
+,,INCA,,,INCA,,NO_MATCH,No verified correspondence; missing published S1 abbreviation definitions. Not an assertion that no match exists.,https://doi.org/10.1371/journal.pone.0223995.s004
+,,IRIT,,,IRIT,,NO_MATCH,No verified correspondence; missing published S1 abbreviation definitions. Not an assertion that no match exists.,https://doi.org/10.1371/journal.pone.0223995.s004
+,,ISET,,UK,ISET (UK),,NO_MATCH,No verified correspondence; missing published S1 abbreviation definitions. Not an assertion that no match exists.,https://doi.org/10.1371/journal.pone.0223995.s004
+,,ISET,,US,ISET (US),,NO_MATCH,No verified correspondence; missing published S1 abbreviation definitions. Not an assertion that no match exists.,https://doi.org/10.1371/journal.pone.0223995.s004
+,,ISET,,,ISET combined,combined,NO_MATCH,No verified correspondence; missing published S1 abbreviation definitions. Not an assertion that no match exists.,https://doi.org/10.1371/journal.pone.0223995.s004
+,,ITGY,,,ITGY,,NO_MATCH,No verified correspondence; missing published S1 abbreviation definitions. Not an assertion that no match exists.,https://doi.org/10.1371/journal.pone.0223995.s004
+,,IWOF,,,IWOF,,NO_MATCH,No verified correspondence; missing published S1 abbreviation definitions. Not an assertion that no match exists.,https://doi.org/10.1371/journal.pone.0223995.s004
+,,IWSP,,,IWSP,,NO_MATCH,No verified correspondence; missing published S1 abbreviation definitions. Not an assertion that no match exists.,https://doi.org/10.1371/journal.pone.0223995.s004
+,,JIND,,,JIND,,NO_MATCH,No verified correspondence; missing published S1 abbreviation definitions. Not an assertion that no match exists.,https://doi.org/10.1371/journal.pone.0223995.s004
+,,JSPZ,,,JSPZ,,NO_MATCH,No verified correspondence; missing published S1 abbreviation definitions. Not an assertion that no match exists.,https://doi.org/10.1371/journal.pone.0223995.s004
+,,KEES,,UK,KEES (UK),,NO_MATCH,No verified correspondence; missing published S1 abbreviation definitions. Not an assertion that no match exists.,https://doi.org/10.1371/journal.pone.0223995.s004
+,,KEES,,US,KEES (US),,NO_MATCH,No verified correspondence; missing published S1 abbreviation definitions. Not an assertion that no match exists.,https://doi.org/10.1371/journal.pone.0223995.s004
+,,KEES,,,KEES combined,combined,NO_MATCH,No verified correspondence; missing published S1 abbreviation definitions. Not an assertion that no match exists.,https://doi.org/10.1371/journal.pone.0223995.s004
+,,KELP,,,KELP,,NO_MATCH,No verified correspondence; missing published S1 abbreviation definitions. Not an assertion that no match exists.,https://doi.org/10.1371/journal.pone.0223995.s004
+,,KERY,,,KERY,,NO_MATCH,No verified correspondence; missing published S1 abbreviation definitions. Not an assertion that no match exists.,https://doi.org/10.1371/journal.pone.0223995.s004
+,,KKLG,,,KKLG,,NO_MATCH,No verified correspondence; missing published S1 abbreviation definitions. Not an assertion that no match exists.,https://doi.org/10.1371/journal.pone.0223995.s004
+,,KOMO,,,KOMO,,NO_MATCH,No verified correspondence; missing published S1 abbreviation definitions. Not an assertion that no match exists.,https://doi.org/10.1371/journal.pone.0223995.s004
+,,KOOL,,,KOOL,,NO_MATCH,No verified correspondence; missing published S1 abbreviation definitions. Not an assertion that no match exists.,https://doi.org/10.1371/journal.pone.0223995.s004
+,,KUVZ,,,KUVZ,,NO_MATCH,No verified correspondence; missing published S1 abbreviation definitions. Not an assertion that no match exists.,https://doi.org/10.1371/journal.pone.0223995.s004
+,,LAB,,UK Show,LAB (UK Show),,NO_MATCH,No verified correspondence; missing published S1 abbreviation definitions. Not an assertion that no match exists.,https://doi.org/10.1371/journal.pone.0223995.s004
+,,LAB,,US Field,LAB (US Field),,NO_MATCH,No verified correspondence; missing published S1 abbreviation definitions. Not an assertion that no match exists.,https://doi.org/10.1371/journal.pone.0223995.s004
+,,LAB,,US Show,LAB (US Show),,NO_MATCH,No verified correspondence; missing published S1 abbreviation definitions. Not an assertion that no match exists.,https://doi.org/10.1371/journal.pone.0223995.s004
+,,LAB,,,LAB combined,combined,NO_MATCH,No verified correspondence; missing published S1 abbreviation definitions. Not an assertion that no match exists.,https://doi.org/10.1371/journal.pone.0223995.s004
+,,LAGO,,,LAGO,,NO_MATCH,No verified correspondence; missing published S1 abbreviation definitions. Not an assertion that no match exists.,https://doi.org/10.1371/journal.pone.0223995.s004
+,,LAKE,,,LAKE,,NO_MATCH,No verified correspondence; missing published S1 abbreviation definitions. Not an assertion that no match exists.,https://doi.org/10.1371/journal.pone.0223995.s004
+,,LANC,,,LANC,,NO_MATCH,No verified correspondence; missing published S1 abbreviation definitions. Not an assertion that no match exists.,https://doi.org/10.1371/journal.pone.0223995.s004
+,,LEOP,,,LEOP,,NO_MATCH,No verified correspondence; missing published S1 abbreviation definitions. Not an assertion that no match exists.,https://doi.org/10.1371/journal.pone.0223995.s004
+,,LHAS,,UK,LHAS (UK),,NO_MATCH,No verified correspondence; missing published S1 abbreviation definitions. Not an assertion that no match exists.,https://doi.org/10.1371/journal.pone.0223995.s004
+,,LHAS,,US,LHAS (US),,NO_MATCH,No verified correspondence; missing published S1 abbreviation definitions. Not an assertion that no match exists.,https://doi.org/10.1371/journal.pone.0223995.s004
+,,LHAS,,,LHAS combined,combined,NO_MATCH,No verified correspondence; missing published S1 abbreviation definitions. Not an assertion that no match exists.,https://doi.org/10.1371/journal.pone.0223995.s004
+,,LMUN,,,LMUN,,NO_MATCH,No verified correspondence; missing published S1 abbreviation definitions. Not an assertion that no match exists.,https://doi.org/10.1371/journal.pone.0223995.s004
+,,LOWC,,,LOWC,,NO_MATCH,No verified correspondence; missing published S1 abbreviation definitions. Not an assertion that no match exists.,https://doi.org/10.1371/journal.pone.0223995.s004
+,,MALT,,UK,MALT (UK),,NO_MATCH,No verified correspondence; missing published S1 abbreviation definitions. Not an assertion that no match exists.,https://doi.org/10.1371/journal.pone.0223995.s004
+,,MALT,,US,MALT (US),,NO_MATCH,No verified correspondence; missing published S1 abbreviation definitions. Not an assertion that no match exists.,https://doi.org/10.1371/journal.pone.0223995.s004
+,,MALT,,,MALT combined,combined,NO_MATCH,No verified correspondence; missing published S1 abbreviation definitions. Not an assertion that no match exists.,https://doi.org/10.1371/journal.pone.0223995.s004
+,,MANT,,UK,MANT (UK),,NO_MATCH,No verified correspondence; missing published S1 abbreviation definitions. Not an assertion that no match exists.,https://doi.org/10.1371/journal.pone.0223995.s004
+,,MANT,,US,MANT (US),,NO_MATCH,No verified correspondence; missing published S1 abbreviation definitions. Not an assertion that no match exists.,https://doi.org/10.1371/journal.pone.0223995.s004
+,,MANT,,,MANT combined,combined,NO_MATCH,No verified correspondence; missing published S1 abbreviation definitions. Not an assertion that no match exists.,https://doi.org/10.1371/journal.pone.0223995.s004
+,,MARM,,,MARM,,NO_MATCH,No verified correspondence; missing published S1 abbreviation definitions. Not an assertion that no match exists.,https://doi.org/10.1371/journal.pone.0223995.s004
+,,MAST,,,MAST,,NO_MATCH,No verified correspondence; missing published S1 abbreviation definitions. Not an assertion that no match exists.,https://doi.org/10.1371/journal.pone.0223995.s004
+,,MBLT,,,MBLT,,NO_MATCH,No verified correspondence; missing published S1 abbreviation definitions. Not an assertion that no match exists.,https://doi.org/10.1371/journal.pone.0223995.s004
+,,MCNB,,,MCNB,,NO_MATCH,No verified correspondence; missing published S1 abbreviation definitions. Not an assertion that no match exists.,https://doi.org/10.1371/journal.pone.0223995.s004
+,,MEPOO,,,MEPOO,,NO_MATCH,No verified correspondence; missing published S1 abbreviation definitions. Not an assertion that no match exists.,https://doi.org/10.1371/journal.pone.0223995.s004
+,,MGAG,,,MGAG,,NO_MATCH,No verified correspondence; missing published S1 abbreviation definitions. Not an assertion that no match exists.,https://doi.org/10.1371/journal.pone.0223995.s004
+,,MIKI,,,MIKI,,NO_MATCH,No verified correspondence; missing published S1 abbreviation definitions. Not an assertion that no match exists.,https://doi.org/10.1371/journal.pone.0223995.s004
+,,MPIN,,,MPIN,,NO_MATCH,No verified correspondence; missing published S1 abbreviation definitions. Not an assertion that no match exists.,https://doi.org/10.1371/journal.pone.0223995.s004
+,,MPOO,,,MPOO,,NO_MATCH,No verified correspondence; missing published S1 abbreviation definitions. Not an assertion that no match exists.,https://doi.org/10.1371/journal.pone.0223995.s004
+,,MSNZ,,,MSNZ,,NO_MATCH,No verified correspondence; missing published S1 abbreviation definitions. Not an assertion that no match exists.,https://doi.org/10.1371/journal.pone.0223995.s004
+,,MUDI,,,MUDI,,NO_MATCH,No verified correspondence; missing published S1 abbreviation definitions. Not an assertion that no match exists.,https://doi.org/10.1371/journal.pone.0223995.s004
+,,MePOO,,,MePOO,,NO_MATCH,No verified correspondence; missing published S1 abbreviation definitions. Not an assertion that no match exists.,https://doi.org/10.1371/journal.pone.0223995.s004
+,,NBUH,,,NBUH,,NO_MATCH,No verified correspondence; missing published S1 abbreviation definitions. Not an assertion that no match exists.,https://doi.org/10.1371/journal.pone.0223995.s004
+,,NEAP,,,NEAP,,NO_MATCH,No verified correspondence; missing published S1 abbreviation definitions. Not an assertion that no match exists.,https://doi.org/10.1371/journal.pone.0223995.s004
+,,NELK,,,NELK,,NO_MATCH,No verified correspondence; missing published S1 abbreviation definitions. Not an assertion that no match exists.,https://doi.org/10.1371/journal.pone.0223995.s004
+,,NEWF,,,NEWF,,NO_MATCH,No verified correspondence; missing published S1 abbreviation definitions. Not an assertion that no match exists.,https://doi.org/10.1371/journal.pone.0223995.s004
+,,NLUN,,,NLUN,,NO_MATCH,No verified correspondence; missing published S1 abbreviation definitions. Not an assertion that no match exists.,https://doi.org/10.1371/journal.pone.0223995.s004
+,,NORF,,,NORF,,NO_MATCH,No verified correspondence; missing published S1 abbreviation definitions. Not an assertion that no match exists.,https://doi.org/10.1371/journal.pone.0223995.s004
+,,NOWT,,,NOWT,,NO_MATCH,No verified correspondence; missing published S1 abbreviation definitions. Not an assertion that no match exists.,https://doi.org/10.1371/journal.pone.0223995.s004
+,,NSDT,,,NSDT,,NO_MATCH,No verified correspondence; missing published S1 abbreviation definitions. Not an assertion that no match exists.,https://doi.org/10.1371/journal.pone.0223995.s004
+,,OES,,,OES,,NO_MATCH,No verified correspondence; missing published S1 abbreviation definitions. Not an assertion that no match exists.,https://doi.org/10.1371/journal.pone.0223995.s004
+,,OTTR,,,OTTR,,NO_MATCH,No verified correspondence; missing published S1 abbreviation definitions. Not an assertion that no match exists.,https://doi.org/10.1371/journal.pone.0223995.s004
+,,PAP,,,PAP,,NO_MATCH,No verified correspondence; missing published S1 abbreviation definitions. Not an assertion that no match exists.,https://doi.org/10.1371/journal.pone.0223995.s004
+,,PBGV,,,PBGV,,NO_MATCH,No verified correspondence; missing published S1 abbreviation definitions. Not an assertion that no match exists.,https://doi.org/10.1371/journal.pone.0223995.s004
+,,PDCN,,,PDCN,,NO_MATCH,No verified correspondence; missing published S1 abbreviation definitions. Not an assertion that no match exists.,https://doi.org/10.1371/journal.pone.0223995.s004
+,,PEKE,,,PEKE,,NO_MATCH,No verified correspondence; missing published S1 abbreviation definitions. Not an assertion that no match exists.,https://doi.org/10.1371/journal.pone.0223995.s004
+,,PEMB,,UK,PEMB (UK),,NO_MATCH,No verified correspondence; missing published S1 abbreviation definitions. Not an assertion that no match exists.,https://doi.org/10.1371/journal.pone.0223995.s004
+,,PEMB,,US,PEMB (US),,NO_MATCH,No verified correspondence; missing published S1 abbreviation definitions. Not an assertion that no match exists.,https://doi.org/10.1371/journal.pone.0223995.s004
+,,PEMB,,,PEMB combined,combined,NO_MATCH,No verified correspondence; missing published S1 abbreviation definitions. Not an assertion that no match exists.,https://doi.org/10.1371/journal.pone.0223995.s004
+,,PHAR,,,PHAR,,NO_MATCH,No verified correspondence; missing published S1 abbreviation definitions. Not an assertion that no match exists.,https://doi.org/10.1371/journal.pone.0223995.s004
+,,PLOT,,,PLOT,,NO_MATCH,No verified correspondence; missing published S1 abbreviation definitions. Not an assertion that no match exists.,https://doi.org/10.1371/journal.pone.0223995.s004
+,,PNTR,,,PNTR,,NO_MATCH,No verified correspondence; missing published S1 abbreviation definitions. Not an assertion that no match exists.,https://doi.org/10.1371/journal.pone.0223995.s004
+,,POLG,,,POLG,,NO_MATCH,No verified correspondence; missing published S1 abbreviation definitions. Not an assertion that no match exists.,https://doi.org/10.1371/journal.pone.0223995.s004
+,,POM,,UK,POM (UK),,NO_MATCH,No verified correspondence; missing published S1 abbreviation definitions. Not an assertion that no match exists.,https://doi.org/10.1371/journal.pone.0223995.s004
+,,POM,,US,POM (US),,NO_MATCH,No verified correspondence; missing published S1 abbreviation definitions. Not an assertion that no match exists.,https://doi.org/10.1371/journal.pone.0223995.s004
+,,POM,,,POM combined,combined,NO_MATCH,No verified correspondence; missing published S1 abbreviation definitions. Not an assertion that no match exists.,https://doi.org/10.1371/journal.pone.0223995.s004
+,,PONS,,,PONS,,NO_MATCH,No verified correspondence; missing published S1 abbreviation definitions. Not an assertion that no match exists.,https://doi.org/10.1371/journal.pone.0223995.s004
+,,PRES,,,PRES,,NO_MATCH,No verified correspondence; missing published S1 abbreviation definitions. Not an assertion that no match exists.,https://doi.org/10.1371/journal.pone.0223995.s004
+,,PRUS,,,PRUS,,NO_MATCH,No verified correspondence; missing published S1 abbreviation definitions. Not an assertion that no match exists.,https://doi.org/10.1371/journal.pone.0223995.s004
+,,PTWD,,,PTWD,,NO_MATCH,No verified correspondence; missing published S1 abbreviation definitions. Not an assertion that no match exists.,https://doi.org/10.1371/journal.pone.0223995.s004
+,,PUG,,,PUG,,NO_MATCH,No verified correspondence; missing published S1 abbreviation definitions. Not an assertion that no match exists.,https://doi.org/10.1371/journal.pone.0223995.s004
+,,PULI,,,PULI,,NO_MATCH,No verified correspondence; missing published S1 abbreviation definitions. Not an assertion that no match exists.,https://doi.org/10.1371/journal.pone.0223995.s004
+,,PUMI,,,PUMI,,NO_MATCH,No verified correspondence; missing published S1 abbreviation definitions. Not an assertion that no match exists.,https://doi.org/10.1371/journal.pone.0223995.s004
+,,PYRS,,,PYRS,,NO_MATCH,No verified correspondence; missing published S1 abbreviation definitions. Not an assertion that no match exists.,https://doi.org/10.1371/journal.pone.0223995.s004
+,,Poodle,,,Poodle combined,combined,NO_MATCH,No verified correspondence; missing published S1 abbreviation definitions. Not an assertion that no match exists.,https://doi.org/10.1371/journal.pone.0223995.s004
+,,Poodle Combined,,,Poodle Combined,,NO_MATCH,No verified correspondence; missing published S1 abbreviation definitions. Not an assertion that no match exists.,https://doi.org/10.1371/journal.pone.0223995.s004
+,,REDB,,,REDB,,NO_MATCH,No verified correspondence; missing published S1 abbreviation definitions. Not an assertion that no match exists.,https://doi.org/10.1371/journal.pone.0223995.s004
+,,RHOD,,,RHOD,,NO_MATCH,No verified correspondence; missing published S1 abbreviation definitions. Not an assertion that no match exists.,https://doi.org/10.1371/journal.pone.0223995.s004
+,,ROTT,,,ROTT,,NO_MATCH,No verified correspondence; missing published S1 abbreviation definitions. Not an assertion that no match exists.,https://doi.org/10.1371/journal.pone.0223995.s004
+,,RUSS,,,RUSS,,NO_MATCH,No verified correspondence; missing published S1 abbreviation definitions. Not an assertion that no match exists.,https://doi.org/10.1371/journal.pone.0223995.s004
+,,RWST,,,RWST,,NO_MATCH,No verified correspondence; missing published S1 abbreviation definitions. Not an assertion that no match exists.,https://doi.org/10.1371/journal.pone.0223995.s004
+,,SALU,,,SALU,,NO_MATCH,No verified correspondence; missing published S1 abbreviation definitions. Not an assertion that no match exists.,https://doi.org/10.1371/journal.pone.0223995.s004
+,,SAMO,,,SAMO,,NO_MATCH,No verified correspondence; missing published S1 abbreviation definitions. Not an assertion that no match exists.,https://doi.org/10.1371/journal.pone.0223995.s004
+,,SCOT,,,SCOT,,NO_MATCH,No verified correspondence; missing published S1 abbreviation definitions. Not an assertion that no match exists.,https://doi.org/10.1371/journal.pone.0223995.s004
+,,SCWT,,UK,SCWT (UK),,NO_MATCH,No verified correspondence; missing published S1 abbreviation definitions. Not an assertion that no match exists.,https://doi.org/10.1371/journal.pone.0223995.s004
+,,SCWT,,US,SCWT (US),,NO_MATCH,No verified correspondence; missing published S1 abbreviation definitions. Not an assertion that no match exists.,https://doi.org/10.1371/journal.pone.0223995.s004
+,,SCWT,,,SCWT combined,combined,NO_MATCH,No verified correspondence; missing published S1 abbreviation definitions. Not an assertion that no match exists.,https://doi.org/10.1371/journal.pone.0223995.s004
+,,SEAL,,,SEAL,,NO_MATCH,No verified correspondence; missing published S1 abbreviation definitions. Not an assertion that no match exists.,https://doi.org/10.1371/journal.pone.0223995.s004
+,,SFOX,,,SFOX,,NO_MATCH,No verified correspondence; missing published S1 abbreviation definitions. Not an assertion that no match exists.,https://doi.org/10.1371/journal.pone.0223995.s004
+,,SHAR,,,SHAR,,NO_MATCH,No verified correspondence; missing published S1 abbreviation definitions. Not an assertion that no match exists.,https://doi.org/10.1371/journal.pone.0223995.s004
+,,SHIB,,,SHIB,,NO_MATCH,No verified correspondence; missing published S1 abbreviation definitions. Not an assertion that no match exists.,https://doi.org/10.1371/journal.pone.0223995.s004
+,,SHIH,,,SHIH,,NO_MATCH,No verified correspondence; missing published S1 abbreviation definitions. Not an assertion that no match exists.,https://doi.org/10.1371/journal.pone.0223995.s004
+,,SILK,,,SILK,,NO_MATCH,No verified correspondence; missing published S1 abbreviation definitions. Not an assertion that no match exists.,https://doi.org/10.1371/journal.pone.0223995.s004
+,,SKIP,,UK,SKIP (UK),,NO_MATCH,No verified correspondence; missing published S1 abbreviation definitions. Not an assertion that no match exists.,https://doi.org/10.1371/journal.pone.0223995.s004
+,,SKIP,,US,SKIP (US),,NO_MATCH,No verified correspondence; missing published S1 abbreviation definitions. Not an assertion that no match exists.,https://doi.org/10.1371/journal.pone.0223995.s004
+,,SKIP,,,SKIP combined,combined,NO_MATCH,No verified correspondence; missing published S1 abbreviation definitions. Not an assertion that no match exists.,https://doi.org/10.1371/journal.pone.0223995.s004
+,,SKYE,,,SKYE,,NO_MATCH,No verified correspondence; missing published S1 abbreviation definitions. Not an assertion that no match exists.,https://doi.org/10.1371/journal.pone.0223995.s004
+,,SLOU,,,SLOU,,NO_MATCH,No verified correspondence; missing published S1 abbreviation definitions. Not an assertion that no match exists.,https://doi.org/10.1371/journal.pone.0223995.s004
+,,SMUN,,,SMUN,,NO_MATCH,No verified correspondence; missing published S1 abbreviation definitions. Not an assertion that no match exists.,https://doi.org/10.1371/journal.pone.0223995.s004
+,,SPIN,,,SPIN,,NO_MATCH,No verified correspondence; missing published S1 abbreviation definitions. Not an assertion that no match exists.,https://doi.org/10.1371/journal.pone.0223995.s004
+,,SPOO,,,SPOO,,NO_MATCH,No verified correspondence; missing published S1 abbreviation definitions. Not an assertion that no match exists.,https://doi.org/10.1371/journal.pone.0223995.s004
+,,SPWD,,,SPWD,,NO_MATCH,No verified correspondence; missing published S1 abbreviation definitions. Not an assertion that no match exists.,https://doi.org/10.1371/journal.pone.0223995.s004
+,,SSHP,,UK,SSHP (UK),,NO_MATCH,No verified correspondence; missing published S1 abbreviation definitions. Not an assertion that no match exists.,https://doi.org/10.1371/journal.pone.0223995.s004
+,,SSHP,,US,SSHP (US),,NO_MATCH,No verified correspondence; missing published S1 abbreviation definitions. Not an assertion that no match exists.,https://doi.org/10.1371/journal.pone.0223995.s004
+,,SSHP,,,SSHP combined,combined,NO_MATCH,No verified correspondence; missing published S1 abbreviation definitions. Not an assertion that no match exists.,https://doi.org/10.1371/journal.pone.0223995.s004
+,,SSNZ,,,SSNZ,,NO_MATCH,No verified correspondence; missing published S1 abbreviation definitions. Not an assertion that no match exists.,https://doi.org/10.1371/journal.pone.0223995.s004
+,,STAF,,,STAF,,NO_MATCH,No verified correspondence; missing published S1 abbreviation definitions. Not an assertion that no match exists.,https://doi.org/10.1371/journal.pone.0223995.s004
+,,SUSX,,,SUSX,,NO_MATCH,No verified correspondence; missing published S1 abbreviation definitions. Not an assertion that no match exists.,https://doi.org/10.1371/journal.pone.0223995.s004
+,,SVAL,,,SVAL,,NO_MATCH,No verified correspondence; missing published S1 abbreviation definitions. Not an assertion that no match exists.,https://doi.org/10.1371/journal.pone.0223995.s004
+,,TAIG,,,TAIG,,NO_MATCH,No verified correspondence; missing published S1 abbreviation definitions. Not an assertion that no match exists.,https://doi.org/10.1371/journal.pone.0223995.s004
+,,TENT,,,TENT,,NO_MATCH,No verified correspondence; missing published S1 abbreviation definitions. Not an assertion that no match exists.,https://doi.org/10.1371/journal.pone.0223995.s004
+,,TERV,,,TERV,,NO_MATCH,No verified correspondence; missing published S1 abbreviation definitions. Not an assertion that no match exists.,https://doi.org/10.1371/journal.pone.0223995.s004
+,,TIBM,,China,TIBM (China),,NO_MATCH,No verified correspondence; missing published S1 abbreviation definitions. Not an assertion that no match exists.,https://doi.org/10.1371/journal.pone.0223995.s004
+,,TIBM,,US,TIBM (US),,NO_MATCH,No verified correspondence; missing published S1 abbreviation definitions. Not an assertion that no match exists.,https://doi.org/10.1371/journal.pone.0223995.s004
+,,TIBM,,,TIBM combined,combined,NO_MATCH,No verified correspondence; missing published S1 abbreviation definitions. Not an assertion that no match exists.,https://doi.org/10.1371/journal.pone.0223995.s004
+,,TIBS,,,TIBS,,NO_MATCH,No verified correspondence; missing published S1 abbreviation definitions. Not an assertion that no match exists.,https://doi.org/10.1371/journal.pone.0223995.s004
+,,TIBT,,,TIBT,,NO_MATCH,No verified correspondence; missing published S1 abbreviation definitions. Not an assertion that no match exists.,https://doi.org/10.1371/journal.pone.0223995.s004
+,,TMNT,,,TMNT,,NO_MATCH,No verified correspondence; missing published S1 abbreviation definitions. Not an assertion that no match exists.,https://doi.org/10.1371/journal.pone.0223995.s004
+,,TPOO,,,TPOO,,NO_MATCH,No verified correspondence; missing published S1 abbreviation definitions. Not an assertion that no match exists.,https://doi.org/10.1371/journal.pone.0223995.s004
+,,TREE,,,TREE,,NO_MATCH,No verified correspondence; missing published S1 abbreviation definitions. Not an assertion that no match exists.,https://doi.org/10.1371/journal.pone.0223995.s004
+,,VIZS,,UK,VIZS (UK),,NO_MATCH,No verified correspondence; missing published S1 abbreviation definitions. Not an assertion that no match exists.,https://doi.org/10.1371/journal.pone.0223995.s004
+,,VIZS,,US,VIZS (US),,NO_MATCH,No verified correspondence; missing published S1 abbreviation definitions. Not an assertion that no match exists.,https://doi.org/10.1371/journal.pone.0223995.s004
+,,VIZS,,,VIZS combined,combined,NO_MATCH,No verified correspondence; missing published S1 abbreviation definitions. Not an assertion that no match exists.,https://doi.org/10.1371/journal.pone.0223995.s004
+,,VPIN,,,VPIN,,NO_MATCH,No verified correspondence; missing published S1 abbreviation definitions. Not an assertion that no match exists.,https://doi.org/10.1371/journal.pone.0223995.s004
+,,WEIM,,UK,WEIM (UK),,NO_MATCH,No verified correspondence; missing published S1 abbreviation definitions. Not an assertion that no match exists.,https://doi.org/10.1371/journal.pone.0223995.s004
+,,WEIM,,US,WEIM (US),,NO_MATCH,No verified correspondence; missing published S1 abbreviation definitions. Not an assertion that no match exists.,https://doi.org/10.1371/journal.pone.0223995.s004
+,,WEIM,,,WEIM combined,combined,NO_MATCH,No verified correspondence; missing published S1 abbreviation definitions. Not an assertion that no match exists.,https://doi.org/10.1371/journal.pone.0223995.s004
+,,WELT,,UK,WELT (UK),,NO_MATCH,No verified correspondence; missing published S1 abbreviation definitions. Not an assertion that no match exists.,https://doi.org/10.1371/journal.pone.0223995.s004
+,,WELT,,US,WELT (US),,NO_MATCH,No verified correspondence; missing published S1 abbreviation definitions. Not an assertion that no match exists.,https://doi.org/10.1371/journal.pone.0223995.s004
+,,WELT,,,WELT combined,combined,NO_MATCH,No verified correspondence; missing published S1 abbreviation definitions. Not an assertion that no match exists.,https://doi.org/10.1371/journal.pone.0223995.s004
+,,WFOX,,,WFOX,,NO_MATCH,No verified correspondence; missing published S1 abbreviation definitions. Not an assertion that no match exists.,https://doi.org/10.1371/journal.pone.0223995.s004
+,,WHIP,,Racing,WHIP (Racing),,NO_MATCH,No verified correspondence; missing published S1 abbreviation definitions. Not an assertion that no match exists.,https://doi.org/10.1371/journal.pone.0223995.s004
+,,WHIP,,UK Show,WHIP (UK Show),,NO_MATCH,No verified correspondence; missing published S1 abbreviation definitions. Not an assertion that no match exists.,https://doi.org/10.1371/journal.pone.0223995.s004
+,,WHIP,,US Show,WHIP (US Show),,NO_MATCH,No verified correspondence; missing published S1 abbreviation definitions. Not an assertion that no match exists.,https://doi.org/10.1371/journal.pone.0223995.s004
+,,WHIP,,,WHIP combined,combined,NO_MATCH,No verified correspondence; missing published S1 abbreviation definitions. Not an assertion that no match exists.,https://doi.org/10.1371/journal.pone.0223995.s004
+,,WHPG,,,WHPG,,NO_MATCH,No verified correspondence; missing published S1 abbreviation definitions. Not an assertion that no match exists.,https://doi.org/10.1371/journal.pone.0223995.s004
+,,WHWT,,,WHWT,,NO_MATCH,No verified correspondence; missing published S1 abbreviation definitions. Not an assertion that no match exists.,https://doi.org/10.1371/journal.pone.0223995.s004
+,,WOLF,,,WOLF,,NO_MATCH,No verified correspondence; missing published S1 abbreviation definitions. Not an assertion that no match exists.,https://doi.org/10.1371/journal.pone.0223995.s004
+,,WSSP,,,WSSP,,NO_MATCH,No verified correspondence; missing published S1 abbreviation definitions. Not an assertion that no match exists.,https://doi.org/10.1371/journal.pone.0223995.s004
+,,WVIZ,,,WVIZ,,NO_MATCH,No verified correspondence; missing published S1 abbreviation definitions. Not an assertion that no match exists.,https://doi.org/10.1371/journal.pone.0223995.s004
+,,XOLO,,,XOLO,,NO_MATCH,No verified correspondence; missing published S1 abbreviation definitions. Not an assertion that no match exists.,https://doi.org/10.1371/journal.pone.0223995.s004
+,,YORK,,UK,YORK (UK),,NO_MATCH,No verified correspondence; missing published S1 abbreviation definitions. Not an assertion that no match exists.,https://doi.org/10.1371/journal.pone.0223995.s004
+,,YORK,,US,YORK (US),,NO_MATCH,No verified correspondence; missing published S1 abbreviation definitions. Not an assertion that no match exists.,https://doi.org/10.1371/journal.pone.0223995.s004
+,,YORK,,,YORK combined,combined,NO_MATCH,No verified correspondence; missing published S1 abbreviation definitions. Not an assertion that no match exists.,https://doi.org/10.1371/journal.pone.0223995.s004
