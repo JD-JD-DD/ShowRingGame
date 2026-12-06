@@ -13,6 +13,12 @@ enum Sex {
   F
 }
 
+enum BreedColorActivationState {
+  PENDING
+  INITIALIZING
+  ACTIVE
+}
+
 enum AnnualChampionshipPointSchedulePublicationStatus {
   DRAFT
   PUBLISHED
@@ -759,6 +765,8 @@ model Breed {
   coatProfile String?
   groomingDifficulty Int?
   breedSize String?
+  colorActivationState BreedColorActivationState @default(PENDING)
+  colorDatasetRevision String?
 
   createdAt DateTime @default(now())
   updatedAt DateTime @updatedAt
@@ -1166,6 +1174,9 @@ model Dog {
   traitTopline      Decimal @db.Decimal(8, 6)
   genotype          String?
   geneticsVersion   String?
+  colorGenotype        String?
+  colorPhenotype       Json?
+  colorDatasetRevision String?
 
   // Current mutable dog state
   ringObedience Int   @default(0)

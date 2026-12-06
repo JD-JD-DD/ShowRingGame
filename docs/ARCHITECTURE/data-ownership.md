@@ -129,6 +129,7 @@ Supplies durable breed identity and profile/configuration records referenced by 
 
 - **Stored authoritative:** `Breed.code2`, name, group, active/release state; persisted judging-profile and background snapshot identity/version fields.
 - **Grooming reference:** nullable `Breed.coatProfile`, `Breed.groomingDifficulty`, and `Breed.breedSize` are the persistence authority for current breed-level grooming reference values. Coat Profile is intended for later player presentation; Difficulty and Breed Size are internal. The owner-operated grooming profile importer validates the catalog and reference CSV before transactionally updating supplied breeds. These fields are not per-dog Coat Condition or historical snapshots.
+- **Color activation:** `Breed.colorActivationState` is independent of `isActive` and `releaseVersion`. `PENDING` has no pinned Color dataset revision; `INITIALIZING` and `ACTIVE` require a nonempty `Breed.colorDatasetRevision`. Reference-data readiness alone does not activate a breed. Coordination, completeness and retry semantics remain in the later activation stages.
 - **Snapshot:** a `ShowResult` references a specific breed judging profile/rules version, preserving event context separately from current `Breed` fields.
 - **Mutable reference state:** current name/group/activity/release/profile records where writers permit changes.
 
@@ -181,6 +182,7 @@ Represents each dog’s durable identity, parentage, ownership, lifecycle, hidde
 ### Canonical persisted fields
 
 - **Stored authoritative:** `id`, unique `regNumber`, breed/owner/breeder IDs, sire/dam/litter IDs, sex, birth/death epochs, lifecycle/visibility/origin/foundation state, hidden Decimal traits, genotype/version, and current dog condition fields.
+- **Color snapshot:** `Dog.colorGenotype`, `Dog.colorPhenotype`, and `Dog.colorDatasetRevision` are either all SQL NULL (uninitialized) or all populated; JSON null is not an initialized phenotype. The existing independent payloads carry their own genotype and phenotype versions. The revision identifies the reference dataset used for phenotype expression; historical reference revisions must be retained. Color genotype and phenotype payloads are not player-visible at this stage and do not replace conformation or health genetics. Application-level biological and cross-field validation remains necessary when a later stage writes Color.
 - **History-sensitive:** registration number, parentage, breeder identity, birth/origin, persisted traits/genotype version, show and title relations.
 - **Mutable current state:** owner/kennel run, lifecycle/visibility/market state, names where mutation paths allow, breeding-active flag, condition/fatigue, and derived-summary cache candidates such as visible title/producers fields.
 
