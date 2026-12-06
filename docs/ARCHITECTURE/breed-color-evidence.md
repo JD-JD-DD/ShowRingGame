@@ -42,6 +42,8 @@ The announcements must also explain that players may discover unexpected Colors 
 
 Explain that initial breed-specific Color distributions are provisional, evidence-informed estimates. Encourage players to contribute breed knowledge and report unexpected outcomes; evidence-supported calibration corrections may be incorporated into the planned reset. Acknowledge potential disappointment without diminishing the value of existing dogs or their accomplishments. Despite possible unexpected assignments, players are gaining a new inherited trait system that creates additional opportunities for breeding, selection, and pedigree research.
 
+The announcements must explain incremental breed availability and that pending breeds remain fully playable under existing rules. Invite breed-specific research and calibration feedback, and explain that Alpha findings may inform calibration of subsequent breed additions.
+
 ## Founder frequency authoring
 
 `breed_color_founder_frequencies.csv` is a separate authoring dataset. Every row has `dataset_revision`, `genotype_version`, `breed_code2`, `locus`, `allele`, `frequency`, `classification`, `evidence_ids`, `population_context`, and `calibration_rationale` headers. All values except `evidence_ids` and `population_context` are required. The stable combination of revision, genotype version, breed, locus, and allele identifies an assignment. Alleles are case-sensitive and come from the Color allele authority.
@@ -83,8 +85,22 @@ The eleven pilot profiles are authored under revision `pilot-11-v1` for syntheti
 
 ### Stage 9F.4: pilot acceptance and Stage 10 readiness
 
-The eleven pilot profiles (LR, GR, WV, DP, GW, AS, BC, GD, DL, PS, and QK) are accepted as provisional simulation calibration. Stage 9 is complete and ready for Stage 10 breed dataset expansion: 314 released breed profiles are required, eleven pilots are complete, and 303 remain. The archived Dreger research has verified correspondence for 183 released breeds; correspondence is research coverage, not a completed or initialization-ready Color profile.
+The eleven pilot profiles (LR, GR, WV, DP, GW, AS, BC, GD, DL, PS, and QK) are accepted as provisional simulation calibration. Stage 9 is complete and Stage 10 research and calibration continue. At pilot closeout, 183 released breeds had verified Dreger correspondence; subsequent review increased this to 187. Correspondence is research coverage, not a completed or initialization-ready Color profile. Full-catalog coverage of all 314 released breeds is a long-term goal, not a Release 1B prerequisite.
 
 The [synthetic population analysis](../RESEARCH/canine-genetics/dreger-2019/pilot-synthetic-analysis.md) validated eleven profiles using 110,000 founder candidates and 33,000 offspring candidates across three successive generations. No mechanical or reference-data defects were identified; deterministic reproducibility, twelve Color regressions, and web TypeScript validation passed. Independent locus sampling remains the initial calibration approach. No further pilot frequency refinement is required before Stage 10.
 
 Retain the report's calibration concerns for subsequent Alpha feedback and evidence-supported refinement, including Great Dane viability-aware and correlation review, Cocker parti-color, German Wirehaired Pointer spotting and roaning, and Doberman mask and saddle proportions. Existing v1 limitations remain: Dalmatian spotting development, progressive greying, precise mantle markings, advanced merle variants, and breed-population correlations. Mechanical correctness remains distinct from Alpha realism calibration; acceptance does not resolve these limitations or authorize historical changes.
+
+## Incremental Color release and activation
+
+Release 1B initially targets the 187 breeds with verified Dreger research correspondence. Every included breed must pass reference-data readiness and applicable release validation; correspondence alone is insufficient. The remaining 127 released breeds form a subsequent research and activation backlog. Full-catalog Color coverage is not required for the initial release, and current Stage 10B calibration continues.
+
+- **Stage 11 — Persistence:** Support explicitly uninitialized Color genotype and phenotype fields. Null means Color has not been initialized, not an unknown genetic allele.
+- **Stage 12 — Foundation initialization:** Initialize Color for activated breeds. Pending breeds retain existing foundation generation without Color assignment.
+- **Stage 13 — Offspring inheritance:** Activate Color inheritance for initialized breeding populations; pending populations retain existing breeding behavior. Prevent partially initialized pedigrees from introducing inconsistent inherited state.
+- **Stage 14 — Existing population initialization:** Provide a reusable process for individual breeds and explicit breed batches, including deceased ancestors. Preserve parent-before-offspring traversal, deterministic inheritance, existing assigned genotypes, safe retry, and resumability. Before implementation of breed activation, assess pedigree dependencies and concurrent breeding, foundation creation, and whelping. Do not expose a partially initialized population as fully activated.
+- **Stage 15 — Presentation:** Display assigned Color for initialized dogs and a clear Color pending status for breeds awaiting initialization. Later activation must not require breed-specific UI changes. Color genetic testing must not be available to dogs without initialized Color genetics.
+- **Stage 16 — Compliance:** Apply Color compliance only where the required phenotype and breed compliance authority are available. Pending Color must not itself create a fault, DQ, or eligibility restriction.
+- **Stage 17 — Release communication:** Explain incremental availability, existing gameplay for pending breeds, and the role of breed-specific research and Alpha calibration feedback, alongside all existing requirements above.
+
+The same initialization and activation workflow must support both remaining existing breeds and future newly released breeds. Subsequent calibration changes preserve existing initialized genotypes and history. Detailed activation architecture, transaction boundaries, and operational procedures remain within their assigned implementation stages; existing lifecycle, breeding, viability, and historical preservation policies remain in force.

@@ -2,6 +2,8 @@
 """Join existing reviewed crosswalks and S2; never generate simulation parameters."""
 import csv
 import argparse
+import json
+from decimal import Decimal, InvalidOperation
 from collections import defaultdict
 from pathlib import Path
 
@@ -25,6 +27,38 @@ QUESTIONS = {
 
 def read(name):
     with (DERIVED / name).open(encoding="utf-8-sig", newline="") as f: return list(csv.DictReader(f))
+
+def prepared_batch(released_names, coverage, worksheet):
+    """Validate the optional offline batch before recording research progress."""
+    path = DERIVED / "calibration_batch_10b_1.json"
+    if not path.exists(): return set()
+    batch = json.loads(path.read_text(encoding="utf-8"))
+    with (REPO / "apps/web/prisma/data/breed_color_founder_frequencies.csv").open(encoding="utf-8-sig", newline="") as f: canonical_pilot = [r for r in csv.DictReader(f) if r["breed_code2"] == "LR" and r["dataset_revision"] == "pilot-11-v1"]
+    allele_sets = {locus: {r["allele"] for r in canonical_pilot if r["locus"] == locus} for locus in LOCI}
+    with (REPO / "apps/web/prisma/data/breed_color_spotting_expression.csv").open(encoding="utf-8-sig", newline="") as f: states = {r["genetic_state"] for r in csv.DictReader(f) if r["breed_code2"] == "LR" and r["dataset_revision"] == "pilot-11-v1"}
+    if any(not v for v in allele_sets.values()) or len(states) != 10: raise ValueError("Canonical pilot allele or spotting records are incomplete; run the existing readiness validator.")
+    profiles = batch["profiles"]
+    codes = [r["breed_code2"] for r in profiles]
+    if len(set(codes)) != len(codes) or any(c in PILOTS or c not in released_names or not coverage[c]["verified_research_populations"] for c in codes): raise ValueError("Batch must contain unique verified nonpilot released breeds.")
+    for profile in profiles:
+        code = profile["breed_code2"]
+        if profile["breed_name"] != released_names[code] or profile["research_population"] != coverage[code]["verified_research_populations"] or set(profile["loci"]) != set(LOCI): raise ValueError(f"Invalid batch identity or loci: {code}")
+        for locus, allowed in allele_sets.items():
+            item = profile["loci"][locus]
+            if set(item["frequencies"]) != set(allowed) or item["classification"] not in ("MEASURED", "INFERRED", "ESTIMATED", "ASSUMED") or not item["rationale"]: raise ValueError(f"Invalid batch allele or rationale: {code} {locus}")
+            try: values = [Decimal(str(v)) for v in item["frequencies"].values()]
+            except InvalidOperation as e: raise ValueError(f"Invalid frequency: {code} {locus}") from e
+            if any(not v.is_finite() or v < 0 or v > 1 for v in values) or sum(values) != 1: raise ValueError(f"Invalid batch frequency sum: {code} {locus}")
+            observed = [r for r in worksheet if r["breed_code2"] == code and r["canonical_locus"] == locus and r["evidence_status"] == "PUBLISHED_OBSERVATION" and r["population_role"] in ("COMBINED_PREFERRED", "SINGLE_POPULATION")]
+            expected_refs = {r["source_reference"] for r in observed}
+            expected_samples = {(r["research_population"], r["published_sample_size"]) for r in observed}
+            if set(item["s2_source_rows"]) != expected_refs or {(r["population"], r["n"]) for r in item["s2_population_sample_sizes"]} != expected_samples: raise ValueError(f"Batch research provenance differs from worksheet: {code} {locus}")
+            supplemental = {r["source_reference"] for r in worksheet if r["breed_code2"] == code and r["canonical_locus"] == locus and r["evidence_status"] == "PUBLISHED_OBSERVATION" and r["identity_classification"] != "AMBIGUOUS"}
+            if not set(item.get("supplemental_source_rows", [])) <= supplemental: raise ValueError(f"Batch supplemental reference not verified: {code} {locus}")
+        spot = profile["spotting_expression"]
+        if set(spot["states"]) != states or not set(spot["states"].values()) <= {"NONE", "MINIMAL", "IRISH", "PIEBALD", "EXTREME_WHITE"} or spot["classification"] not in ("DOCUMENTED", "INFERRED", "ASSUMED") or not spot["rationale"]: raise ValueError(f"Invalid batch spotting context: {code}")
+        if not profile["breed_specific_evidence"]["source"].startswith("https://") or not profile["terminology_considerations"]: raise ValueError(f"Missing batch evidence or terminology: {code}")
+    return set(codes)
 
 def main():
     parser = argparse.ArgumentParser(description="Assemble research-only S2 evidence for released breeds.")
@@ -94,11 +128,12 @@ def main():
         writer = csv.DictWriter(f, fieldnames=fields, lineterminator="\n"); writer.writeheader(); writer.writerows(output)
     if args.all:
         progress = []
+        prepared = prepared_batch(released_names, coverage, output)
         for code in selected_codes:
             cov = coverage[code]
             selected_rows = [r for r in output if r["breed_code2"] == code and r["evidence_status"] == "PUBLISHED_OBSERVATION" and r["identity_classification"] != "AMBIGUOUS"]
             present = {r["canonical_locus"] for r in selected_rows}
-            progress.append(dict(breed_code2=code, breed_name=names[code], pilot_profile="COMPLETED" if code in PILOTS else "NOT_PILOT", verified_dreger_correspondence="YES" if cov["verified_research_populations"] else "NO", correspondence_status=cov["overall_research_coverage"], unresolved_correspondence=cov["outstanding_identity_questions"], verified_populations=cov["verified_research_populations"], candidate_populations=cov["candidate_research_populations"], loci_with_verified_s2=" | ".join(locus for locus in LOCI if locus in present), loci_without_verified_s2=" | ".join(locus for locus in LOCI if locus not in present), additional_evidence_required="YES; S2 is partial and mapping or population calibration requires review", calibration_status="PILOT_ACCEPTED_PROVISIONAL" if code in PILOTS else "NOT_STARTED"))
+            progress.append(dict(breed_code2=code, breed_name=names[code], pilot_profile="COMPLETED" if code in PILOTS else "NOT_PILOT", verified_dreger_correspondence="YES" if cov["verified_research_populations"] else "NO", correspondence_status=cov["overall_research_coverage"], unresolved_correspondence=cov["outstanding_identity_questions"], verified_populations=cov["verified_research_populations"], candidate_populations=cov["candidate_research_populations"], loci_with_verified_s2=" | ".join(locus for locus in LOCI if locus in present), loci_without_verified_s2=" | ".join(locus for locus in LOCI if locus not in present), additional_evidence_required="YES; S2 is partial and mapping or population calibration requires review", calibration_status="PILOT_ACCEPTED_PROVISIONAL" if code in PILOTS else "BATCH_10B_1_PREPARED_PROVISIONAL" if code in prepared else "NOT_STARTED"))
         with (DERIVED / "catalog_research_progress.csv").open("w", encoding="utf-8", newline="") as f:
             writer = csv.DictWriter(f, fieldnames=list(progress[0]), lineterminator="\n"); writer.writeheader(); writer.writerows(progress)
     print(f"Breeds={len(selected_codes)}; loci per breed={len(LOCI)}; rows={len(output)}; missing or unverified rows={sum(r['evidence_status'] != 'PUBLISHED_OBSERVATION' for r in output)}; output={output_name}")
