@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { COLOR_GENOTYPE_V1, COLOR_GENOTYPE_V1_LOCI, serializeColorGenotype, type ColorGenotypeV1, type ColorLocusV1 } from "../engines/colorGenotype.engine";
-import { resolveBaseCoatPattern, resolveBaseColorPhenotype, resolveEumelaninPigment } from "../engines/colorExpression.engine";
+import { resolveBaseCoatPattern, resolveBaseColorPhenotype, resolveColorPhenotypeWithIntensity, resolveEumelaninPigment } from "../engines/colorExpression.engine";
 
 const pairs: Record<ColorLocusV1, readonly [string, string]> = {
   A: ["DY", "a"], B: ["B", "b"], D: ["D", "d"], E: ["E", "e"], K: ["KB", "ky"],
@@ -94,4 +94,29 @@ for (const pigment of pigmentCases) for (const pattern of patternCases) {
 }
 assert.deepEqual(resolveBaseColorPhenotype(heterozygous), { eumelaninPigment: "BLACK", pattern: "AGOUTI", maskApplicable: true, brindleApplicable: true });
 assert.throws(() => resolveBaseColorPhenotype(replace(genotype, "I", ["invalid", "IL"])), /Unsupported allele/);
-console.log("Color base phenotype expression checks passed.");
+
+const intensityCases = [
+  { alleles: ["IL", "IL"], value: "VERY_LOW" },
+  { alleles: ["IM", "IL"], value: "LOW" },
+  { alleles: ["IH", "IL"], value: "MEDIUM" },
+  { alleles: ["IH", "IM"], value: "HIGH" },
+  { alleles: ["IH", "IH"], value: "VERY_HIGH" },
+] as const;
+for (const pattern of patternCases) for (const intensity of intensityCases) {
+  let current = replace(replace(replace(genotype, "E", pattern.e), "K", pattern.k), "A", pattern.a);
+  current = replace(current, "I", intensity.alleles);
+  const before = serializeColorGenotype(current);
+  const expected = { ...resolveBaseColorPhenotype(current), phaeomelaninIntensity: pattern.pattern === "SOLID_EUMELANIN" ? null : intensity.value };
+  assert.deepEqual(resolveColorPhenotypeWithIntensity(current), expected);
+  assert.deepEqual(resolveColorPhenotypeWithIntensity(current), resolveColorPhenotypeWithIntensity(current));
+  assert.equal(serializeColorGenotype(current), before);
+}
+const mediumHeterozygous = replace(heterozygous, "I", ["IH", "IL"]);
+const mediumHomozygous = replace(heterozygous, "I", ["IM", "IM"]);
+const beforeHeterozygous = serializeColorGenotype(mediumHeterozygous);
+assert.deepEqual(resolveColorPhenotypeWithIntensity(mediumHeterozygous), resolveColorPhenotypeWithIntensity(mediumHomozygous));
+assert.notEqual(beforeHeterozygous, serializeColorGenotype(mediumHomozygous));
+assert.equal(serializeColorGenotype(mediumHeterozygous), beforeHeterozygous);
+assert.throws(() => resolveColorPhenotypeWithIntensity(replace(genotype, "I", ["invalid", "IL"])), /Unsupported allele/);
+assert.throws(() => resolveColorPhenotypeWithIntensity(replace(genotype, "B", ["invalid", "b"])), /Unsupported allele/);
+console.log("Color base phenotype and intensity expression checks passed.");

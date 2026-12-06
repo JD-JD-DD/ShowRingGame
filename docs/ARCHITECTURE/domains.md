@@ -266,6 +266,8 @@ The same module separately resolves E/K/A base pattern, mask applicability, and 
 
 Its base Color phenotype composes those existing pigment and pattern results as a foundation for later modifiers. It retains underlying eumelanin even when coat pattern masks it and contains no raw genotype or allele identifiers.
 
+The intensity-extended phenotype composes that base with the I-locus level for phaeomelanin regions; solid eumelanin has null intensity. It does not modify eumelanin pigment, masks, or brindle stripes and is not final visible Color.
+
 ### Boundary notes
 
 Genetics is independently represented in shared rules and dedicated services. Player-visible categories are assembled through `dogVisibleCategories.service.ts` and presentation helpers; Stage 2 therefore does not assign visible phenotype presentation to Genetics.

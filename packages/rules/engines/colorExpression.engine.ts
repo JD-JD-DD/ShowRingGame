@@ -5,6 +5,21 @@ export type EumelaninPigment = "BLACK" | "BROWN" | "DILUTED_BLACK" | "DILUTED_BR
 export type BaseCoatPattern = "RECESSIVE_RED" | "SOLID_EUMELANIN" | "DOMINANT_YELLOW" | "SHADED_YELLOW" | "AGOUTI" | "BLACK_SADDLE" | "BLACK_BACK";
 export type BaseCoatPatternResult = { pattern: BaseCoatPattern; maskApplicable: boolean; brindleApplicable: boolean };
 export type BaseColorPhenotype = BaseCoatPatternResult & { eumelaninPigment: EumelaninPigment };
+export type PhaeomelaninIntensity = "VERY_LOW" | "LOW" | "MEDIUM" | "HIGH" | "VERY_HIGH";
+export type ColorPhenotypeWithIntensity = BaseColorPhenotype & { phaeomelaninIntensity: PhaeomelaninIntensity | null };
+
+/** Intensity applies to phaeomelanin regions, not eumelanin, masks, or brindle stripes. */
+export function resolveColorPhenotypeWithIntensity(genotype: ColorGenotypeV1): ColorPhenotypeWithIntensity {
+  const base = resolveBaseColorPhenotype(genotype);
+  if (base.pattern === "SOLID_EUMELANIN") return { ...base, phaeomelaninIntensity: null };
+  const intensity = genotype.loci.find((entry) => entry.locus === "I")!;
+  const state = resolveColorLocusV1(genotype.version, "I", intensity.alleles);
+  if (typeof state !== "object") throw new Error("Unexpected I locus resolution.");
+  const labels: Record<typeof COLOR_ALLELES_V1.I.levels[number], PhaeomelaninIntensity> = {
+    "Very low": "VERY_LOW", Low: "LOW", Medium: "MEDIUM", High: "HIGH", "Very high": "VERY_HIGH",
+  };
+  return { ...base, phaeomelaninIntensity: labels[state.level] };
+}
 
 /** Composes underlying pigment and pattern potential without exposing genotype. */
 export function resolveBaseColorPhenotype(genotype: ColorGenotypeV1): BaseColorPhenotype {
