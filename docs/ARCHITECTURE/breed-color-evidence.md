@@ -21,7 +21,22 @@ ShowRing simulates genetic inheritance and established breed populations rather 
 
 Founder frequencies should reflect realistic population prevalence using documented evidence and transparent simulation assumptions. Parent club positions on Color acceptance inform standard compliance, not genetic availability. Naturally occurring nonstandard Colors remain eligible for inheritance and registration under existing game rules. Show-standard disqualifications remain separate from genetic availability and breeding eligibility; all other existing eligibility rules continue to apply. ShowRing neither endorses nor condemns particular Color breeding programs.
 
+## Population seeding philosophy
+
+Provisional founder calibration represents realistic breed populations rather than idealized show populations. Consider breed history, effective breeding population, geography, selection priorities, and working and show subpopulations. Research sample size affects confidence, not necessarily actual genetic diversity. Preserve documented hidden variation and permit naturally occurring nonstandard Colors; nondetection does not establish absence. Unsupported allele availability may receive a provisional zero sampling frequency, which is not a claim of biological absence. Use transparent functional approximations where biology exceeds the current simulation model.
+
+Do not introduce breed-age coefficients, population multipliers, or diversity bonuses. Subsequent generations evolve through inheritance and player selection without automatic population correction. Calibration revisions must not rewrite existing inherited genetic information. Initial assignments remain provisional, subject to synthetic testing, Alpha feedback, and the planned population reset.
+
 **Release communication requirement — Stage 17: Release validation and player feedback:** The Release 1B Color announcements on Discord and in the in-game Community must explicitly communicate ShowRing's neutral position on disputed Color origins, breed purity, genetic availability, and breed-standard acceptance, consistent with this policy.
+
+The same announcements must explain the intentional transition policy protecting existing dogs and breeding programs while introducing realistic genetic consequences for future generations:
+
+- Existing living dogs assigned genotypes that would ordinarily prevent survival will remain alive, and their assigned genotypes will be preserved without alteration or replacement.
+- These dogs retain their ability to reproduce under otherwise applicable breeding rules; their offspring inherit alleles normally, including alleles associated with nonviability.
+- Genetic viability and mortality rules apply prospectively to offspring conceived under the activated reproductive mechanics. New foundation dogs must satisfy applicable genetic viability requirements.
+- Existing dogs, litters, pedigrees, titles, and historical results will not be retroactively altered.
+
+The announcements must not imply that every nonstandard Color or double-merle genotype is lethal. Precise reproductive timing and viability implementation remain within their assigned development stages.
 
 ## Founder frequency authoring
 
