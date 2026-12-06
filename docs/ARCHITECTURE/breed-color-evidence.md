@@ -2,7 +2,7 @@
 
 For archived external source materials and research boundaries, see the [Dreger et al. (2019) research archive](../RESEARCH/canine-genetics/dreger-2019/README.md).
 
-The repository-owned authoring files in `apps/web/prisma/data` are `breed_color_sources.csv` and `breed_color_allele_evidence.csv`. They are initially header-only; incomplete research coverage is valid. The pure validator in `breedColorEvidence.service.ts` consumes these files and the canonical breed catalog without database access or runtime CSV reads.
+The repository-owned authoring files in `apps/web/prisma/data` are `breed_color_sources.csv` and `breed_color_allele_evidence.csv`. Incomplete research coverage is valid. The pure validator in `breedColorEvidence.service.ts` consumes these files and the canonical breed catalog without database access or runtime CSV reads.
 
 Sources have a stable `source_id`, `title`, `author_or_organization`, optional `publication_date`, retrievable `reference` (URL, DOI, or other reference), and optional `notes`. All headers are required; the ID, title, author/organization, and reference values must be nonempty. Publication dates are recorded as supplied when known.
 
@@ -38,9 +38,13 @@ The same announcements must explain the intentional transition policy protecting
 
 The announcements must not imply that every nonstandard Color or double-merle genotype is lethal. Precise reproductive timing and viability implementation remain within their assigned development stages.
 
+The announcements must also explain that players may discover unexpected Colors in existing dogs, including dogs they have owned, bred, or campaigned extensively, and that some assigned Colors may be nonstandard or disqualifying under applicable breed standards. A disqualifying Color does not itself cause a dog to die or become breeding-ineligible. Existing titles, achievements, pedigrees, and breeding history remain intact, and these dogs retain their genetic contribution to future generations. Existing entry rules and prospective Color compliance consequences apply as approved.
+
+Explain that initial breed-specific Color distributions are provisional, evidence-informed estimates. Encourage players to contribute breed knowledge and report unexpected outcomes; evidence-supported calibration corrections may be incorporated into the planned reset. Acknowledge potential disappointment without diminishing the value of existing dogs or their accomplishments. Despite possible unexpected assignments, players are gaining a new inherited trait system that creates additional opportunities for breeding, selection, and pedigree research.
+
 ## Founder frequency authoring
 
-`breed_color_founder_frequencies.csv` is a separate, initially header-only authoring dataset. Every row has `dataset_revision`, `genotype_version`, `breed_code2`, `locus`, `allele`, `frequency`, `classification`, `evidence_ids`, `population_context`, and `calibration_rationale` headers. All values except `evidence_ids` and `population_context` are required. The stable combination of revision, genotype version, breed, locus, and allele identifies an assignment. Alleles are case-sensitive and come from the Color allele authority.
+`breed_color_founder_frequencies.csv` is a separate authoring dataset. Every row has `dataset_revision`, `genotype_version`, `breed_code2`, `locus`, `allele`, `frequency`, `classification`, `evidence_ids`, `population_context`, and `calibration_rationale` headers. All values except `evidence_ids` and `population_context` are required. The stable combination of revision, genotype version, breed, locus, and allele identifies an assignment. Alleles are case-sensitive and come from the Color allele authority.
 
 Frequencies are decimal probabilities from 0 to 1 with at most six decimal places, stored by the validator as exact integer millionths. Zero means not sampled, not biological impossibility; missing is not zero. No equal-frequency default or automatic normalization is applied.
 
@@ -50,7 +54,7 @@ Authoring validation accepts incomplete profiles. Explicit initialization-readin
 
 ## White spotting expression authoring
 
-`breed_color_spotting_expression.csv` is an initially header-only dataset. Its required headers are `dataset_revision`, `genotype_version`, `phenotype_version`, `breed_code2`, `genetic_state`, `white_spotting`, `evidence_classification`, `source_ids`, `population_context`, and `expression_rationale`. All values except source IDs and population context are required. The revision, versions, breed, and canonical unordered S state uniquely identify a mapping. Supported S states and white spotting values are owned by the existing Color expression engine.
+`breed_color_spotting_expression.csv` is an authoring dataset. Its required headers are `dataset_revision`, `genotype_version`, `phenotype_version`, `breed_code2`, `genetic_state`, `white_spotting`, `evidence_classification`, `source_ids`, `population_context`, and `expression_rationale`. All values except source IDs and population context are required. The revision, versions, breed, and canonical unordered S state uniquely identify a mapping. Supported S states and white spotting values are owned by the existing Color expression engine.
 
 **DOCUMENTED** means supported by documented genotype-to-phenotype observations; **INFERRED** means reasonably inferred from relevant evidence; **ASSUMED** is an explicit simulation assumption where evidence is insufficient. DOCUMENTED and INFERRED require at least one valid source ID. ASSUMED may omit sources, but every record requires a rationale. Separate multiple source IDs with `|`.
 
@@ -58,7 +62,7 @@ Authoring permits incomplete profiles. Before initialization, select a breed, ge
 
 ## Breed Color terminology authoring
 
-`breed_color_terminology.csv` is initially header-only. Its required headers are `dataset_revision`, `phenotype_version`, `breed_code2`, `color_id`, `display_name`, `classification`, `source_ids`, and `naming_rationale`. Every value except `source_ids` is required. The revision, phenotype version, breed, and exact canonical Color identifier uniquely identify a mapping. The identifier is a JSON tuple: quote it as a CSV field and escape embedded quotes by doubling them. Validation delegates identifier canonicality, component validity, and usable names to the existing terminology and identification authorities; the embedded phenotype version must match the declared version.
+`breed_color_terminology.csv` is an authoring dataset. Its required headers are `dataset_revision`, `phenotype_version`, `breed_code2`, `color_id`, `display_name`, `classification`, `source_ids`, and `naming_rationale`. Every value except `source_ids` is required. The revision, phenotype version, breed, and exact canonical Color identifier uniquely identify a mapping. The identifier is a JSON tuple: quote it as a CSV field and escape embedded quotes by doubling them. Validation delegates identifier canonicality, component validity, and usable names to the existing terminology and identification authorities; the embedded phenotype version must match the declared version.
 
 **DOCUMENTED** denotes established breed terminology supported by a source and requires at least one valid source ID. **DESCRIPTIVE** denotes deliberately selected descriptive terminology and may omit sources. Separate multiple source IDs with `|`; every record requires a naming rationale. Several identifiers can share one display name, and different breed or revision contexts can name an identical identifier differently.
 
@@ -75,4 +79,4 @@ node ../../node_modules/tsx/dist/cli.mjs scripts/validateBreedColorReferenceData
 node ../../node_modules/tsx/dist/cli.mjs scripts/validateBreedColorReferenceData.ts readiness <dataset_revision> <genotype_version> <phenotype_version> <breed_code2> [breed_code2 ...]
 ```
 
-The readiness arguments are placeholders to replace with explicit approved values; no profile is currently populated. The equivalent package command is `pnpm run validate:breed-color --` followed by the same arguments. The command reads the catalog and five files once per invocation and does not mutate data or access the database.
+The eleven pilot profiles are authored under revision `pilot-11-v1` for synthetic testing; their research evidence uses separate revisions. The readiness arguments above are placeholders to replace with the explicit revision and version values. The equivalent package command is `pnpm run validate:breed-color --` followed by the same arguments. The command reads the catalog and five files once per invocation and does not mutate data or access the database.

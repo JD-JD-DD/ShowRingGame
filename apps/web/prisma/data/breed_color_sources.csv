@@ -1,1 +1,6 @@
 source_id,title,author_or_organization,publication_date,reference,notes
+dreger-s2,Dreger et al. 2019 S2 allele frequency table,Dreger et al.,2019-10-28,https://doi.org/10.1371/journal.pone.0223995.s004,Original published observations; see archive crosswalk for limitations.
+labrador-dilution,Labrador Retriever DNA testing scheme,Royal Kennel Club,2023,https://www.royalkennelclub.com/about-us/resources/media-centre/2023/january/new-dna-testing-scheme-for-labrador-retrievers/,Testing evidence; not the proposed frequency.
+doberman-colors,Doberman Pinscher breed information,American Kennel Club,,https://www.akc.org/dog-breeds/doberman-pinscher/,Observed colors; not frequency data.
+gwp-colors,German Wirehaired Pointer coats and color,German Wirehaired Pointer Club of America,,https://gwpca.com/wp-content/uploads/2022/03/Coats-and-Color.pdf,Phenotype observations; not allele frequency estimates.
+dalmatian-ush2a,R-locus and Dalmatian spotting,Kawakami et al.,2021,https://pmc.ncbi.nlm.nih.gov/articles/PMC7987146/,The v1 approximation does not represent spot development.

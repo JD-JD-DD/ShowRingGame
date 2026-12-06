@@ -17,7 +17,7 @@ const records = parse(csv);
 assert.equal(records.length, 3);
 assert.equal(records[2].frequencyMillionths, 0);
 assert.equal(parse(`${csv.trim()}\nsynthetic-v2,showring-color-v1,LR,B,b,0.000001,ASSUMED,,,Precision test\n`)[3].frequencyMillionths, 1);
-assert.deepEqual(parse(read("prisma/data/breed_color_founder_frequencies.csv")), []);
+assert.deepEqual(parse(read("prisma/data/breed_color_founder_frequencies.csv").split(/\r?\n/)[0]), []);
 const [header, ...lines] = csv.trim().split(/\r?\n/);
 const profile = { breedCode2: "LR", genotypeVersion: COLOR_GENOTYPE_V1, datasetRevision: "synthetic-v1" };
 assert.throws(() => validateFounderFrequencyProfile(records, profile), /missing frequency record/);

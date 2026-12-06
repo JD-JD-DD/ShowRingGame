@@ -1,1 +1,331 @@
 dataset_revision,genotype_version,breed_code2,locus,allele,frequency,classification,evidence_ids,population_context,calibration_rationale
+pilot-11-v1,showring-color-v1,LR,A,DY,0.005,ESTIMATED,pilot-evidence-lr-a,LAB combined,Evidence-informed provisional distribution; source observation is locus-level and not a measured founder frequency.
+pilot-11-v1,showring-color-v1,LR,A,SY,0.005,ESTIMATED,pilot-evidence-lr-a,LAB combined,Evidence-informed provisional distribution; source observation is locus-level and not a measured founder frequency.
+pilot-11-v1,showring-color-v1,LR,A,AG,0.010,ESTIMATED,pilot-evidence-lr-a,LAB combined,Evidence-informed provisional distribution; source observation is locus-level and not a measured founder frequency.
+pilot-11-v1,showring-color-v1,LR,A,BS,0.300,ESTIMATED,pilot-evidence-lr-a,LAB combined,Evidence-informed provisional distribution; source observation is locus-level and not a measured founder frequency.
+pilot-11-v1,showring-color-v1,LR,A,BB,0.580,ESTIMATED,pilot-evidence-lr-a,LAB combined,Evidence-informed provisional distribution; source observation is locus-level and not a measured founder frequency.
+pilot-11-v1,showring-color-v1,LR,A,a,0.100,ESTIMATED,pilot-evidence-lr-a,LAB combined,Evidence-informed provisional distribution; source observation is locus-level and not a measured founder frequency.
+pilot-11-v1,showring-color-v1,GR,A,DY,0.005,ESTIMATED,pilot-evidence-gr-a,GOLD combined,Evidence-informed provisional distribution; source observation is locus-level and not a measured founder frequency.
+pilot-11-v1,showring-color-v1,GR,A,SY,0.005,ESTIMATED,pilot-evidence-gr-a,GOLD combined,Evidence-informed provisional distribution; source observation is locus-level and not a measured founder frequency.
+pilot-11-v1,showring-color-v1,GR,A,AG,0.010,ESTIMATED,pilot-evidence-gr-a,GOLD combined,Evidence-informed provisional distribution; source observation is locus-level and not a measured founder frequency.
+pilot-11-v1,showring-color-v1,GR,A,BS,0.250,ESTIMATED,pilot-evidence-gr-a,GOLD combined,Evidence-informed provisional distribution; source observation is locus-level and not a measured founder frequency.
+pilot-11-v1,showring-color-v1,GR,A,BB,0.530,ESTIMATED,pilot-evidence-gr-a,GOLD combined,Evidence-informed provisional distribution; source observation is locus-level and not a measured founder frequency.
+pilot-11-v1,showring-color-v1,GR,A,a,0.200,ESTIMATED,pilot-evidence-gr-a,GOLD combined,Evidence-informed provisional distribution; source observation is locus-level and not a measured founder frequency.
+pilot-11-v1,showring-color-v1,WV,A,DY,0.040,ESTIMATED,pilot-evidence-wv-a,WVIZ,Evidence-informed provisional distribution; source observation is locus-level and not a measured founder frequency.
+pilot-11-v1,showring-color-v1,WV,A,SY,0.040,ESTIMATED,pilot-evidence-wv-a,WVIZ,Evidence-informed provisional distribution; source observation is locus-level and not a measured founder frequency.
+pilot-11-v1,showring-color-v1,WV,A,AG,0.010,ESTIMATED,pilot-evidence-wv-a,WVIZ,Evidence-informed provisional distribution; source observation is locus-level and not a measured founder frequency.
+pilot-11-v1,showring-color-v1,WV,A,BS,0.250,ESTIMATED,pilot-evidence-wv-a,WVIZ,Evidence-informed provisional distribution; source observation is locus-level and not a measured founder frequency.
+pilot-11-v1,showring-color-v1,WV,A,BB,0.580,ESTIMATED,pilot-evidence-wv-a,WVIZ,Evidence-informed provisional distribution; source observation is locus-level and not a measured founder frequency.
+pilot-11-v1,showring-color-v1,WV,A,a,0.080,ESTIMATED,pilot-evidence-wv-a,WVIZ,Evidence-informed provisional distribution; source observation is locus-level and not a measured founder frequency.
+pilot-11-v1,showring-color-v1,LR,B,B,0.45,ESTIMATED,pilot-evidence-lr-b,LAB combined,Evidence-informed provisional distribution; source observation is locus-level and not a measured founder frequency.
+pilot-11-v1,showring-color-v1,LR,B,b,0.55,ESTIMATED,pilot-evidence-lr-b,LAB combined,Evidence-informed provisional distribution; source observation is locus-level and not a measured founder frequency.
+pilot-11-v1,showring-color-v1,GR,B,B,0.98,ESTIMATED,pilot-evidence-gr-b,GOLD combined,Evidence-informed provisional distribution; source observation is locus-level and not a measured founder frequency.
+pilot-11-v1,showring-color-v1,GR,B,b,0.02,ESTIMATED,pilot-evidence-gr-b,GOLD combined,Evidence-informed provisional distribution; source observation is locus-level and not a measured founder frequency.
+pilot-11-v1,showring-color-v1,WV,B,B,0,ESTIMATED,pilot-evidence-wv-b,WVIZ,Evidence-informed provisional distribution; source observation is locus-level and not a measured founder frequency.
+pilot-11-v1,showring-color-v1,WV,B,b,1,ESTIMATED,pilot-evidence-wv-b,WVIZ,Evidence-informed provisional distribution; source observation is locus-level and not a measured founder frequency.
+pilot-11-v1,showring-color-v1,LR,D,D,0.99,ESTIMATED,pilot-evidence-lr-d,Labrador Retriever,Evidence-informed provisional distribution; source observation is locus-level and not a measured founder frequency.
+pilot-11-v1,showring-color-v1,LR,D,d,0.01,ESTIMATED,pilot-evidence-lr-d,Labrador Retriever,Evidence-informed provisional distribution; source observation is locus-level and not a measured founder frequency.
+pilot-11-v1,showring-color-v1,GR,D,D,1,ASSUMED,,Pilot simulation calibration,Provisional simulation assumption; zero is not biological absence.
+pilot-11-v1,showring-color-v1,GR,D,d,0,ASSUMED,,Pilot simulation calibration,Provisional simulation assumption; zero is not biological absence.
+pilot-11-v1,showring-color-v1,WV,D,D,1,ASSUMED,,Pilot simulation calibration,Provisional simulation assumption; zero is not biological absence.
+pilot-11-v1,showring-color-v1,WV,D,d,0,ASSUMED,,Pilot simulation calibration,Provisional simulation assumption; zero is not biological absence.
+pilot-11-v1,showring-color-v1,LR,E,Em,0.07,ESTIMATED,pilot-evidence-lr-e,LAB combined,Evidence-informed provisional distribution; source observation is locus-level and not a measured founder frequency.
+pilot-11-v1,showring-color-v1,LR,E,E,0.39,ESTIMATED,pilot-evidence-lr-e,LAB combined,Evidence-informed provisional distribution; source observation is locus-level and not a measured founder frequency.
+pilot-11-v1,showring-color-v1,LR,E,e,0.54,ESTIMATED,pilot-evidence-lr-e,LAB combined,Evidence-informed provisional distribution; source observation is locus-level and not a measured founder frequency.
+pilot-11-v1,showring-color-v1,GR,E,Em,0,ESTIMATED,pilot-evidence-gr-e,GOLD combined,Evidence-informed provisional distribution; source observation is locus-level and not a measured founder frequency.
+pilot-11-v1,showring-color-v1,GR,E,E,0,ESTIMATED,pilot-evidence-gr-e,GOLD combined,Evidence-informed provisional distribution; source observation is locus-level and not a measured founder frequency.
+pilot-11-v1,showring-color-v1,GR,E,e,1,ESTIMATED,pilot-evidence-gr-e,GOLD combined,Evidence-informed provisional distribution; source observation is locus-level and not a measured founder frequency.
+pilot-11-v1,showring-color-v1,WV,E,Em,0,ESTIMATED,pilot-evidence-wv-e,WVIZ,Evidence-informed provisional distribution; source observation is locus-level and not a measured founder frequency.
+pilot-11-v1,showring-color-v1,WV,E,E,0,ESTIMATED,pilot-evidence-wv-e,WVIZ,Evidence-informed provisional distribution; source observation is locus-level and not a measured founder frequency.
+pilot-11-v1,showring-color-v1,WV,E,e,1,ESTIMATED,pilot-evidence-wv-e,WVIZ,Evidence-informed provisional distribution; source observation is locus-level and not a measured founder frequency.
+pilot-11-v1,showring-color-v1,LR,K,KB,0.91,ESTIMATED,pilot-evidence-lr-k,LAB combined,Evidence-informed provisional distribution; source observation is locus-level and not a measured founder frequency.
+pilot-11-v1,showring-color-v1,LR,K,kbr,0.01,ESTIMATED,pilot-evidence-lr-k,LAB combined,Evidence-informed provisional distribution; source observation is locus-level and not a measured founder frequency.
+pilot-11-v1,showring-color-v1,LR,K,ky,0.08,ESTIMATED,pilot-evidence-lr-k,LAB combined,Evidence-informed provisional distribution; source observation is locus-level and not a measured founder frequency.
+pilot-11-v1,showring-color-v1,GR,K,KB,0.76,ESTIMATED,pilot-evidence-gr-k,GOLD combined,Evidence-informed provisional distribution; source observation is locus-level and not a measured founder frequency.
+pilot-11-v1,showring-color-v1,GR,K,kbr,0.01,ESTIMATED,pilot-evidence-gr-k,GOLD combined,Evidence-informed provisional distribution; source observation is locus-level and not a measured founder frequency.
+pilot-11-v1,showring-color-v1,GR,K,ky,0.23,ESTIMATED,pilot-evidence-gr-k,GOLD combined,Evidence-informed provisional distribution; source observation is locus-level and not a measured founder frequency.
+pilot-11-v1,showring-color-v1,WV,K,KB,0.73,ESTIMATED,pilot-evidence-wv-k,WVIZ,Evidence-informed provisional distribution; source observation is locus-level and not a measured founder frequency.
+pilot-11-v1,showring-color-v1,WV,K,kbr,0.01,ESTIMATED,pilot-evidence-wv-k,WVIZ,Evidence-informed provisional distribution; source observation is locus-level and not a measured founder frequency.
+pilot-11-v1,showring-color-v1,WV,K,ky,0.26,ESTIMATED,pilot-evidence-wv-k,WVIZ,Evidence-informed provisional distribution; source observation is locus-level and not a measured founder frequency.
+pilot-11-v1,showring-color-v1,LR,M,M,0,ASSUMED,,Pilot simulation calibration,Provisional simulation assumption; zero is not biological absence.
+pilot-11-v1,showring-color-v1,LR,M,m,1,ASSUMED,,Pilot simulation calibration,Provisional simulation assumption; zero is not biological absence.
+pilot-11-v1,showring-color-v1,GR,M,M,0,ASSUMED,,Pilot simulation calibration,Provisional simulation assumption; zero is not biological absence.
+pilot-11-v1,showring-color-v1,GR,M,m,1,ASSUMED,,Pilot simulation calibration,Provisional simulation assumption; zero is not biological absence.
+pilot-11-v1,showring-color-v1,WV,M,M,0,ASSUMED,,Pilot simulation calibration,Provisional simulation assumption; zero is not biological absence.
+pilot-11-v1,showring-color-v1,WV,M,m,1,ASSUMED,,Pilot simulation calibration,Provisional simulation assumption; zero is not biological absence.
+pilot-11-v1,showring-color-v1,LR,S,S,0.995,ASSUMED,,Pilot simulation calibration,Provisional simulation assumption; zero is not biological absence.
+pilot-11-v1,showring-color-v1,LR,S,si,0,ASSUMED,,Pilot simulation calibration,Provisional simulation assumption; zero is not biological absence.
+pilot-11-v1,showring-color-v1,LR,S,sp,0.005,ASSUMED,,Pilot simulation calibration,Provisional simulation assumption; zero is not biological absence.
+pilot-11-v1,showring-color-v1,LR,S,sw,0,ASSUMED,,Pilot simulation calibration,Provisional simulation assumption; zero is not biological absence.
+pilot-11-v1,showring-color-v1,GR,S,S,0.995,ASSUMED,,Pilot simulation calibration,Provisional simulation assumption; zero is not biological absence.
+pilot-11-v1,showring-color-v1,GR,S,si,0,ASSUMED,,Pilot simulation calibration,Provisional simulation assumption; zero is not biological absence.
+pilot-11-v1,showring-color-v1,GR,S,sp,0.005,ASSUMED,,Pilot simulation calibration,Provisional simulation assumption; zero is not biological absence.
+pilot-11-v1,showring-color-v1,GR,S,sw,0,ASSUMED,,Pilot simulation calibration,Provisional simulation assumption; zero is not biological absence.
+pilot-11-v1,showring-color-v1,WV,S,S,0.975,ASSUMED,,Pilot simulation calibration,Provisional simulation assumption; zero is not biological absence.
+pilot-11-v1,showring-color-v1,WV,S,si,0.005,ASSUMED,,Pilot simulation calibration,Provisional simulation assumption; zero is not biological absence.
+pilot-11-v1,showring-color-v1,WV,S,sp,0.020,ASSUMED,,Pilot simulation calibration,Provisional simulation assumption; zero is not biological absence.
+pilot-11-v1,showring-color-v1,WV,S,sw,0,ASSUMED,,Pilot simulation calibration,Provisional simulation assumption; zero is not biological absence.
+pilot-11-v1,showring-color-v1,LR,I,IH,0.20,ASSUMED,,Pilot simulation calibration,Provisional simulation assumption; zero is not biological absence.
+pilot-11-v1,showring-color-v1,LR,I,IM,0.50,ASSUMED,,Pilot simulation calibration,Provisional simulation assumption; zero is not biological absence.
+pilot-11-v1,showring-color-v1,LR,I,IL,0.30,ASSUMED,,Pilot simulation calibration,Provisional simulation assumption; zero is not biological absence.
+pilot-11-v1,showring-color-v1,GR,I,IH,0.30,ASSUMED,,Pilot simulation calibration,Provisional simulation assumption; zero is not biological absence.
+pilot-11-v1,showring-color-v1,GR,I,IM,0.50,ASSUMED,,Pilot simulation calibration,Provisional simulation assumption; zero is not biological absence.
+pilot-11-v1,showring-color-v1,GR,I,IL,0.20,ASSUMED,,Pilot simulation calibration,Provisional simulation assumption; zero is not biological absence.
+pilot-11-v1,showring-color-v1,WV,I,IH,0.40,ASSUMED,,Pilot simulation calibration,Provisional simulation assumption; zero is not biological absence.
+pilot-11-v1,showring-color-v1,WV,I,IM,0.45,ASSUMED,,Pilot simulation calibration,Provisional simulation assumption; zero is not biological absence.
+pilot-11-v1,showring-color-v1,WV,I,IL,0.15,ASSUMED,,Pilot simulation calibration,Provisional simulation assumption; zero is not biological absence.
+pilot-11-v1,showring-color-v1,LR,T/R,TR,0,ASSUMED,,Pilot simulation calibration,Provisional simulation assumption; zero is not biological absence.
+pilot-11-v1,showring-color-v1,LR,T/R,T,0,ASSUMED,,Pilot simulation calibration,Provisional simulation assumption; zero is not biological absence.
+pilot-11-v1,showring-color-v1,LR,T/R,t,1,ASSUMED,,Pilot simulation calibration,Provisional simulation assumption; zero is not biological absence.
+pilot-11-v1,showring-color-v1,GR,T/R,TR,0,ASSUMED,,Pilot simulation calibration,Provisional simulation assumption; zero is not biological absence.
+pilot-11-v1,showring-color-v1,GR,T/R,T,0,ASSUMED,,Pilot simulation calibration,Provisional simulation assumption; zero is not biological absence.
+pilot-11-v1,showring-color-v1,GR,T/R,t,1,ASSUMED,,Pilot simulation calibration,Provisional simulation assumption; zero is not biological absence.
+pilot-11-v1,showring-color-v1,WV,T/R,TR,0,ASSUMED,,Pilot simulation calibration,Provisional simulation assumption; zero is not biological absence.
+pilot-11-v1,showring-color-v1,WV,T/R,T,0,ASSUMED,,Pilot simulation calibration,Provisional simulation assumption; zero is not biological absence.
+pilot-11-v1,showring-color-v1,WV,T/R,t,1,ASSUMED,,Pilot simulation calibration,Provisional simulation assumption; zero is not biological absence.
+pilot-11-v1,showring-color-v1,LR,H,H,0,ASSUMED,,Pilot simulation calibration,Provisional simulation assumption; zero is not biological absence.
+pilot-11-v1,showring-color-v1,LR,H,h,1,ASSUMED,,Pilot simulation calibration,Provisional simulation assumption; zero is not biological absence.
+pilot-11-v1,showring-color-v1,GR,H,H,0,ASSUMED,,Pilot simulation calibration,Provisional simulation assumption; zero is not biological absence.
+pilot-11-v1,showring-color-v1,GR,H,h,1,ASSUMED,,Pilot simulation calibration,Provisional simulation assumption; zero is not biological absence.
+pilot-11-v1,showring-color-v1,WV,H,H,0,ASSUMED,,Pilot simulation calibration,Provisional simulation assumption; zero is not biological absence.
+pilot-11-v1,showring-color-v1,WV,H,h,1,ASSUMED,,Pilot simulation calibration,Provisional simulation assumption; zero is not biological absence.
+pilot-11-v1,showring-color-v1,DP,A,DY,0,ESTIMATED,pilot-evidence-dp-a,DOBP,Evidence-informed provisional distribution; source observation is locus-level and not a measured founder frequency.
+pilot-11-v1,showring-color-v1,DP,A,SY,0,ESTIMATED,pilot-evidence-dp-a,DOBP,Evidence-informed provisional distribution; source observation is locus-level and not a measured founder frequency.
+pilot-11-v1,showring-color-v1,DP,A,AG,0,ESTIMATED,pilot-evidence-dp-a,DOBP,Evidence-informed provisional distribution; source observation is locus-level and not a measured founder frequency.
+pilot-11-v1,showring-color-v1,DP,A,BS,0.02,ESTIMATED,pilot-evidence-dp-a,DOBP,Evidence-informed provisional distribution; source observation is locus-level and not a measured founder frequency.
+pilot-11-v1,showring-color-v1,DP,A,BB,0.98,ESTIMATED,pilot-evidence-dp-a,DOBP,Evidence-informed provisional distribution; source observation is locus-level and not a measured founder frequency.
+pilot-11-v1,showring-color-v1,DP,A,a,0,ESTIMATED,pilot-evidence-dp-a,DOBP,Evidence-informed provisional distribution; source observation is locus-level and not a measured founder frequency.
+pilot-11-v1,showring-color-v1,GW,A,DY,0,ESTIMATED,pilot-evidence-gw-a,GWHP,Evidence-informed provisional distribution; source observation is locus-level and not a measured founder frequency.
+pilot-11-v1,showring-color-v1,GW,A,SY,0,ESTIMATED,pilot-evidence-gw-a,GWHP,Evidence-informed provisional distribution; source observation is locus-level and not a measured founder frequency.
+pilot-11-v1,showring-color-v1,GW,A,AG,0.20,ESTIMATED,pilot-evidence-gw-a,GWHP,Evidence-informed provisional distribution; source observation is locus-level and not a measured founder frequency.
+pilot-11-v1,showring-color-v1,GW,A,BS,0.10,ESTIMATED,pilot-evidence-gw-a,GWHP,Evidence-informed provisional distribution; source observation is locus-level and not a measured founder frequency.
+pilot-11-v1,showring-color-v1,GW,A,BB,0.35,ESTIMATED,pilot-evidence-gw-a,GWHP,Evidence-informed provisional distribution; source observation is locus-level and not a measured founder frequency.
+pilot-11-v1,showring-color-v1,GW,A,a,0.35,ESTIMATED,pilot-evidence-gw-a,GWHP,Evidence-informed provisional distribution; source observation is locus-level and not a measured founder frequency.
+pilot-11-v1,showring-color-v1,DP,B,B,0.44,ESTIMATED,pilot-evidence-dp-b,DOBP,Evidence-informed provisional distribution; source observation is locus-level and not a measured founder frequency.
+pilot-11-v1,showring-color-v1,DP,B,b,0.56,ESTIMATED,pilot-evidence-dp-b,DOBP,Evidence-informed provisional distribution; source observation is locus-level and not a measured founder frequency.
+pilot-11-v1,showring-color-v1,GW,B,B,0.02,ESTIMATED,pilot-evidence-gw-b,GWHP,Evidence-informed provisional distribution; source observation is locus-level and not a measured founder frequency.
+pilot-11-v1,showring-color-v1,GW,B,b,0.98,ESTIMATED,pilot-evidence-gw-b,GWHP,Evidence-informed provisional distribution; source observation is locus-level and not a measured founder frequency.
+pilot-11-v1,showring-color-v1,DP,D,D,0.85,ESTIMATED,pilot-evidence-dp-d,Doberman Pinscher,Evidence-informed provisional distribution; source observation is locus-level and not a measured founder frequency.
+pilot-11-v1,showring-color-v1,DP,D,d,0.15,ESTIMATED,pilot-evidence-dp-d,Doberman Pinscher,Evidence-informed provisional distribution; source observation is locus-level and not a measured founder frequency.
+pilot-11-v1,showring-color-v1,GW,D,D,1,ASSUMED,,Pilot simulation calibration,Provisional simulation assumption; zero is not biological absence.
+pilot-11-v1,showring-color-v1,GW,D,d,0,ASSUMED,,Pilot simulation calibration,Provisional simulation assumption; zero is not biological absence.
+pilot-11-v1,showring-color-v1,DP,E,Em,0.16,ESTIMATED,pilot-evidence-dp-e,DOBP,Evidence-informed provisional distribution; source observation is locus-level and not a measured founder frequency.
+pilot-11-v1,showring-color-v1,DP,E,E,0.84,ESTIMATED,pilot-evidence-dp-e,DOBP,Evidence-informed provisional distribution; source observation is locus-level and not a measured founder frequency.
+pilot-11-v1,showring-color-v1,DP,E,e,0,ESTIMATED,pilot-evidence-dp-e,DOBP,Evidence-informed provisional distribution; source observation is locus-level and not a measured founder frequency.
+pilot-11-v1,showring-color-v1,GW,E,Em,0.03,ESTIMATED,pilot-evidence-gw-e,GWHP,Evidence-informed provisional distribution; source observation is locus-level and not a measured founder frequency.
+pilot-11-v1,showring-color-v1,GW,E,E,0.95,ESTIMATED,pilot-evidence-gw-e,GWHP,Evidence-informed provisional distribution; source observation is locus-level and not a measured founder frequency.
+pilot-11-v1,showring-color-v1,GW,E,e,0.02,ESTIMATED,pilot-evidence-gw-e,GWHP,Evidence-informed provisional distribution; source observation is locus-level and not a measured founder frequency.
+pilot-11-v1,showring-color-v1,DP,K,KB,0,ESTIMATED,pilot-evidence-dp-k,DOBP,Evidence-informed provisional distribution; source observation is locus-level and not a measured founder frequency.
+pilot-11-v1,showring-color-v1,DP,K,kbr,0,ESTIMATED,pilot-evidence-dp-k,DOBP,Evidence-informed provisional distribution; source observation is locus-level and not a measured founder frequency.
+pilot-11-v1,showring-color-v1,DP,K,ky,1,ESTIMATED,pilot-evidence-dp-k,DOBP,Evidence-informed provisional distribution; source observation is locus-level and not a measured founder frequency.
+pilot-11-v1,showring-color-v1,GW,K,KB,0.96,ESTIMATED,pilot-evidence-gw-k,GWHP,Evidence-informed provisional distribution; source observation is locus-level and not a measured founder frequency.
+pilot-11-v1,showring-color-v1,GW,K,kbr,0.02,ESTIMATED,pilot-evidence-gw-k,GWHP,Evidence-informed provisional distribution; source observation is locus-level and not a measured founder frequency.
+pilot-11-v1,showring-color-v1,GW,K,ky,0.02,ESTIMATED,pilot-evidence-gw-k,GWHP,Evidence-informed provisional distribution; source observation is locus-level and not a measured founder frequency.
+pilot-11-v1,showring-color-v1,DP,M,M,0,ASSUMED,,Pilot simulation calibration,Provisional simulation assumption; zero is not biological absence.
+pilot-11-v1,showring-color-v1,DP,M,m,1,ASSUMED,,Pilot simulation calibration,Provisional simulation assumption; zero is not biological absence.
+pilot-11-v1,showring-color-v1,GW,M,M,0,ASSUMED,,Pilot simulation calibration,Provisional simulation assumption; zero is not biological absence.
+pilot-11-v1,showring-color-v1,GW,M,m,1,ASSUMED,,Pilot simulation calibration,Provisional simulation assumption; zero is not biological absence.
+pilot-11-v1,showring-color-v1,DP,S,S,0.98,ASSUMED,,Pilot simulation calibration,Provisional simulation assumption; zero is not biological absence.
+pilot-11-v1,showring-color-v1,DP,S,si,0.02,ASSUMED,,Pilot simulation calibration,Provisional simulation assumption; zero is not biological absence.
+pilot-11-v1,showring-color-v1,DP,S,sp,0,ASSUMED,,Pilot simulation calibration,Provisional simulation assumption; zero is not biological absence.
+pilot-11-v1,showring-color-v1,DP,S,sw,0,ASSUMED,,Pilot simulation calibration,Provisional simulation assumption; zero is not biological absence.
+pilot-11-v1,showring-color-v1,GW,S,S,0.05,ESTIMATED,pilot-evidence-gw-s,GWHP,Evidence-informed provisional distribution; source observation is locus-level and not a measured founder frequency.
+pilot-11-v1,showring-color-v1,GW,S,si,0.05,ESTIMATED,pilot-evidence-gw-s,GWHP,Evidence-informed provisional distribution; source observation is locus-level and not a measured founder frequency.
+pilot-11-v1,showring-color-v1,GW,S,sp,0.90,ESTIMATED,pilot-evidence-gw-s,GWHP,Evidence-informed provisional distribution; source observation is locus-level and not a measured founder frequency.
+pilot-11-v1,showring-color-v1,GW,S,sw,0,ESTIMATED,pilot-evidence-gw-s,GWHP,Evidence-informed provisional distribution; source observation is locus-level and not a measured founder frequency.
+pilot-11-v1,showring-color-v1,DP,I,IH,0.55,ASSUMED,,Pilot simulation calibration,Provisional simulation assumption; zero is not biological absence.
+pilot-11-v1,showring-color-v1,DP,I,IM,0.40,ASSUMED,,Pilot simulation calibration,Provisional simulation assumption; zero is not biological absence.
+pilot-11-v1,showring-color-v1,DP,I,IL,0.05,ASSUMED,,Pilot simulation calibration,Provisional simulation assumption; zero is not biological absence.
+pilot-11-v1,showring-color-v1,GW,I,IH,0.40,ASSUMED,,Pilot simulation calibration,Provisional simulation assumption; zero is not biological absence.
+pilot-11-v1,showring-color-v1,GW,I,IM,0.45,ASSUMED,,Pilot simulation calibration,Provisional simulation assumption; zero is not biological absence.
+pilot-11-v1,showring-color-v1,GW,I,IL,0.15,ASSUMED,,Pilot simulation calibration,Provisional simulation assumption; zero is not biological absence.
+pilot-11-v1,showring-color-v1,DP,T/R,TR,0,ASSUMED,,Pilot simulation calibration,Provisional simulation assumption; zero is not biological absence.
+pilot-11-v1,showring-color-v1,DP,T/R,T,0,ASSUMED,,Pilot simulation calibration,Provisional simulation assumption; zero is not biological absence.
+pilot-11-v1,showring-color-v1,DP,T/R,t,1,ASSUMED,,Pilot simulation calibration,Provisional simulation assumption; zero is not biological absence.
+pilot-11-v1,showring-color-v1,GW,T/R,TR,0.65,ESTIMATED,pilot-evidence-gw-t-r,German Wirehaired Pointer,Evidence-informed provisional distribution; source observation is locus-level and not a measured founder frequency.
+pilot-11-v1,showring-color-v1,GW,T/R,T,0.30,ESTIMATED,pilot-evidence-gw-t-r,German Wirehaired Pointer,Evidence-informed provisional distribution; source observation is locus-level and not a measured founder frequency.
+pilot-11-v1,showring-color-v1,GW,T/R,t,0.05,ESTIMATED,pilot-evidence-gw-t-r,German Wirehaired Pointer,Evidence-informed provisional distribution; source observation is locus-level and not a measured founder frequency.
+pilot-11-v1,showring-color-v1,DP,H,H,0,ASSUMED,,Pilot simulation calibration,Provisional simulation assumption; zero is not biological absence.
+pilot-11-v1,showring-color-v1,DP,H,h,1,ASSUMED,,Pilot simulation calibration,Provisional simulation assumption; zero is not biological absence.
+pilot-11-v1,showring-color-v1,GW,H,H,0,ASSUMED,,Pilot simulation calibration,Provisional simulation assumption; zero is not biological absence.
+pilot-11-v1,showring-color-v1,GW,H,h,1,ASSUMED,,Pilot simulation calibration,Provisional simulation assumption; zero is not biological absence.
+pilot-11-v1,showring-color-v1,AS,A,DY,0.01,ESTIMATED,pilot-evidence-as-a,AUSS,Evidence-informed provisional distribution; source observation is locus-level and not a measured founder frequency.
+pilot-11-v1,showring-color-v1,AS,A,SY,0.01,ESTIMATED,pilot-evidence-as-a,AUSS,Evidence-informed provisional distribution; source observation is locus-level and not a measured founder frequency.
+pilot-11-v1,showring-color-v1,AS,A,AG,0.02,ESTIMATED,pilot-evidence-as-a,AUSS,Evidence-informed provisional distribution; source observation is locus-level and not a measured founder frequency.
+pilot-11-v1,showring-color-v1,AS,A,BS,0.10,ESTIMATED,pilot-evidence-as-a,AUSS,Evidence-informed provisional distribution; source observation is locus-level and not a measured founder frequency.
+pilot-11-v1,showring-color-v1,AS,A,BB,0.82,ESTIMATED,pilot-evidence-as-a,AUSS,Evidence-informed provisional distribution; source observation is locus-level and not a measured founder frequency.
+pilot-11-v1,showring-color-v1,AS,A,a,0.04,ESTIMATED,pilot-evidence-as-a,AUSS,Evidence-informed provisional distribution; source observation is locus-level and not a measured founder frequency.
+pilot-11-v1,showring-color-v1,BC,A,DY,0.08,ESTIMATED,pilot-evidence-bc-a,BORD,Evidence-informed provisional distribution; source observation is locus-level and not a measured founder frequency.
+pilot-11-v1,showring-color-v1,BC,A,SY,0.06,ESTIMATED,pilot-evidence-bc-a,BORD,Evidence-informed provisional distribution; source observation is locus-level and not a measured founder frequency.
+pilot-11-v1,showring-color-v1,BC,A,AG,0.20,ESTIMATED,pilot-evidence-bc-a,BORD,Evidence-informed provisional distribution; source observation is locus-level and not a measured founder frequency.
+pilot-11-v1,showring-color-v1,BC,A,BS,0.15,ESTIMATED,pilot-evidence-bc-a,BORD,Evidence-informed provisional distribution; source observation is locus-level and not a measured founder frequency.
+pilot-11-v1,showring-color-v1,BC,A,BB,0.46,ESTIMATED,pilot-evidence-bc-a,BORD,Evidence-informed provisional distribution; source observation is locus-level and not a measured founder frequency.
+pilot-11-v1,showring-color-v1,BC,A,a,0.05,ESTIMATED,pilot-evidence-bc-a,BORD,Evidence-informed provisional distribution; source observation is locus-level and not a measured founder frequency.
+pilot-11-v1,showring-color-v1,GD,A,DY,0.68,ESTIMATED,pilot-evidence-gd-a,DANE,Evidence-informed provisional distribution; source observation is locus-level and not a measured founder frequency.
+pilot-11-v1,showring-color-v1,GD,A,SY,0.15,ESTIMATED,pilot-evidence-gd-a,DANE,Evidence-informed provisional distribution; source observation is locus-level and not a measured founder frequency.
+pilot-11-v1,showring-color-v1,GD,A,AG,0.04,ESTIMATED,pilot-evidence-gd-a,DANE,Evidence-informed provisional distribution; source observation is locus-level and not a measured founder frequency.
+pilot-11-v1,showring-color-v1,GD,A,BS,0.04,ESTIMATED,pilot-evidence-gd-a,DANE,Evidence-informed provisional distribution; source observation is locus-level and not a measured founder frequency.
+pilot-11-v1,showring-color-v1,GD,A,BB,0.06,ESTIMATED,pilot-evidence-gd-a,DANE,Evidence-informed provisional distribution; source observation is locus-level and not a measured founder frequency.
+pilot-11-v1,showring-color-v1,GD,A,a,0.03,ESTIMATED,pilot-evidence-gd-a,DANE,Evidence-informed provisional distribution; source observation is locus-level and not a measured founder frequency.
+pilot-11-v1,showring-color-v1,AS,B,B,0.56,ESTIMATED,pilot-evidence-as-b,AUSS,Evidence-informed provisional distribution; source observation is locus-level and not a measured founder frequency.
+pilot-11-v1,showring-color-v1,AS,B,b,0.44,ESTIMATED,pilot-evidence-as-b,AUSS,Evidence-informed provisional distribution; source observation is locus-level and not a measured founder frequency.
+pilot-11-v1,showring-color-v1,BC,B,B,0.72,ESTIMATED,pilot-evidence-bc-b,BORD,Evidence-informed provisional distribution; source observation is locus-level and not a measured founder frequency.
+pilot-11-v1,showring-color-v1,BC,B,b,0.28,ESTIMATED,pilot-evidence-bc-b,BORD,Evidence-informed provisional distribution; source observation is locus-level and not a measured founder frequency.
+pilot-11-v1,showring-color-v1,GD,B,B,0.98,ESTIMATED,pilot-evidence-gd-b,DANE,Evidence-informed provisional distribution; source observation is locus-level and not a measured founder frequency.
+pilot-11-v1,showring-color-v1,GD,B,b,0.02,ESTIMATED,pilot-evidence-gd-b,DANE,Evidence-informed provisional distribution; source observation is locus-level and not a measured founder frequency.
+pilot-11-v1,showring-color-v1,AS,D,D,0.98,ASSUMED,,Pilot simulation calibration,Provisional simulation assumption; zero is not biological absence.
+pilot-11-v1,showring-color-v1,AS,D,d,0.02,ASSUMED,,Pilot simulation calibration,Provisional simulation assumption; zero is not biological absence.
+pilot-11-v1,showring-color-v1,BC,D,D,0.90,ASSUMED,,Pilot simulation calibration,Provisional simulation assumption; zero is not biological absence.
+pilot-11-v1,showring-color-v1,BC,D,d,0.10,ASSUMED,,Pilot simulation calibration,Provisional simulation assumption; zero is not biological absence.
+pilot-11-v1,showring-color-v1,GD,D,D,0.80,ASSUMED,,Pilot simulation calibration,Provisional simulation assumption; zero is not biological absence.
+pilot-11-v1,showring-color-v1,GD,D,d,0.20,ASSUMED,,Pilot simulation calibration,Provisional simulation assumption; zero is not biological absence.
+pilot-11-v1,showring-color-v1,AS,E,Em,0.29,ESTIMATED,pilot-evidence-as-e,AUSS,Evidence-informed provisional distribution; source observation is locus-level and not a measured founder frequency.
+pilot-11-v1,showring-color-v1,AS,E,E,0.69,ESTIMATED,pilot-evidence-as-e,AUSS,Evidence-informed provisional distribution; source observation is locus-level and not a measured founder frequency.
+pilot-11-v1,showring-color-v1,AS,E,e,0.02,ESTIMATED,pilot-evidence-as-e,AUSS,Evidence-informed provisional distribution; source observation is locus-level and not a measured founder frequency.
+pilot-11-v1,showring-color-v1,BC,E,Em,0.40,ESTIMATED,pilot-evidence-bc-e,BORD,Evidence-informed provisional distribution; source observation is locus-level and not a measured founder frequency.
+pilot-11-v1,showring-color-v1,BC,E,E,0.54,ESTIMATED,pilot-evidence-bc-e,BORD,Evidence-informed provisional distribution; source observation is locus-level and not a measured founder frequency.
+pilot-11-v1,showring-color-v1,BC,E,e,0.06,ESTIMATED,pilot-evidence-bc-e,BORD,Evidence-informed provisional distribution; source observation is locus-level and not a measured founder frequency.
+pilot-11-v1,showring-color-v1,GD,E,Em,0.55,ESTIMATED,pilot-evidence-gd-e,DANE,Evidence-informed provisional distribution; source observation is locus-level and not a measured founder frequency.
+pilot-11-v1,showring-color-v1,GD,E,E,0.44,ESTIMATED,pilot-evidence-gd-e,DANE,Evidence-informed provisional distribution; source observation is locus-level and not a measured founder frequency.
+pilot-11-v1,showring-color-v1,GD,E,e,0.01,ESTIMATED,pilot-evidence-gd-e,DANE,Evidence-informed provisional distribution; source observation is locus-level and not a measured founder frequency.
+pilot-11-v1,showring-color-v1,AS,K,KB,0.03,ESTIMATED,pilot-evidence-as-k,AUSS,Evidence-informed provisional distribution; source observation is locus-level and not a measured founder frequency.
+pilot-11-v1,showring-color-v1,AS,K,kbr,0.01,ESTIMATED,pilot-evidence-as-k,AUSS,Evidence-informed provisional distribution; source observation is locus-level and not a measured founder frequency.
+pilot-11-v1,showring-color-v1,AS,K,ky,0.96,ESTIMATED,pilot-evidence-as-k,AUSS,Evidence-informed provisional distribution; source observation is locus-level and not a measured founder frequency.
+pilot-11-v1,showring-color-v1,BC,K,KB,0.50,ESTIMATED,pilot-evidence-bc-k,BORD,Evidence-informed provisional distribution; source observation is locus-level and not a measured founder frequency.
+pilot-11-v1,showring-color-v1,BC,K,kbr,0.04,ESTIMATED,pilot-evidence-bc-k,BORD,Evidence-informed provisional distribution; source observation is locus-level and not a measured founder frequency.
+pilot-11-v1,showring-color-v1,BC,K,ky,0.46,ESTIMATED,pilot-evidence-bc-k,BORD,Evidence-informed provisional distribution; source observation is locus-level and not a measured founder frequency.
+pilot-11-v1,showring-color-v1,GD,K,KB,0.50,ESTIMATED,pilot-evidence-gd-k,DANE,Evidence-informed provisional distribution; source observation is locus-level and not a measured founder frequency.
+pilot-11-v1,showring-color-v1,GD,K,kbr,0.16,ESTIMATED,pilot-evidence-gd-k,DANE,Evidence-informed provisional distribution; source observation is locus-level and not a measured founder frequency.
+pilot-11-v1,showring-color-v1,GD,K,ky,0.34,ESTIMATED,pilot-evidence-gd-k,DANE,Evidence-informed provisional distribution; source observation is locus-level and not a measured founder frequency.
+pilot-11-v1,showring-color-v1,AS,M,M,0.20,ASSUMED,,Pilot simulation calibration,Provisional simulation assumption; zero is not biological absence.
+pilot-11-v1,showring-color-v1,AS,M,m,0.80,ASSUMED,,Pilot simulation calibration,Provisional simulation assumption; zero is not biological absence.
+pilot-11-v1,showring-color-v1,BC,M,M,0.08,ASSUMED,,Pilot simulation calibration,Provisional simulation assumption; zero is not biological absence.
+pilot-11-v1,showring-color-v1,BC,M,m,0.92,ASSUMED,,Pilot simulation calibration,Provisional simulation assumption; zero is not biological absence.
+pilot-11-v1,showring-color-v1,GD,M,M,0.15,ASSUMED,,Pilot simulation calibration,Provisional simulation assumption; zero is not biological absence.
+pilot-11-v1,showring-color-v1,GD,M,m,0.85,ASSUMED,,Pilot simulation calibration,Provisional simulation assumption; zero is not biological absence.
+pilot-11-v1,showring-color-v1,AS,S,S,0.10,ASSUMED,,Pilot simulation calibration,Provisional simulation assumption; zero is not biological absence.
+pilot-11-v1,showring-color-v1,AS,S,si,0.75,ASSUMED,,Pilot simulation calibration,Provisional simulation assumption; zero is not biological absence.
+pilot-11-v1,showring-color-v1,AS,S,sp,0.15,ASSUMED,,Pilot simulation calibration,Provisional simulation assumption; zero is not biological absence.
+pilot-11-v1,showring-color-v1,AS,S,sw,0,ASSUMED,,Pilot simulation calibration,Provisional simulation assumption; zero is not biological absence.
+pilot-11-v1,showring-color-v1,BC,S,S,0.08,ASSUMED,,Pilot simulation calibration,Provisional simulation assumption; zero is not biological absence.
+pilot-11-v1,showring-color-v1,BC,S,si,0.72,ASSUMED,,Pilot simulation calibration,Provisional simulation assumption; zero is not biological absence.
+pilot-11-v1,showring-color-v1,BC,S,sp,0.18,ASSUMED,,Pilot simulation calibration,Provisional simulation assumption; zero is not biological absence.
+pilot-11-v1,showring-color-v1,BC,S,sw,0.02,ASSUMED,,Pilot simulation calibration,Provisional simulation assumption; zero is not biological absence.
+pilot-11-v1,showring-color-v1,GD,S,S,0.60,ASSUMED,,Pilot simulation calibration,Provisional simulation assumption; zero is not biological absence.
+pilot-11-v1,showring-color-v1,GD,S,si,0.30,ASSUMED,,Pilot simulation calibration,Provisional simulation assumption; zero is not biological absence.
+pilot-11-v1,showring-color-v1,GD,S,sp,0.10,ASSUMED,,Pilot simulation calibration,Provisional simulation assumption; zero is not biological absence.
+pilot-11-v1,showring-color-v1,GD,S,sw,0,ASSUMED,,Pilot simulation calibration,Provisional simulation assumption; zero is not biological absence.
+pilot-11-v1,showring-color-v1,AS,I,IH,0.45,ASSUMED,,Pilot simulation calibration,Provisional simulation assumption; zero is not biological absence.
+pilot-11-v1,showring-color-v1,AS,I,IM,0.45,ASSUMED,,Pilot simulation calibration,Provisional simulation assumption; zero is not biological absence.
+pilot-11-v1,showring-color-v1,AS,I,IL,0.10,ASSUMED,,Pilot simulation calibration,Provisional simulation assumption; zero is not biological absence.
+pilot-11-v1,showring-color-v1,BC,I,IH,0.40,ASSUMED,,Pilot simulation calibration,Provisional simulation assumption; zero is not biological absence.
+pilot-11-v1,showring-color-v1,BC,I,IM,0.45,ASSUMED,,Pilot simulation calibration,Provisional simulation assumption; zero is not biological absence.
+pilot-11-v1,showring-color-v1,BC,I,IL,0.15,ASSUMED,,Pilot simulation calibration,Provisional simulation assumption; zero is not biological absence.
+pilot-11-v1,showring-color-v1,GD,I,IH,0.50,ASSUMED,,Pilot simulation calibration,Provisional simulation assumption; zero is not biological absence.
+pilot-11-v1,showring-color-v1,GD,I,IM,0.40,ASSUMED,,Pilot simulation calibration,Provisional simulation assumption; zero is not biological absence.
+pilot-11-v1,showring-color-v1,GD,I,IL,0.10,ASSUMED,,Pilot simulation calibration,Provisional simulation assumption; zero is not biological absence.
+pilot-11-v1,showring-color-v1,AS,T/R,TR,0.02,ASSUMED,,Pilot simulation calibration,Provisional simulation assumption; zero is not biological absence.
+pilot-11-v1,showring-color-v1,AS,T/R,T,0.08,ASSUMED,,Pilot simulation calibration,Provisional simulation assumption; zero is not biological absence.
+pilot-11-v1,showring-color-v1,AS,T/R,t,0.90,ASSUMED,,Pilot simulation calibration,Provisional simulation assumption; zero is not biological absence.
+pilot-11-v1,showring-color-v1,BC,T/R,TR,0.08,ASSUMED,,Pilot simulation calibration,Provisional simulation assumption; zero is not biological absence.
+pilot-11-v1,showring-color-v1,BC,T/R,T,0.22,ASSUMED,,Pilot simulation calibration,Provisional simulation assumption; zero is not biological absence.
+pilot-11-v1,showring-color-v1,BC,T/R,t,0.70,ASSUMED,,Pilot simulation calibration,Provisional simulation assumption; zero is not biological absence.
+pilot-11-v1,showring-color-v1,GD,T/R,TR,0,ASSUMED,,Pilot simulation calibration,Provisional simulation assumption; zero is not biological absence.
+pilot-11-v1,showring-color-v1,GD,T/R,T,0.01,ASSUMED,,Pilot simulation calibration,Provisional simulation assumption; zero is not biological absence.
+pilot-11-v1,showring-color-v1,GD,T/R,t,0.99,ASSUMED,,Pilot simulation calibration,Provisional simulation assumption; zero is not biological absence.
+pilot-11-v1,showring-color-v1,AS,H,H,0,ASSUMED,,Pilot simulation calibration,Provisional simulation assumption; zero is not biological absence.
+pilot-11-v1,showring-color-v1,AS,H,h,1,ASSUMED,,Pilot simulation calibration,Provisional simulation assumption; zero is not biological absence.
+pilot-11-v1,showring-color-v1,BC,H,H,0,ASSUMED,,Pilot simulation calibration,Provisional simulation assumption; zero is not biological absence.
+pilot-11-v1,showring-color-v1,BC,H,h,1,ASSUMED,,Pilot simulation calibration,Provisional simulation assumption; zero is not biological absence.
+pilot-11-v1,showring-color-v1,GD,H,H,0.15,ESTIMATED,pilot-evidence-gd-h,DANE,Evidence-informed provisional distribution; source observation is locus-level and not a measured founder frequency.
+pilot-11-v1,showring-color-v1,GD,H,h,0.85,ESTIMATED,pilot-evidence-gd-h,DANE,Evidence-informed provisional distribution; source observation is locus-level and not a measured founder frequency.
+pilot-11-v1,showring-color-v1,DL,A,DY,0.01,ESTIMATED,pilot-evidence-dl-a,DALM combined,Evidence-informed provisional distribution; source observation is locus-level and not a measured founder frequency.
+pilot-11-v1,showring-color-v1,DL,A,SY,0.01,ESTIMATED,pilot-evidence-dl-a,DALM combined,Evidence-informed provisional distribution; source observation is locus-level and not a measured founder frequency.
+pilot-11-v1,showring-color-v1,DL,A,AG,0.08,ESTIMATED,pilot-evidence-dl-a,DALM combined,Evidence-informed provisional distribution; source observation is locus-level and not a measured founder frequency.
+pilot-11-v1,showring-color-v1,DL,A,BS,0.20,ESTIMATED,pilot-evidence-dl-a,DALM combined,Evidence-informed provisional distribution; source observation is locus-level and not a measured founder frequency.
+pilot-11-v1,showring-color-v1,DL,A,BB,0.65,ESTIMATED,pilot-evidence-dl-a,DALM combined,Evidence-informed provisional distribution; source observation is locus-level and not a measured founder frequency.
+pilot-11-v1,showring-color-v1,DL,A,a,0.05,ESTIMATED,pilot-evidence-dl-a,DALM combined,Evidence-informed provisional distribution; source observation is locus-level and not a measured founder frequency.
+pilot-11-v1,showring-color-v1,PS,A,DY,0.15,ESTIMATED,pilot-evidence-ps-a,SPOO,Evidence-informed provisional distribution; source observation is locus-level and not a measured founder frequency.
+pilot-11-v1,showring-color-v1,PS,A,SY,0.12,ESTIMATED,pilot-evidence-ps-a,SPOO,Evidence-informed provisional distribution; source observation is locus-level and not a measured founder frequency.
+pilot-11-v1,showring-color-v1,PS,A,AG,0.03,ESTIMATED,pilot-evidence-ps-a,SPOO,Evidence-informed provisional distribution; source observation is locus-level and not a measured founder frequency.
+pilot-11-v1,showring-color-v1,PS,A,BS,0.15,ESTIMATED,pilot-evidence-ps-a,SPOO,Evidence-informed provisional distribution; source observation is locus-level and not a measured founder frequency.
+pilot-11-v1,showring-color-v1,PS,A,BB,0.30,ESTIMATED,pilot-evidence-ps-a,SPOO,Evidence-informed provisional distribution; source observation is locus-level and not a measured founder frequency.
+pilot-11-v1,showring-color-v1,PS,A,a,0.25,ESTIMATED,pilot-evidence-ps-a,SPOO,Evidence-informed provisional distribution; source observation is locus-level and not a measured founder frequency.
+pilot-11-v1,showring-color-v1,QK,A,DY,0.02,ESTIMATED,pilot-evidence-qk-a,ACKR,Evidence-informed provisional distribution; source observation is locus-level and not a measured founder frequency.
+pilot-11-v1,showring-color-v1,QK,A,SY,0.02,ESTIMATED,pilot-evidence-qk-a,ACKR,Evidence-informed provisional distribution; source observation is locus-level and not a measured founder frequency.
+pilot-11-v1,showring-color-v1,QK,A,AG,0.02,ESTIMATED,pilot-evidence-qk-a,ACKR,Evidence-informed provisional distribution; source observation is locus-level and not a measured founder frequency.
+pilot-11-v1,showring-color-v1,QK,A,BS,0.16,ESTIMATED,pilot-evidence-qk-a,ACKR,Evidence-informed provisional distribution; source observation is locus-level and not a measured founder frequency.
+pilot-11-v1,showring-color-v1,QK,A,BB,0.60,ESTIMATED,pilot-evidence-qk-a,ACKR,Evidence-informed provisional distribution; source observation is locus-level and not a measured founder frequency.
+pilot-11-v1,showring-color-v1,QK,A,a,0.18,ESTIMATED,pilot-evidence-qk-a,ACKR,Evidence-informed provisional distribution; source observation is locus-level and not a measured founder frequency.
+pilot-11-v1,showring-color-v1,DL,B,B,0.60,ESTIMATED,pilot-evidence-dl-b,DALM combined,Evidence-informed provisional distribution; source observation is locus-level and not a measured founder frequency.
+pilot-11-v1,showring-color-v1,DL,B,b,0.40,ESTIMATED,pilot-evidence-dl-b,DALM combined,Evidence-informed provisional distribution; source observation is locus-level and not a measured founder frequency.
+pilot-11-v1,showring-color-v1,PS,B,B,0.90,ESTIMATED,pilot-evidence-ps-b,SPOO,Evidence-informed provisional distribution; source observation is locus-level and not a measured founder frequency.
+pilot-11-v1,showring-color-v1,PS,B,b,0.10,ESTIMATED,pilot-evidence-ps-b,SPOO,Evidence-informed provisional distribution; source observation is locus-level and not a measured founder frequency.
+pilot-11-v1,showring-color-v1,QK,B,B,0.70,ESTIMATED,pilot-evidence-qk-b,ACKR,Evidence-informed provisional distribution; source observation is locus-level and not a measured founder frequency.
+pilot-11-v1,showring-color-v1,QK,B,b,0.30,ESTIMATED,pilot-evidence-qk-b,ACKR,Evidence-informed provisional distribution; source observation is locus-level and not a measured founder frequency.
+pilot-11-v1,showring-color-v1,DL,D,D,0.99,ASSUMED,,Pilot simulation calibration,Provisional simulation assumption; zero is not biological absence.
+pilot-11-v1,showring-color-v1,DL,D,d,0.01,ASSUMED,,Pilot simulation calibration,Provisional simulation assumption; zero is not biological absence.
+pilot-11-v1,showring-color-v1,PS,D,D,0.90,ASSUMED,,Pilot simulation calibration,Provisional simulation assumption; zero is not biological absence.
+pilot-11-v1,showring-color-v1,PS,D,d,0.10,ASSUMED,,Pilot simulation calibration,Provisional simulation assumption; zero is not biological absence.
+pilot-11-v1,showring-color-v1,QK,D,D,0.98,ASSUMED,,Pilot simulation calibration,Provisional simulation assumption; zero is not biological absence.
+pilot-11-v1,showring-color-v1,QK,D,d,0.02,ASSUMED,,Pilot simulation calibration,Provisional simulation assumption; zero is not biological absence.
+pilot-11-v1,showring-color-v1,DL,E,Em,0.55,ESTIMATED,pilot-evidence-dl-e,DALM combined,Evidence-informed provisional distribution; source observation is locus-level and not a measured founder frequency.
+pilot-11-v1,showring-color-v1,DL,E,E,0.40,ESTIMATED,pilot-evidence-dl-e,DALM combined,Evidence-informed provisional distribution; source observation is locus-level and not a measured founder frequency.
+pilot-11-v1,showring-color-v1,DL,E,e,0.05,ESTIMATED,pilot-evidence-dl-e,DALM combined,Evidence-informed provisional distribution; source observation is locus-level and not a measured founder frequency.
+pilot-11-v1,showring-color-v1,PS,E,Em,0.11,ESTIMATED,pilot-evidence-ps-e,SPOO,Evidence-informed provisional distribution; source observation is locus-level and not a measured founder frequency.
+pilot-11-v1,showring-color-v1,PS,E,E,0.28,ESTIMATED,pilot-evidence-ps-e,SPOO,Evidence-informed provisional distribution; source observation is locus-level and not a measured founder frequency.
+pilot-11-v1,showring-color-v1,PS,E,e,0.61,ESTIMATED,pilot-evidence-ps-e,SPOO,Evidence-informed provisional distribution; source observation is locus-level and not a measured founder frequency.
+pilot-11-v1,showring-color-v1,QK,E,Em,0.14,ESTIMATED,pilot-evidence-qk-e,ACKR,Evidence-informed provisional distribution; source observation is locus-level and not a measured founder frequency.
+pilot-11-v1,showring-color-v1,QK,E,E,0.32,ESTIMATED,pilot-evidence-qk-e,ACKR,Evidence-informed provisional distribution; source observation is locus-level and not a measured founder frequency.
+pilot-11-v1,showring-color-v1,QK,E,e,0.54,ESTIMATED,pilot-evidence-qk-e,ACKR,Evidence-informed provisional distribution; source observation is locus-level and not a measured founder frequency.
+pilot-11-v1,showring-color-v1,DL,K,KB,0.96,ESTIMATED,pilot-evidence-dl-k,DALM combined,Evidence-informed provisional distribution; source observation is locus-level and not a measured founder frequency.
+pilot-11-v1,showring-color-v1,DL,K,kbr,0.01,ESTIMATED,pilot-evidence-dl-k,DALM combined,Evidence-informed provisional distribution; source observation is locus-level and not a measured founder frequency.
+pilot-11-v1,showring-color-v1,DL,K,ky,0.03,ESTIMATED,pilot-evidence-dl-k,DALM combined,Evidence-informed provisional distribution; source observation is locus-level and not a measured founder frequency.
+pilot-11-v1,showring-color-v1,PS,K,KB,0.90,ESTIMATED,pilot-evidence-ps-k,SPOO,Evidence-informed provisional distribution; source observation is locus-level and not a measured founder frequency.
+pilot-11-v1,showring-color-v1,PS,K,kbr,0.01,ESTIMATED,pilot-evidence-ps-k,SPOO,Evidence-informed provisional distribution; source observation is locus-level and not a measured founder frequency.
+pilot-11-v1,showring-color-v1,PS,K,ky,0.09,ESTIMATED,pilot-evidence-ps-k,SPOO,Evidence-informed provisional distribution; source observation is locus-level and not a measured founder frequency.
+pilot-11-v1,showring-color-v1,QK,K,KB,0.45,ESTIMATED,pilot-evidence-qk-k,ACKR,Evidence-informed provisional distribution; source observation is locus-level and not a measured founder frequency.
+pilot-11-v1,showring-color-v1,QK,K,kbr,0.01,ESTIMATED,pilot-evidence-qk-k,ACKR,Evidence-informed provisional distribution; source observation is locus-level and not a measured founder frequency.
+pilot-11-v1,showring-color-v1,QK,K,ky,0.54,ESTIMATED,pilot-evidence-qk-k,ACKR,Evidence-informed provisional distribution; source observation is locus-level and not a measured founder frequency.
+pilot-11-v1,showring-color-v1,DL,M,M,0,ASSUMED,,Pilot simulation calibration,Provisional simulation assumption; zero is not biological absence.
+pilot-11-v1,showring-color-v1,DL,M,m,1,ASSUMED,,Pilot simulation calibration,Provisional simulation assumption; zero is not biological absence.
+pilot-11-v1,showring-color-v1,PS,M,M,0,ASSUMED,,Pilot simulation calibration,Provisional simulation assumption; zero is not biological absence.
+pilot-11-v1,showring-color-v1,PS,M,m,1,ASSUMED,,Pilot simulation calibration,Provisional simulation assumption; zero is not biological absence.
+pilot-11-v1,showring-color-v1,QK,M,M,0,ASSUMED,,Pilot simulation calibration,Provisional simulation assumption; zero is not biological absence.
+pilot-11-v1,showring-color-v1,QK,M,m,1,ASSUMED,,Pilot simulation calibration,Provisional simulation assumption; zero is not biological absence.
+pilot-11-v1,showring-color-v1,DL,S,S,0,ASSUMED,,Pilot simulation calibration,Provisional simulation assumption; zero is not biological absence.
+pilot-11-v1,showring-color-v1,DL,S,si,0,ASSUMED,,Pilot simulation calibration,Provisional simulation assumption; zero is not biological absence.
+pilot-11-v1,showring-color-v1,DL,S,sp,0.05,ASSUMED,,Pilot simulation calibration,Provisional simulation assumption; zero is not biological absence.
+pilot-11-v1,showring-color-v1,DL,S,sw,0.95,ASSUMED,,Pilot simulation calibration,Provisional simulation assumption; zero is not biological absence.
+pilot-11-v1,showring-color-v1,PS,S,S,0.80,ASSUMED,,Pilot simulation calibration,Provisional simulation assumption; zero is not biological absence.
+pilot-11-v1,showring-color-v1,PS,S,si,0.08,ASSUMED,,Pilot simulation calibration,Provisional simulation assumption; zero is not biological absence.
+pilot-11-v1,showring-color-v1,PS,S,sp,0.12,ASSUMED,,Pilot simulation calibration,Provisional simulation assumption; zero is not biological absence.
+pilot-11-v1,showring-color-v1,PS,S,sw,0,ASSUMED,,Pilot simulation calibration,Provisional simulation assumption; zero is not biological absence.
+pilot-11-v1,showring-color-v1,QK,S,S,0.45,ESTIMATED,pilot-evidence-qk-s,ACKR,Evidence-informed provisional distribution; source observation is locus-level and not a measured founder frequency.
+pilot-11-v1,showring-color-v1,QK,S,si,0.05,ESTIMATED,pilot-evidence-qk-s,ACKR,Evidence-informed provisional distribution; source observation is locus-level and not a measured founder frequency.
+pilot-11-v1,showring-color-v1,QK,S,sp,0.50,ESTIMATED,pilot-evidence-qk-s,ACKR,Evidence-informed provisional distribution; source observation is locus-level and not a measured founder frequency.
+pilot-11-v1,showring-color-v1,QK,S,sw,0,ESTIMATED,pilot-evidence-qk-s,ACKR,Evidence-informed provisional distribution; source observation is locus-level and not a measured founder frequency.
+pilot-11-v1,showring-color-v1,DL,I,IH,0.40,ASSUMED,,Pilot simulation calibration,Provisional simulation assumption; zero is not biological absence.
+pilot-11-v1,showring-color-v1,DL,I,IM,0.45,ASSUMED,,Pilot simulation calibration,Provisional simulation assumption; zero is not biological absence.
+pilot-11-v1,showring-color-v1,DL,I,IL,0.15,ASSUMED,,Pilot simulation calibration,Provisional simulation assumption; zero is not biological absence.
+pilot-11-v1,showring-color-v1,PS,I,IH,0.20,ASSUMED,,Pilot simulation calibration,Provisional simulation assumption; zero is not biological absence.
+pilot-11-v1,showring-color-v1,PS,I,IM,0.40,ASSUMED,,Pilot simulation calibration,Provisional simulation assumption; zero is not biological absence.
+pilot-11-v1,showring-color-v1,PS,I,IL,0.40,ASSUMED,,Pilot simulation calibration,Provisional simulation assumption; zero is not biological absence.
+pilot-11-v1,showring-color-v1,QK,I,IH,0.30,ASSUMED,,Pilot simulation calibration,Provisional simulation assumption; zero is not biological absence.
+pilot-11-v1,showring-color-v1,QK,I,IM,0.45,ASSUMED,,Pilot simulation calibration,Provisional simulation assumption; zero is not biological absence.
+pilot-11-v1,showring-color-v1,QK,I,IL,0.25,ASSUMED,,Pilot simulation calibration,Provisional simulation assumption; zero is not biological absence.
+pilot-11-v1,showring-color-v1,DL,T/R,TR,1,ASSUMED,,Pilot simulation calibration,Provisional simulation assumption; zero is not biological absence.
+pilot-11-v1,showring-color-v1,DL,T/R,T,0,ASSUMED,,Pilot simulation calibration,Provisional simulation assumption; zero is not biological absence.
+pilot-11-v1,showring-color-v1,DL,T/R,t,0,ASSUMED,,Pilot simulation calibration,Provisional simulation assumption; zero is not biological absence.
+pilot-11-v1,showring-color-v1,PS,T/R,TR,0,ASSUMED,,Pilot simulation calibration,Provisional simulation assumption; zero is not biological absence.
+pilot-11-v1,showring-color-v1,PS,T/R,T,0.02,ASSUMED,,Pilot simulation calibration,Provisional simulation assumption; zero is not biological absence.
+pilot-11-v1,showring-color-v1,PS,T/R,t,0.98,ASSUMED,,Pilot simulation calibration,Provisional simulation assumption; zero is not biological absence.
+pilot-11-v1,showring-color-v1,QK,T/R,TR,0.15,ASSUMED,,Pilot simulation calibration,Provisional simulation assumption; zero is not biological absence.
+pilot-11-v1,showring-color-v1,QK,T/R,T,0.20,ASSUMED,,Pilot simulation calibration,Provisional simulation assumption; zero is not biological absence.
+pilot-11-v1,showring-color-v1,QK,T/R,t,0.65,ASSUMED,,Pilot simulation calibration,Provisional simulation assumption; zero is not biological absence.
+pilot-11-v1,showring-color-v1,DL,H,H,0,ASSUMED,,Pilot simulation calibration,Provisional simulation assumption; zero is not biological absence.
+pilot-11-v1,showring-color-v1,DL,H,h,1,ASSUMED,,Pilot simulation calibration,Provisional simulation assumption; zero is not biological absence.
+pilot-11-v1,showring-color-v1,PS,H,H,0,ASSUMED,,Pilot simulation calibration,Provisional simulation assumption; zero is not biological absence.
+pilot-11-v1,showring-color-v1,PS,H,h,1,ASSUMED,,Pilot simulation calibration,Provisional simulation assumption; zero is not biological absence.
+pilot-11-v1,showring-color-v1,QK,H,H,0,ASSUMED,,Pilot simulation calibration,Provisional simulation assumption; zero is not biological absence.
+pilot-11-v1,showring-color-v1,QK,H,h,1,ASSUMED,,Pilot simulation calibration,Provisional simulation assumption; zero is not biological absence.

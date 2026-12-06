@@ -9,7 +9,7 @@ import { describeColor } from "../../../packages/rules/engines/colorTerminology.
 import { assembleBreedColorProfile, assembleBreedColorProfiles, validateBreedColorAuthoring, type BreedColorCsvInputs } from "../server/services/breedColorReferenceData.service";
 
 const read = (path: string) => readFileSync(resolve(process.cwd(), path), "utf8");
-const production: BreedColorCsvInputs = { breeds: read("prisma/data/breeds.csv"), sources: read("prisma/data/breed_color_sources.csv"), evidence: read("prisma/data/breed_color_allele_evidence.csv"), frequencies: read("prisma/data/breed_color_founder_frequencies.csv"), spotting: read("prisma/data/breed_color_spotting_expression.csv"), terminology: read("prisma/data/breed_color_terminology.csv") };
+const production: BreedColorCsvInputs = { breeds: read("prisma/data/breeds.csv"), sources: read("prisma/data/breed_color_sources.csv").split(/\r?\n/)[0], evidence: read("prisma/data/breed_color_allele_evidence.csv").split(/\r?\n/)[0], frequencies: read("prisma/data/breed_color_founder_frequencies.csv").split(/\r?\n/)[0], spotting: read("prisma/data/breed_color_spotting_expression.csv").split(/\r?\n/)[0], terminology: read("prisma/data/breed_color_terminology.csv").split(/\r?\n/)[0] };
 const empty = validateBreedColorAuthoring(production);
 const selection = { datasetRevision: "test-v1", genotypeVersion: COLOR_GENOTYPE_V1, phenotypeVersion: COLOR_PHENOTYPE_V1 };
 assert.throws(() => assembleBreedColorProfile(empty, { ...selection, breedCode2: "LR" }), /breed_color_founder_frequencies.csv.*missing frequency/);
@@ -48,5 +48,16 @@ assert.throws(() => assembleBreedColorProfile(validateBreedColorAuthoring({ ...i
 assert.throws(() => validateBreedColorAuthoring({ ...input, frequencies: input.frequencies.replace("MEASURED,example-1", "MEASURED,missing") }), /unknown evidence_id/);
 assert.throws(() => validateBreedColorAuthoring({ ...input, spotting: input.spotting.replace("synthetic-1", "missing") }), /unknown source_id/);
 assert.throws(() => assembleBreedColorProfiles(data, selection, []), /at least one breed/);
-assert.deepEqual(production, { breeds: read("prisma/data/breeds.csv"), sources: read("prisma/data/breed_color_sources.csv"), evidence: read("prisma/data/breed_color_allele_evidence.csv"), frequencies: read("prisma/data/breed_color_founder_frequencies.csv"), spotting: read("prisma/data/breed_color_spotting_expression.csv"), terminology: read("prisma/data/breed_color_terminology.csv") });
+const pilotData = validateBreedColorAuthoring({ breeds: read("prisma/data/breeds.csv"), sources: read("prisma/data/breed_color_sources.csv"), evidence: read("prisma/data/breed_color_allele_evidence.csv"), frequencies: read("prisma/data/breed_color_founder_frequencies.csv"), spotting: read("prisma/data/breed_color_spotting_expression.csv"), terminology: read("prisma/data/breed_color_terminology.csv") });
+const pilots = assembleBreedColorProfiles(pilotData, { ...selection, datasetRevision: "pilot-11-v1" }, ["LR", "GR", "WV", "DP", "GW", "AS", "BC", "GD", "DL", "PS", "QK"]);
+assert.equal(pilots.length, 11);
+const wv = pilots.find((profile) => profile.breed.breedCode2 === "WV")!;
+const dalmatian = pilots.find((profile) => profile.breed.breedCode2 === "DL")!;
+for (const intensity of ["VERY_LOW", "LOW", "MEDIUM", "HIGH", "VERY_HIGH"] as const) {
+  assert.equal(describeColor({ ...phenotype, visibleEumelaninPigment: null, pattern: "RECESSIVE_RED", phaeomelaninIntensity: intensity, whiteSpotting: "NONE" }, wv.terminology), "Golden Rust");
+}
+const spotted = { ...phenotype, pattern: "SOLID_EUMELANIN", phaeomelaninIntensity: null, whiteSpotting: "EXTREME_WHITE", tickingRoaning: "ROANING" } as const;
+assert.equal(describeColor(spotted, dalmatian.terminology), "Black spotted");
+assert.equal(describeColor({ ...spotted, visibleEumelaninPigment: "BROWN" }, dalmatian.terminology), "Liver spotted");
+assert.notEqual(describeColor({ ...spotted, visibleEumelaninPigment: "DILUTED_BLACK" }, dalmatian.terminology), "Black spotted");
 console.log("Breed Color reference-data integration regression passed.");

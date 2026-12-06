@@ -19,7 +19,7 @@ const other = { ...phenotype, whiteSpotting: "IRISH" as const };
 assert.equal(records.length, 4);
 assert.equal(records[0].colorId, identifyColor(phenotype));
 assert.equal(records[1].colorId, identifyColor(other));
-assert.deepEqual(parse(read("prisma/data/breed_color_terminology.csv")), []);
+assert.deepEqual(parse(read("prisma/data/breed_color_terminology.csv").split(/\r?\n/)[0]), []);
 const profile = { datasetRevision: "test-v1", phenotypeVersion: COLOR_PHENOTYPE_V1, breedCode2: "LR" };
 const context = assembleBreedColorTerminologyContext(records, profile);
 assert.equal(describeColor(phenotype, context), "Example shared name");

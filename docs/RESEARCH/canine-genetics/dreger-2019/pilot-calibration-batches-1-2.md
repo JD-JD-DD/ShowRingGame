@@ -1,6 +1,8 @@
 # Pilot Color calibration: batches 1 and 2
 
-Research proposal for owner review and later Stage 9F.2b authoring; not canonical reference data or approval to import it. Frequencies are provisional independent-locus founder sampling probabilities, not claims about population measurements. Zero means not sampled, not genetically impossible. Synthetic generation and Alpha review must precede final calibration. The observations below refer to the [pilot evidence worksheet](derived/pilot_calibration_evidence.csv) and its [allele crosswalk](derived/allele_crosswalk.csv); preserve population labels and do not add combined samples to subgroups.
+Research proposals provisionally accepted for synthetic testing and authored under canonical dataset revision `pilot-11-v1`; this does not approve dog initialization or database import. Frequencies are provisional independent-locus founder sampling probabilities, not claims about population measurements. Zero means not sampled, not genetically impossible. Synthetic generation and Alpha review must precede final calibration. The observations below refer to the [pilot evidence worksheet](derived/pilot_calibration_evidence.csv) and its [allele crosswalk](derived/allele_crosswalk.csv); preserve population labels and do not add combined samples to subgroups.
+
+The authored v1 terminology maps ordinary WV red intensity states to Golden Rust, retaining a minimal-white qualifier where applicable. DL black and liver spotted names apply only to exact modeled solid-pigment, extreme-white and roaning combinations; other patterns and pigments use the generic fallback. These labels are functional approximations, not a claim that ordinary roaning and Dalmatian spots are biologically identical. V1 cannot model Dalmatian spot size, placement or age-dependent development, Poodle progressive greying, or precise mantle markings. Cocker competition varieties remain a separate future release. Other unsupported breed-specific labels use generic descriptions.
 
 ## Batch 1: consolidated provisional profiles
 
@@ -138,3 +140,51 @@ Candidate genotype proportions assume independent random pairing. For AS, M/m=32
 Independent locus sampling may create materially unrealistic AS/BC combinations across working and show populations and GD combinations across historically selected color families, including harlequin potential without merle and an excess of unsuitable H/H candidate founders. GD pigment, E/K/A, M/H and spotting associations deserve particular synthetic review; exact target frequencies, any founder correlations and the viability-conditioned distribution remain owner decisions for Stage 9F.3. Do not infer that nonstandard phenotypes are unavailable or require artificially adjusted offspring distributions. The model's advanced merle, precise mantle, and breed-dependent spotting limits are not solved by frequency choices.
 
 Retain Batch 2 synthetic tests: DP tan-point versus saddle expression, mask, dilution distribution and unresolved MITF evidence; GW solid versus spotted prevalence, liver versus black distribution, and ticking/roaning expression. Review all Batch 3 allocations, broad terminology and the GD H=.15 choice before authoring.
+
+## Batch 4: founder profile proposals
+
+These provisional profiles are for owner review and synthetic testing, not canonical authoring. Values follow the allele order shown. **ESTIMATED** denotes an evidence-informed simulation choice, and **ASSUMED** denotes an explicit choice without adequate breed-specific frequency evidence. No proposed row claims to be a MEASURED or INFERRED population frequency. Zero is a sampling choice, not proof of absence. Preserve separate research populations and do not add combined observations to their subgroups.
+
+| Locus and allele order | DL Dalmatian | Basis | PS Standard Poodle | Basis | QK Cocker Spaniel | Basis |
+| --- | --- | --- | --- | --- | --- | --- |
+| A: DY, SY, AG, BS, BB, a | .01, .01, .08, .20, .65, .05 | ESTIMATED | .15, .12, .03, .15, .30, .25 | ESTIMATED | .02, .02, .02, .16, .60, .18 | ESTIMATED |
+| B: B, b | .60, .40 | ESTIMATED | .90, .10 | ESTIMATED | .70, .30 | ESTIMATED |
+| D: D, d | .99, .01 | ASSUMED | .90, .10 | ASSUMED | .98, .02 | ASSUMED |
+| E: Em, E, e | .55, .40, .05 | ESTIMATED | .11, .28, .61 | ESTIMATED | .14, .32, .54 | ESTIMATED |
+| K: KB, kbr, ky | .96, .01, .03 | ESTIMATED | .90, .01, .09 | ESTIMATED | .45, .01, .54 | ESTIMATED |
+| M: M, m | 0, 1 | ASSUMED | 0, 1 | ASSUMED | 0, 1 | ASSUMED |
+| S: S, si, sp, sw | 0, 0, .05, .95 | ASSUMED | .80, .08, .12, 0 | ASSUMED | .45, .05, .50, 0 | ESTIMATED |
+| I: IH, IM, IL | .40, .45, .15 | ASSUMED | .20, .40, .40 | ASSUMED | .30, .45, .25 | ASSUMED |
+| T/R: TR, T, t | 1, 0, 0 | ASSUMED | 0, .02, .98 | ASSUMED | .15, .20, .65 | ASSUMED |
+| H: H, h | 0, 1 | ASSUMED | 0, 1 | ASSUMED | 0, 1 | ASSUMED |
+
+**Research and uncertainty.** DL uses verified DALM combined S2, not a sum of combined and UK/US subgroup observations: TYRP1 B=.60/bs=.40 (n=46), MC1R EM=.55/E=.40/e=.04 (n=46; rounded total .99), K combined KB-or-kbr=.97/ky=.03 (n=46), MITF S=0/sp=1 (n=46). S2 does not establish the proposed functional sw frequency or T/R genotype. PS uses verified SPOO only: B=.90/bs=.09/bc=.01 (n=86), EM=.11/E=.28/e=.61 (n=83), K combined=.91/ky=.09 (n=86), MITF S=.94/sp=.06 (n=86). QK uses verified ACKR: B=.70/bs=.07/bc=.22 (n=83; rounded total .99), EM=.14/E=.32/e=.54 (n=84), K combined=.46/ky=.54 (n=84), MITF S=.45/sp=.55 (n=83). The worksheet and allele crosswalk preserve the source observations and their population context. Proposed K splits, historical ASIP-to-modern functional A approximations, and functional S estimates do not follow uniquely from the S2 marker calls. None of the calculated or assumed sampling values is a measured founder frequency.
+
+I values are additive functional simulation assumptions, distinct from D dilution and not literal molecular measurements. The T/R and D values are unmeasured proposals; M/H zeroes do not establish absence. Selection and working/show population differences can create correlations not captured by independent-locus sampling. Review the probabilities through synthetic tests; do not infer standard acceptance, breeding compatibility or competition classification.
+
+### Batch 4: S expression contexts
+
+All ten mappings per breed are **ASSUMED** functional contexts, including states not sampled in the proposed founders. They are not direct molecular conversions or exact coverage rules.
+
+| S state | DL | PS | QK |
+| --- | --- | --- | --- |
+| S/S | NONE | NONE | NONE |
+| S/si | MINIMAL | MINIMAL | MINIMAL |
+| S/sp | PIEBALD | PIEBALD | PIEBALD |
+| S/sw | EXTREME_WHITE | EXTREME_WHITE | EXTREME_WHITE |
+| si/si | IRISH | IRISH | IRISH |
+| si/sp | PIEBALD | PIEBALD | PIEBALD |
+| si/sw | EXTREME_WHITE | EXTREME_WHITE | EXTREME_WHITE |
+| sp/sp | EXTREME_WHITE | PIEBALD | PIEBALD |
+| sp/sw | EXTREME_WHITE | EXTREME_WHITE | EXTREME_WHITE |
+| sw/sw | EXTREME_WHITE | EXTREME_WHITE | EXTREME_WHITE |
+
+### Batch 4: expected outcomes and expression limitations
+
+Candidate component projections below assume independent random allele pairing and no additional selection; they are not measured phenotype distributions. Spotting, epistasis and masked pigment mean pigment genotypes do not always equal visible colors.
+
+- **DL:** B-dominant 84%, bb 16%; ee .25%. All proposed S pairs map to EXTREME_WHITE and TR/TR to ROANING. Black-spotted and liver-spotted descriptions are the desired common terminology; uncommon or nonstandard potential includes recessive-red and dilute pigment, but the rates are assumptions. [Research on USH2A](https://pmc.ncbi.nlm.nih.gov/articles/PMC7987146/) associates a roaning-related mechanism with Dalmatian spotting and discusses additional spot-size modification and age-dependent development. This does not establish that Dalmatian spots are ordinary roan or ticking, or that TR=1 is an observed founder frequency. **Material expression limitation:** v1 can express broad S-derived white plus TICKING/ROANING, but cannot represent characteristic distinct spot size, distribution, modifier effects, or post-birth spot development. Generic fallback says roaning, not Dalmatian spots. A breed-specific name could improve terminology but would not supply the missing genetic expression or age behavior; mapping every such identifier to “spotted” could misdescribe other outcomes. Owner decision is needed before treating the model as an adequate Dalmatian phenotype.
+- **PS:** B-dominant 99%, bb 1%, dd 1%, ee 37.21%; proposed S context yields 22.56% PIEBALD. Black, brown, red/cream and parti-color are possible; dilute and other patterned states are less common in this proposal. Color intensity is not progressive greying. V1 cannot distinguish age-related silver/blue greying from an otherwise identical non-greying dog, model its onset, or reliably distinguish age-based silver from D-diluted blue solely by a display name. [Pigmentation review](https://onlinelibrary.wiley.com/doi/10.1111/age.13154) discusses progressive greying and its complexity. Keep Standard Poodle identity and SPOO scope unchanged.
+- **QK:** B-dominant 91%, bb 9%, ee 29.16%; the proposed S context yields 75% PIEBALD, with T/R applying only to non-NONE spotting. Solid black, brown, red/buff, tan-point, parti-color, ticked and roan descriptions are possible; proportions need synthetic review and are not claims of real prevalence. [AKC Cocker information](https://www.akc.org/dog-breeds/cocker-spaniel/) and [Canadian Kennel Club American Cocker descriptions](https://ckc.ca/en/breed/american-cocker-spaniel/) provide terminology, not founder allele frequencies. Competition divisions remain a separately approved future release and are not modeled here.
+
+Owner decisions: assess the DL expression limitation and whether a later scoped modeling stage is needed; approve or revise the three profiles, particularly DL S/T/R assumptions, PS progressive-greyscale limitation and QK solid-versus-parti calibration. Preserve all earlier pilot profiles and synthetic-testing priorities. No canonical reference data, compliance, viability or competition rules are introduced by this proposal.

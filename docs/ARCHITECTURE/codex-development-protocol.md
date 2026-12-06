@@ -82,6 +82,18 @@ Execution limitations do not prevent independent source implementation. If an es
 
 For changes covered by the consumer necessity assessment, implementation reports must distinguish work eliminated, work optimized, work displaced elsewhere, and new maintenance obligations. Separate measured improvements, with their workload and measurement limitations, from unverified expectations; report unmet stop criteria or unavailable baselines.
 
+### Simulation Correctness and Alpha Calibration
+
+Development is responsible for correct implementation of approved mechanics and interactions between simulation systems, deterministic reproducibility where required, data integrity and historical preservation, evidence-informed initial calibration, transparent documentation of assumptions, and detection of materially unrealistic outcomes.
+
+Alpha testing is intended to evaluate realism through actual gameplay, identify unexpected simulation outcomes and calibration weaknesses, contribute breed-specific and domain-specific knowledge, evaluate gameplay balance and usability, and inform evidence-supported refinements.
+
+Distinguish implementation defects from calibration concerns. A mechanic operating incorrectly is a defect; an accurately implemented mechanic producing an unexpected outcome may instead indicate a calibration issue or legitimate natural variation. Do not treat every unexpected or undesirable outcome as a software defect. Evaluate Alpha feedback case by case, using supporting evidence to distinguish defects, incorrect assumptions, calibration concerns, and legitimate variation.
+
+Prioritize correct mechanics over exhaustive pre-release calibration. Establish reasonable, defensible initial values without requiring scientific precision where reliable population evidence is unavailable; do not delay otherwise functional systems solely to perfect provisional values. Use synthetic validation to establish mechanical correctness and detect materially unrealistic outcomes rather than requiring exact replication of real-world population statistics.
+
+The planned population reset offers an opportunity for substantial approved calibration corrections. This principle does not authorize rewriting historical records or disregarding existing validation and release requirements. It applies across simulation domains, including genetics, breeding, health, grooming, handling, judging, lifecycle, and economics.
+
 ## 12. Documentation Change Rules
 
 Update architecture documentation only when domain ownership, canonical rule/service authority, persistence ownership/type, history semantics, established pattern, dependency, guardrail invariant, or durable decision genuinely changes. Update the Master File for deliberate design changes; ADRs for durable choices with meaningful alternatives; runbooks for operational procedures. Ordinary localized work should not churn documentation. Apply the proportional thresholds in [Documentation Maintenance](documentation-maintenance.md).
