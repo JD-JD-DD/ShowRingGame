@@ -38,3 +38,16 @@ Authoring permits incomplete profiles. Before initialization, select a breed, ge
 **DOCUMENTED** denotes established breed terminology supported by a source and requires at least one valid source ID. **DESCRIPTIVE** denotes deliberately selected descriptive terminology and may omit sources. Separate multiple source IDs with `|`; every record requires a naming rationale. Several identifiers can share one display name, and different breed or revision contexts can name an identical identifier differently.
 
 Context assembly selects one breed, phenotype version, and revision. Missing mappings and empty contexts are valid and use the existing generic descriptive fallback. These names do not establish allele availability, founder frequencies, or standard acceptance; no exhaustive terminology coverage is required.
+
+## Unified validation and profile assembly
+
+`breedColorReferenceData.service.ts` accepts the canonical breed catalog and five Color CSV contents, validates them once in dependency order, and returns the validated authoring dataset. Header-only and incomplete research datasets are valid at this boundary. It performs no file reads or database operations. `assembleBreedColorProfile` selects a canonical breed, genotype version, phenotype version, and dataset revision explicitly; it requires complete founder frequencies and spotting mappings and returns those together with breed identity and the existing expression and terminology contexts. `assembleBreedColorProfiles` applies the same selection to an explicitly supplied collection of breed codes. Empty terminology remains valid. Simulation datasets must match the selected revision; cited research evidence retains its independent revision. Neither function selects a latest revision or normalizes missing data.
+
+For owner-operated validation from `apps/web`, using the installed workspace tools:
+
+```powershell
+node ../../node_modules/tsx/dist/cli.mjs scripts/validateBreedColorReferenceData.ts authoring
+node ../../node_modules/tsx/dist/cli.mjs scripts/validateBreedColorReferenceData.ts readiness <dataset_revision> <genotype_version> <phenotype_version> <breed_code2> [breed_code2 ...]
+```
+
+The readiness arguments are placeholders to replace with explicit approved values; no profile is currently populated. The equivalent package command is `pnpm run validate:breed-color --` followed by the same arguments. The command reads the catalog and five files once per invocation and does not mutate data or access the database.
