@@ -8,6 +8,7 @@ export * from "./colorGenotype.engine";
 export * from "./colorAlleles.engine";
 export * from "./colorExpression.engine";
 export * from "./colorInheritance.engine";
+export * from "./colorNormalization.engine";
 export * from "./coi.engine";
 export * from "./directionalCategory.engine";
 // export * from "./death.engine";

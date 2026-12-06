@@ -274,6 +274,8 @@ White-spotting expression composes the Merle phenotype using an explicitly suppl
 
 The simplified T/R expression layer applies ticking or roaning only where S-derived white spotting is present. M/H depigmentation and low pigment intensity do not independently activate it; density, age-dependent changes, breed-specific modifiers, and physical boundaries remain deferred.
 
+`colorNormalization.engine.ts` derives a separate visible-eumelanin component from structured expression. It describes broad coat pigment applicability before exact marking coverage or physical placement; S spotting, including extreme white, does not by itself suppress pigment in this stage. The underlying expression is retained unchanged, and this component is not a complete visible Color classification.
+
 ### Boundary notes
 
 Genetics is independently represented in shared rules and dedicated services. Player-visible categories are assembled through `dogVisibleCategories.service.ts` and presentation helpers; Stage 2 therefore does not assign visible phenotype presentation to Genetics.
