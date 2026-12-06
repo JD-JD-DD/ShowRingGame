@@ -3,8 +3,9 @@
 import csv
 import argparse
 import json
+import hashlib
 from decimal import Decimal, InvalidOperation
-from collections import defaultdict
+from collections import Counter, defaultdict
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent
@@ -132,11 +133,28 @@ def main():
             codes = prepared_batch(DERIVED / f"calibration_batch_10b_{batch_number}.json", released_names, coverage, output)
             if set(prepared) & codes: raise ValueError("A breed occurs in multiple calibration batches.")
             prepared.update({code: batch_number for code in codes})
+        # A matching manifest is emitted only after the canonical authoring and readiness
+        # authorities have validated this exact set of CSV bytes; it is not activation.
+        release_revision = "release-1b-initial-v1"
+        data_dir = REPO / "apps/web/prisma/data"
+        freq_file = data_dir / "breed_color_founder_frequencies.csv"
+        spot_file = data_dir / "breed_color_spotting_expression.csv"
+        with freq_file.open(encoding="utf-8-sig", newline="") as f: authored_freq = Counter(r["breed_code2"] for r in csv.DictReader(f) if r["dataset_revision"] == release_revision)
+        with spot_file.open(encoding="utf-8-sig", newline="") as f: authored_spot = Counter(r["breed_code2"] for r in csv.DictReader(f) if r["dataset_revision"] == release_revision)
+        manifest_path = DERIVED / "initial_release_readiness.json"
+        manifest_ok = False
+        if manifest_path.exists():
+            manifest = json.loads(manifest_path.read_text(encoding="utf-8"))
+            expected_target = {code for code in selected_codes if coverage[code]["verified_research_populations"]}
+            expected_files = {"breed_color_sources.csv", "breed_color_allele_evidence.csv", "breed_color_founder_frequencies.csv", "breed_color_spotting_expression.csv", "breed_color_terminology.csv"}
+            hashes = manifest.get("canonicalCsvSha256", {})
+            manifest_ok = (manifest.get("revision") == release_revision and manifest.get("genotypeVersion") == "showring-color-v1" and manifest.get("phenotypeVersion") == "showring-color-phenotype-v1" and set(manifest.get("breedCodes", [])) == expected_target and len(manifest.get("breedCodes", [])) == len(expected_target) and set(hashes) == expected_files and all(hashlib.sha256((data_dir / name).read_bytes()).hexdigest() == value for name, value in hashes.items()))
         for code in selected_codes:
             cov = coverage[code]
             selected_rows = [r for r in output if r["breed_code2"] == code and r["evidence_status"] == "PUBLISHED_OBSERVATION" and r["identity_classification"] != "AMBIGUOUS"]
             present = {r["canonical_locus"] for r in selected_rows}
-            progress.append(dict(breed_code2=code, breed_name=names[code], pilot_profile="COMPLETED" if code in PILOTS else "NOT_PILOT", verified_dreger_correspondence="YES" if cov["verified_research_populations"] else "NO", initial_release_scope="TARGET_RESEARCH_SUPPORTED" if cov["verified_research_populations"] else "DEFERRED_RESEARCH_BACKLOG", correspondence_status=cov["overall_research_coverage"], unresolved_correspondence=cov["outstanding_identity_questions"], verified_populations=cov["verified_research_populations"], candidate_populations=cov["candidate_research_populations"], loci_with_verified_s2=" | ".join(locus for locus in LOCI if locus in present), loci_without_verified_s2=" | ".join(locus for locus in LOCI if locus not in present), additional_evidence_required="YES; S2 is partial and mapping or population calibration requires review", calibration_status="PILOT_ACCEPTED_PROVISIONAL" if code in PILOTS else f"BATCH_10B_{prepared[code]}_ACCEPTED_PROVISIONAL" if prepared.get(code) in (1, 2) else f"BATCH_10B_{prepared[code]}_PREPARED_PROVISIONAL" if prepared.get(code) in (3, 4) else "NOT_STARTED"))
+            authored = authored_freq[code] == 30 and authored_spot[code] == 10
+            progress.append(dict(breed_code2=code, breed_name=names[code], pilot_profile="COMPLETED" if code in PILOTS else "NOT_PILOT", verified_dreger_correspondence="YES" if cov["verified_research_populations"] else "NO", initial_release_scope="TARGET_RESEARCH_SUPPORTED" if cov["verified_research_populations"] else "DEFERRED_RESEARCH_BACKLOG", correspondence_status=cov["overall_research_coverage"], unresolved_correspondence=cov["outstanding_identity_questions"], verified_populations=cov["verified_research_populations"], candidate_populations=cov["candidate_research_populations"], loci_with_verified_s2=" | ".join(locus for locus in LOCI if locus in present), loci_without_verified_s2=" | ".join(locus for locus in LOCI if locus not in present), additional_evidence_required="YES; S2 is partial and mapping or population calibration requires review", calibration_status="PILOT_ACCEPTED_PROVISIONAL" if code in PILOTS else f"BATCH_10B_{prepared[code]}_ACCEPTED_PROVISIONAL" if prepared.get(code) in (1, 2) else f"BATCH_10B_{prepared[code]}_PREPARED_PROVISIONAL" if prepared.get(code) in (3, 4) else "NOT_STARTED", canonical_data_status="AUTHORED" if authored else "INCOMPLETE" if authored_freq[code] or authored_spot[code] else "NOT_AUTHORED", reference_data_readiness="VALIDATED" if authored and manifest_ok and cov["verified_research_populations"] else "NOT_VALIDATED", production_activation_status="PENDING" if cov["verified_research_populations"] else "DEFERRED"))
         with (DERIVED / "catalog_research_progress.csv").open("w", encoding="utf-8", newline="") as f:
             writer = csv.DictWriter(f, fieldnames=list(progress[0]), lineterminator="\n"); writer.writeheader(); writer.writerows(progress)
     print(f"Breeds={len(selected_codes)}; loci per breed={len(LOCI)}; rows={len(output)}; missing or unverified rows={sum(r['evidence_status'] != 'PUBLISHED_OBSERVATION' for r in output)}; output={output_name}")
