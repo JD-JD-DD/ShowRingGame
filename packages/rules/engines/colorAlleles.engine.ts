@@ -4,10 +4,12 @@ import { assertColorGenotype, COLOR_GENOTYPE_V1, type ColorGenotypeV1 } from "./
 export const COLOR_ALLELES_V1 = {
   B: { gene: "TYRP1", dominant: "B", recessive: "b", dominantState: "black eumelanin", recessiveState: "brown eumelanin" },
   D: { gene: "MLPH", dominant: "D", recessive: "d", dominantState: "dense pigment", recessiveState: "diluted pigment" },
+  E: { gene: "MC1R", dominance: ["Em", "E", "e"], meanings: { Em: "melanistic mask potential", E: "normal eumelanin expression permitted", e: "recessive red" } },
+  K: { gene: "CBD103", dominance: ["KB", "kbr", "ky"], meanings: { KB: "dominant eumelanin expression", kbr: "brindle potential", ky: "Agouti pattern expression permitted" } },
 } as const;
 
 export type DefinedColorLocusV1 = keyof typeof COLOR_ALLELES_V1;
-export type ColorLocusStateV1 = typeof COLOR_ALLELES_V1[DefinedColorLocusV1]["dominantState" | "recessiveState"];
+export type ColorLocusStateV1 = typeof COLOR_ALLELES_V1.B["dominantState" | "recessiveState"] | typeof COLOR_ALLELES_V1.D["dominantState" | "recessiveState"] | typeof COLOR_ALLELES_V1.E.dominance[number] | typeof COLOR_ALLELES_V1.K.dominance[number];
 
 function definition(version: string, locus: string) {
   if (version !== COLOR_GENOTYPE_V1) throw new Error("Unsupported Color genotype version.");
@@ -17,7 +19,8 @@ function definition(version: string, locus: string) {
 
 function validatePair(version: string, locus: string, alleles: unknown) {
   const rule = definition(version, locus);
-  if (!Array.isArray(alleles) || alleles.length !== 2 || !alleles.every((allele) => allele === rule.dominant || allele === rule.recessive)) {
+  const allowed: readonly string[] = "dominance" in rule ? rule.dominance : [rule.dominant, rule.recessive];
+  if (!Array.isArray(alleles) || alleles.length !== 2 || !alleles.every((allele) => allowed.includes(allele))) {
     throw new Error(`Unsupported allele pair for Color locus ${locus}.`);
   }
   return rule;
@@ -34,5 +37,6 @@ export function assertDefinedColorAlleles(value: unknown): asserts value is Colo
 /** Resolves one defined locus without changing or discarding either inherited allele. */
 export function resolveColorLocusV1(version: string, locus: DefinedColorLocusV1, alleles: readonly [string, string]): ColorLocusStateV1 {
   const rule = validatePair(version, locus, alleles);
+  if ("dominance" in rule) return rule.dominance.find((allele) => alleles.includes(allele))!;
   return alleles.includes(rule.dominant) ? rule.dominantState : rule.recessiveState;
 }
