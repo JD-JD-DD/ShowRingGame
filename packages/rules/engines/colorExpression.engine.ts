@@ -4,6 +4,12 @@ import type { ColorGenotypeV1 } from "./colorGenotype.engine";
 export type EumelaninPigment = "BLACK" | "BROWN" | "DILUTED_BLACK" | "DILUTED_BROWN";
 export type BaseCoatPattern = "RECESSIVE_RED" | "SOLID_EUMELANIN" | "DOMINANT_YELLOW" | "SHADED_YELLOW" | "AGOUTI" | "BLACK_SADDLE" | "BLACK_BACK";
 export type BaseCoatPatternResult = { pattern: BaseCoatPattern; maskApplicable: boolean; brindleApplicable: boolean };
+export type BaseColorPhenotype = BaseCoatPatternResult & { eumelaninPigment: EumelaninPigment };
+
+/** Composes underlying pigment and pattern potential without exposing genotype. */
+export function resolveBaseColorPhenotype(genotype: ColorGenotypeV1): BaseColorPhenotype {
+  return { eumelaninPigment: resolveEumelaninPigment(genotype), ...resolveBaseCoatPattern(genotype) };
+}
 
 /** Resolves E/K/A pattern potential; it is not a final visible Color. */
 export function resolveBaseCoatPattern(genotype: ColorGenotypeV1): BaseCoatPatternResult {

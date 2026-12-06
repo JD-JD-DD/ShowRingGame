@@ -1,6 +1,6 @@
 import assert from "node:assert/strict";
 import { COLOR_GENOTYPE_V1, COLOR_GENOTYPE_V1_LOCI, serializeColorGenotype, type ColorGenotypeV1, type ColorLocusV1 } from "../engines/colorGenotype.engine";
-import { resolveBaseCoatPattern, resolveEumelaninPigment } from "../engines/colorExpression.engine";
+import { resolveBaseCoatPattern, resolveBaseColorPhenotype, resolveEumelaninPigment } from "../engines/colorExpression.engine";
 
 const pairs: Record<ColorLocusV1, readonly [string, string]> = {
   A: ["DY", "a"], B: ["B", "b"], D: ["D", "d"], E: ["E", "e"], K: ["KB", "ky"],
@@ -67,4 +67,31 @@ assert.deepEqual(resolveBaseCoatPattern(replace(replace(heterozygous, "K", ["KB"
 assert.throws(() => resolveBaseCoatPattern(replace(heterozygous, "A", ["invalid", "a"])), /Unsupported allele/);
 assert.throws(() => resolveBaseCoatPattern(replace(heterozygous, "D", ["invalid", "d"])), /Unsupported allele/);
 assert.throws(() => resolveBaseCoatPattern({ ...heterozygous, loci: heterozygous.loci.filter((entry) => entry.locus !== "E") }), /Missing Color locus/);
-console.log("Color B/D and E/K/A expression checks passed.");
+
+const pigmentCases = [
+  { b: ["B", "b"], d: ["D", "d"], pigment: "BLACK" },
+  { b: ["b", "b"], d: ["D", "d"], pigment: "BROWN" },
+  { b: ["B", "b"], d: ["d", "d"], pigment: "DILUTED_BLACK" },
+  { b: ["b", "b"], d: ["d", "d"], pigment: "DILUTED_BROWN" },
+] as const;
+const patternCases = [
+  { e: ["e", "e"], k: ["ky", "ky"], a: ["a", "a"], pattern: "RECESSIVE_RED" },
+  { e: ["E", "E"], k: ["KB", "ky"], a: ["DY", "DY"], pattern: "SOLID_EUMELANIN" },
+  ...Object.entries(aPatterns).filter(([a]) => a !== "a").map(([a, pattern]) => ({ e: ["Em", "e"] as const, k: ["kbr", "ky"] as const, a: [a, a] as const, pattern })),
+] as const;
+assert.equal(patternCases.length, 7);
+for (const pigment of pigmentCases) for (const pattern of patternCases) {
+  let current = replace(replace(genotype, "B", pigment.b), "D", pigment.d);
+  current = replace(replace(replace(current, "E", pattern.e), "K", pattern.k), "A", pattern.a);
+  const before = serializeColorGenotype(current);
+  const resolved = resolveBaseColorPhenotype(current);
+  assert.deepEqual(resolved, { eumelaninPigment: resolveEumelaninPigment(current), ...resolveBaseCoatPattern(current) });
+  assert.equal(resolved.eumelaninPigment, pigment.pigment);
+  assert.equal(resolved.pattern, pattern.pattern);
+  assert.deepEqual(Object.keys(resolved).sort(), ["brindleApplicable", "eumelaninPigment", "maskApplicable", "pattern"]);
+  assert.deepEqual(resolveBaseColorPhenotype(current), resolved);
+  assert.equal(serializeColorGenotype(current), before);
+}
+assert.deepEqual(resolveBaseColorPhenotype(heterozygous), { eumelaninPigment: "BLACK", pattern: "AGOUTI", maskApplicable: true, brindleApplicable: true });
+assert.throws(() => resolveBaseColorPhenotype(replace(genotype, "I", ["invalid", "IL"])), /Unsupported allele/);
+console.log("Color base phenotype expression checks passed.");
