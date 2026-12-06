@@ -1,6 +1,7 @@
 /** Offline synthetic analysis only: no database, production sampling, or lifecycle mutation. */
 import assert from "node:assert/strict";
 import { readFileSync } from "node:fs";
+import { createHash } from "node:crypto";
 import { resolve } from "node:path";
 import { COLOR_GENOTYPE_V1, COLOR_GENOTYPE_V1_LOCI, type ColorGenotypeV1, type ColorLocusV1 } from "../../../packages/rules/engines/colorGenotype.engine";
 import { assertDefinedColorAlleles, getColorAlleles } from "../../../packages/rules/engines/colorAlleles.engine";
@@ -11,13 +12,24 @@ import { identifyColor } from "../../../packages/rules/engines/colorIdentificati
 import { describeColor } from "../../../packages/rules/engines/colorTerminology.engine";
 import { assembleBreedColorProfiles, validateBreedColorAuthoring } from "../server/services/breedColorReferenceData.service";
 
-const SEED = "showring-pilot-9F3-v1";
+const release = process.argv.slice(2).includes("--release");
+assert(process.argv.slice(2).every((arg) => arg === "--release"), "Usage: analyzePilotColorPopulation.ts [--release]");
+const SEED = release ? "showring-release-10E-v1" : "showring-pilot-9F3-v1";
 const CANDIDATES = 10_000;
 const CHILDREN = 1_000;
-const BREEDS = ["LR", "GR", "WV", "DP", "GW", "AS", "BC", "GD", "DL", "PS", "QK"];
+const PILOT_BREEDS = ["LR", "GR", "WV", "DP", "GW", "AS", "BC", "GD", "DL", "PS", "QK"];
 const read = (name: string) => readFileSync(resolve(process.cwd(), "prisma/data", name), "utf8");
+const revision = release ? "release-1b-initial-v1" : "pilot-11-v1";
+const manifest = release ? JSON.parse(readFileSync(resolve(process.cwd(), "../../docs/RESEARCH/canine-genetics/dreger-2019/derived/initial_release_readiness.json"), "utf8")) as { revision: string; genotypeVersion: string; phenotypeVersion: string; breedCodes: string[]; canonicalCsvSha256: Record<string, string> } : null;
+if (manifest) {
+  assert.equal(manifest.revision, revision); assert.equal(manifest.genotypeVersion, COLOR_GENOTYPE_V1); assert.equal(manifest.phenotypeVersion, COLOR_PHENOTYPE_V1);
+  assert.equal(manifest.breedCodes.length, 187); assert.equal(new Set(manifest.breedCodes).size, 187);
+  for (const name of ["breed_color_sources.csv", "breed_color_allele_evidence.csv", "breed_color_founder_frequencies.csv", "breed_color_spotting_expression.csv", "breed_color_terminology.csv"]) assert.equal(createHash("sha256").update(read(name)).digest("hex"), manifest.canonicalCsvSha256[name], `Stale readiness manifest: ${name}`);
+}
+const BREEDS = manifest?.breedCodes ?? PILOT_BREEDS;
 const data = validateBreedColorAuthoring({ breeds: read("breeds.csv"), sources: read("breed_color_sources.csv"), evidence: read("breed_color_allele_evidence.csv"), frequencies: read("breed_color_founder_frequencies.csv"), spotting: read("breed_color_spotting_expression.csv"), terminology: read("breed_color_terminology.csv") });
-const profiles = assembleBreedColorProfiles(data, { datasetRevision: "pilot-11-v1", genotypeVersion: COLOR_GENOTYPE_V1, phenotypeVersion: COLOR_PHENOTYPE_V1 }, BREEDS);
+const profiles = assembleBreedColorProfiles(data, { datasetRevision: revision, genotypeVersion: COLOR_GENOTYPE_V1, phenotypeVersion: COLOR_PHENOTYPE_V1 }, BREEDS);
+assert.equal(profiles.length, BREEDS.length);
 
 // Addressed deterministic test randomness: every decision has a distinct stable address.
 function random01(address: string): number {
@@ -100,6 +112,10 @@ for (const profile of profiles) {
       const dam = parents[Math.floor(random01(`${breed}|g${generation}|${i}|dam-selection`) * parents.length)];
       const child = inheritColorGenotype({ sire, dam, random01: (locus, parent) => random01(`${breed}|g${generation}|${i}|${locus}|${parent}`) });
       assertDefinedColorAlleles(child);
+      if (release) {
+        const normalized = normalizeColorPhenotype(resolveColorPhenotypeWithTickingRoaning(child, profile.whiteSpotting));
+        identifyColor(normalized); describeColor(normalized, profile.terminology);
+      }
       for (const locus of COLOR_GENOTYPE_V1_LOCI) {
         const pair = locusPair(child, locus);
         assert(locusPair(sire, locus).includes(pair[0])); assert(locusPair(dam, locus).includes(pair[1]));
@@ -128,4 +144,4 @@ assert.equal(resolveColorPhenotypeWithTickingRoaning(brown, lr.whiteSpotting).eu
 const legacy = replace(carrier, "H", ["H", "H"]);
 const legacyChild = inheritColorGenotype({ sire: legacy, dam: carrier, random01: () => 0 });
 assert.deepEqual(locusPair(legacyChild, "H"), ["H", "h"]);
-console.log(JSON.stringify({ seed: SEED, revision: "pilot-11-v1", candidatesPerBreed: CANDIDATES, generations: 3, candidatesPerGeneration: CHILDREN, interpretation: "Raw candidates; H/H excluded only from illustrative cohorts. No double-merle viability assumption. Z scores are descriptive binomial sampling diagnostics, not automatic defect claims.", targeted: { hiddenRecessiveETransmittedAndExpressed: true, hiddenRecessiveBTransmittedAndExpressed: true, legacyHHTransmittedH: true }, breeds: output }, null, 2));
+console.log(JSON.stringify({ seed: SEED, revision, candidatesPerBreed: CANDIDATES, generations: 3, candidatesPerGeneration: CHILDREN, interpretation: "Raw candidates; H/H excluded only from illustrative cohorts. No double-merle viability assumption. Z scores are descriptive binomial sampling diagnostics, not automatic defect claims.", targeted: { hiddenRecessiveETransmittedAndExpressed: true, hiddenRecessiveBTransmittedAndExpressed: true, legacyHHTransmittedH: true }, breeds: output }, null, 2));
