@@ -34,7 +34,7 @@ async function main() {
           updateMany: async ({ where, data: update }: any) => { if (attempt.geneticViabilitySummary !== null || where.colorViabilityPolicy !== attempt.colorViabilityPolicy || where.colorDatasetRevision !== attempt.colorDatasetRevision) return { count: 0 }; attempt.geneticViabilitySummary = update.geneticViabilitySummary; return { count: 1 }; },
           update: async ({ data: update }: any) => { Object.assign(attempt, update); return attempt; },
         },
-        dog: { findMany: async ({ where }: any) => where.id.in.map((id: string) => ({ id, sireId: null, damId: null, coiPercent: 0 })), createMany: async ({ data: rows }: any) => { puppies = rows; return { count: rows.length }; } },
+        dog: { findMany: async ({ where, select }: any) => where.id.in.map((id: string) => select?.colorGenotype ? { ...(id === attempt.sireId ? attempt.sire : attempt.dam), breedCode2: attempt.breedCode2 } : { id, sireId: null, damId: null, coiPercent: 0 }), createMany: async ({ data: rows }: any) => { puppies = rows; return { count: rows.length }; } },
         dogRegistrationReservation: { createMany: async () => ({ count: 1 }) },
         litter: { findUnique: async () => null, create: async ({ data: row }: any) => ({ id: row.id }) },
         dogHealthConditionTruth: { findMany: async () => [], createMany: async () => ({ count: 1 }) },

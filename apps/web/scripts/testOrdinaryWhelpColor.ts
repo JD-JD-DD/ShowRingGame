@@ -6,7 +6,7 @@ import { COLOR_GENOTYPE_V1, COLOR_GENOTYPE_V1_LOCI, type ColorLocusV1 } from "..
 import { COLOR_PHENOTYPE_V1 } from "../../../packages/rules/engines/colorNormalization.engine";
 import { assembleBreedColorProfile, validateBreedColorAuthoring } from "../server/services/breedColorReferenceData.service";
 import { prepareColorPersistence } from "../server/services/colorPersistence.service";
-import { prepareOrdinaryWhelpColor, selectBreedingColorPolicy } from "../server/services/ordinaryWhelpColor.service";
+import { prepareOrdinaryWhelpColor, prepareWhelpColorForAttempt, selectBreedingColorPolicy } from "../server/services/ordinaryWhelpColor.service";
 
 const read = (name: string) => readFileSync(resolve(process.cwd(), "prisma/data", name), "utf8");
 const data = validateBreedColorAuthoring({ breeds: read("breeds.csv"), sources: read("breed_color_sources.csv"), evidence: read("breed_color_allele_evidence.csv"), frequencies: read("breed_color_founder_frequencies.csv"), spotting: read("breed_color_spotting_expression.csv"), terminology: read("breed_color_terminology.csv") });
@@ -52,6 +52,21 @@ async function main() {
   await assert.rejects(() => selectBreedingColorPolicy(selection), /parent.*missing/);
   parents = [{ id: "sire", breedCode2, ...viable }, { id: "dam", breedCode2, ...viable, colorGenotype: null as never }];
   await assert.rejects(() => selectBreedingColorPolicy(selection), /parental Color/);
+  // Simulate activation completing while a previously fetched attempt waits for the Breed lock.
+  const staleAttempt = { id: "attempt-1", sireId: "sire", damId: "dam", breedCode2, colorViabilityPolicy: null, colorDatasetRevision: null, sire: { colorGenotype: null, colorPhenotype: null, colorDatasetRevision: null }, dam: { colorGenotype: null, colorPhenotype: null, colorDatasetRevision: null } };
+  for (const pendingState of ["PENDING", "INITIALIZING"] as const) {
+    state = pendingState;
+    const readsBefore = parentReads;
+    const pending = await prepareWhelpColorForAttempt({ tx, attempt: staleAttempt, candidateCount: 1 });
+    assert.equal(pending.plan, undefined);
+    assert.equal(parentReads, readsBefore);
+  }
+  const sequence: string[] = [];
+  const activationTx = { $queryRaw: async () => { sequence.push("breed-lock"); return [{ colorActivationState: "ACTIVE", colorDatasetRevision: revision }]; }, dog: { findMany: async () => { sequence.push("parent-refresh"); return [{ id: "sire", breedCode2, ...viable }, { id: "dam", breedCode2, ...viable }]; } } } as unknown as Prisma.TransactionClient;
+  const refreshed = await prepareWhelpColorForAttempt({ tx: activationTx, attempt: staleAttempt, candidateCount: 1 });
+  assert.deepEqual(sequence, ["breed-lock", "parent-refresh"]);
+  assert.equal(refreshed.plan?.survivors.length, 1);
+  assert.equal(refreshed.plan?.summary.policy, "GRANDFATHERED");
   const source = readFileSync(resolve(process.cwd(), "server/services/breeding.service.ts"), "utf8");
   const whelp = source.slice(source.indexOf("async function resolveWhelpingAttempt"), source.indexOf("async function resolveDueBreedingProgress"));
   assert.match(whelp, /BreedingAttempt" WHERE "id" = \$\{attemptId\} FOR UPDATE/);

@@ -39,7 +39,7 @@ async function main() {
         },
         reproductiveEmergencyEvent: { findUnique: async () => null },
         dog: {
-          findMany: async ({ where }: { where: { id: { in: string[] } } }) => where.id.in.map((id) => ({ id, sireId: null, damId: null, coiPercent: 0 })),
+          findMany: async ({ where, select }: { where: { id: { in: string[] } }; select?: { colorGenotype?: boolean } }) => where.id.in.map((id) => select?.colorGenotype ? { ...(id === draft.sireId ? draft.sire : draft.dam), breedCode2: draft.breedCode2 } : { id, sireId: null, damId: null, coiPercent: 0 }),
           createMany: async ({ data: rows }: { data: Array<Record<string, unknown>> }) => { puppies = rows; return { count: rows.length }; },
         },
         dogRegistrationReservation: { createMany: async () => ({ count: 1 }) },
