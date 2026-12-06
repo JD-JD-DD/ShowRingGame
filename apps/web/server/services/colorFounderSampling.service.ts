@@ -1,9 +1,10 @@
 import { createHash } from "node:crypto";
-import { COLOR_ALLELES_V1, assertDefinedColorAlleles, getColorAlleles, resolveColorLocusV1 } from "../../../../packages/rules/engines/colorAlleles.engine";
+import { assertDefinedColorAlleles, getColorAlleles } from "../../../../packages/rules/engines/colorAlleles.engine";
 import { COLOR_GENOTYPE_V1, COLOR_GENOTYPE_V1_LOCI, type ColorGenotypeV1, type ColorLocusV1 } from "../../../../packages/rules/engines/colorGenotype.engine";
 import type { assembleBreedColorProfile } from "./breedColorReferenceData.service";
 import { validateFounderFrequencyProfile } from "./breedColorFounderFrequency.service";
 import { prepareColorPersistence } from "./colorPersistence.service";
+import { evaluateGeneticViability } from "./geneticViability.service";
 
 type BreedColorProfile = ReturnType<typeof assembleBreedColorProfile>;
 export type ColorFounderDraw = { founderId: string; locus: ColorLocusV1; copy: 0 | 1; attempt: number };
@@ -57,8 +58,7 @@ export function sampleFounderColor(args: {
     };
     const genotype: ColorGenotypeV1 = { version: COLOR_GENOTYPE_V1, loci: COLOR_GENOTYPE_V1_LOCI.map((locus) => ({ locus, alleles: [sample(locus, 0), sample(locus, 1)] })) };
     assertDefinedColorAlleles(genotype);
-    const h = genotype.loci.find((entry) => entry.locus === "H")!;
-    if (purpose === "FOUNDATION" && resolveColorLocusV1(genotype.version, "H", h.alleles) === COLOR_ALLELES_V1.H.states[2]) continue;
+    if (purpose === "FOUNDATION" && evaluateGeneticViability(genotype).classification === "EMBRYONIC_LOSS") continue;
     return { genotype, persistence: prepareColorPersistence({ breedCode2, genotype, profile }), attempts: attempt + 1 };
   }
   throw new Error(`Color founder: no viable candidate within ${maxAttempts} attempts.`);
