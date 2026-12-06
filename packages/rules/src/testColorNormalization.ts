@@ -68,6 +68,37 @@ for (const pattern of patternInputs) for (const m of mCases) for (const h of hCa
   count++;
 }
 assert.equal(count, 63);
+// Audit matrix: six base cases × three M × three H genotypes.
+const auditedPatterns = [
+  { name: "red", e: ["e", "e"], k: ["ky", "ky"], a: ["DY", "DY"] },
+  { name: "yellow", e: ["E", "E"], k: ["ky", "ky"], a: ["DY", "DY"] },
+  { name: "mask", e: ["Em", "Em"], k: ["ky", "ky"], a: ["DY", "DY"] },
+  { name: "brindle", e: ["E", "E"], k: ["kbr", "kbr"], a: ["DY", "DY"] },
+  { name: "shaded", e: ["E", "E"], k: ["ky", "ky"], a: ["SY", "SY"] },
+  { name: "solid", e: ["E", "E"], k: ["KB", "KB"], a: ["DY", "DY"] },
+] as const;
+let changed = 0; let unchanged = 0;
+for (const pattern of auditedPatterns) for (const m of mCases) for (const h of hCases) {
+  let current = replace(replace(replace(genotype, "E", pattern.e), "K", pattern.k), "A", pattern.a);
+  current = replace(replace(current, "M", m.alleles), "H", h.alleles);
+  const expression = resolveColorPhenotypeWithTickingRoaning(current, context);
+  const before = JSON.stringify(expression);
+  const originalVisible = m.expressed && pattern.name !== "red";
+  const originalHarlequin = originalVisible && h.modifier;
+  const previous = { merlePattern: originalHarlequin ? "HARLEQUIN" : originalVisible ? "MERLE" : "NONE", merleDepigmentation: m.double ? "EXTENSIVE_WHITE" : originalHarlequin ? "HARLEQUIN_PATTERN" : "NONE" };
+  const hidden = pattern.name === "yellow" && m.expressed;
+  const expected = hidden ? { merlePattern: "NONE", merleDepigmentation: m.double ? "EXTENSIVE_WHITE" : "NONE" } : previous;
+  const direct = normalizeMerleDepigmentation(expression);
+  assert.deepEqual(direct, expected);
+  const complete = normalizeColorPhenotype(expression);
+  assert.deepEqual({ merlePattern: complete.merlePattern, merleDepigmentation: complete.merleDepigmentation }, expected);
+  assert.equal(JSON.stringify(expression), before);
+  assert.equal(complete.whiteSpotting, expression.whiteSpotting);
+  assert.equal(complete.tickingRoaning, expression.tickingRoaning);
+  if (hidden) { assert.notDeepEqual(direct, previous); changed++; } else { assert.deepEqual(direct, previous); unchanged++; }
+}
+assert.equal(changed, 6);
+assert.equal(unchanged, 48);
 const red = replace(genotype, "E", ["e", "e"]);
 const redSingle = normalizeMerleDepigmentation(resolveColorPhenotypeWithTickingRoaning(replace(red, "M", ["M", "m"]), context));
 const redNonMerle = normalizeMerleDepigmentation(resolveColorPhenotypeWithTickingRoaning(replace(red, "M", ["m", "m"]), context));

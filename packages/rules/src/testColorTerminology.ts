@@ -34,6 +34,12 @@ const hiddenExpression: ColorPhenotypeWithTickingRoaning = { eumelaninPigment: "
 const hiddenDescription = describeColor(normalizeColorPhenotype(hiddenExpression), empty);
 assert.equal(hiddenDescription, "Red coat, medium red-yellow pigment intensity");
 assert.doesNotMatch(hiddenDescription, /brown|diluted|allele|genotype/i);
+for (const doubleMerlePotential of [false, true]) for (const harlequinApplicable of [false, true]) {
+  const expression = { ...hiddenExpression, pattern: "DOMINANT_YELLOW" as const, merleExpression: doubleMerlePotential ? "DOUBLE_MERLE" as const : "MERLE" as const, doubleMerlePotential, harlequinApplicable };
+  const description = describeColor(normalizeColorPhenotype(expression), empty);
+  assert.doesNotMatch(description, /merle pattern|harlequin pattern/i);
+  assert.equal(description.includes("extensive white depigmentation"), doubleMerlePotential);
+}
 for (const bad of ["", "  ", " bad ", "line\nbreak", 42]) assert.throws(() => describeColor(phenotype, { namesByColorId: { [id]: bad } } as unknown as ColorTerminologyContext), /name/);
 for (const badKey of ["not-json", "[]", JSON.stringify(["future"]), ` ${id}`, id.replace('"AGOUTI"', '"UNKNOWN"')]) assert.throws(() => describeColor(phenotype, { namesByColorId: { [badKey]: "Bad" } }), /identifier/);
 assert.throws(() => describeColor(phenotype, null as unknown as ColorTerminologyContext), /context/);

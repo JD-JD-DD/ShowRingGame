@@ -13,6 +13,14 @@ Evidence records have a unique stable `evidence_id`, `dataset_revision`, compati
 
 Retain separate records for independent, supporting, or conflicting observations. Do not automatically reconcile them, assign a missing-evidence default, or infer founder frequencies. Breed-standard acceptance does not establish genetic availability or absence. Founder populations are intended to be unrestricted natural populations with evidence-based calibration, independent of show-standard acceptance. Research, frequencies, and future competition or standard-compliance decisions are separate stages.
 
+## Breed research policy
+
+ShowRing simulates genetic inheritance and established breed populations rather than adjudicating breed purity or historical ancestry. Documented alleles circulating within established breed populations may be included regardless of disputed historical origins; historical outcrossing allegations alone are not grounds for genetic exclusion. Recent experimental crossbreeding alone does not establish allele availability within an established breed population. Allele inclusion requires supporting evidence, and uncertainty must remain explicitly documented.
+
+Founder frequencies should reflect realistic population prevalence using documented evidence and transparent simulation assumptions. Parent club positions on Color acceptance inform standard compliance, not genetic availability. Naturally occurring nonstandard Colors remain eligible for inheritance and registration under existing game rules. Show-standard disqualifications remain separate from genetic availability and breeding eligibility; all other existing eligibility rules continue to apply. ShowRing neither endorses nor condemns particular Color breeding programs.
+
+**Release communication requirement — Stage 17: Release validation and player feedback:** The Release 1B Color announcements on Discord and in the in-game Community must explicitly communicate ShowRing's neutral position on disputed Color origins, breed purity, genetic availability, and breed-standard acceptance, consistent with this policy.
+
 ## Founder frequency authoring
 
 `breed_color_founder_frequencies.csv` is a separate, initially header-only authoring dataset. Every row has `dataset_revision`, `genotype_version`, `breed_code2`, `locus`, `allele`, `frequency`, `classification`, `evidence_ids`, `population_context`, and `calibration_rationale` headers. All values except `evidence_ids` and `population_context` are required. The stable combination of revision, genotype version, breed, locus, and allele identifies an assignment. Alleles are case-sensitive and come from the Color allele authority.

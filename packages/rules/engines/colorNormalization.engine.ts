@@ -38,8 +38,9 @@ export function normalizeColorPhenotype(phenotype: ColorPhenotypeWithTickingRoan
 
 /** Broad simulation classes, not predictions of exact white coverage. */
 export function normalizeMerleDepigmentation(phenotype: ColorPhenotypeWithMerle): NormalizedMerleComponent {
-  const merlePattern: NormalizedMerlePattern = phenotype.harlequinApplicable ? "HARLEQUIN" : phenotype.merleExpression !== "NONE" ? "MERLE" : "NONE";
-  const merleDepigmentation: MerleDepigmentation = phenotype.doubleMerlePotential ? "EXTENSIVE_WHITE" : phenotype.harlequinApplicable ? "HARLEQUIN_PATTERN" : "NONE";
+  const visible = normalizeVisibleEumelanin(phenotype).visibleEumelaninPigment !== null;
+  const merlePattern: NormalizedMerlePattern = !visible ? "NONE" : phenotype.harlequinApplicable ? "HARLEQUIN" : phenotype.merleExpression !== "NONE" ? "MERLE" : "NONE";
+  const merleDepigmentation: MerleDepigmentation = phenotype.doubleMerlePotential ? "EXTENSIVE_WHITE" : visible && phenotype.harlequinApplicable ? "HARLEQUIN_PATTERN" : "NONE";
   return { merlePattern, merleDepigmentation };
 }
 

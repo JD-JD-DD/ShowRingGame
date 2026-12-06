@@ -40,4 +40,10 @@ const context: WhiteSpottingExpressionContext = { spottingByGenotype: { "S/S": "
 const equivalent = { ...genotype, loci: genotype.loci.map((entry) => entry.locus === "B" ? { ...entry, alleles: ["b", "b"] as const } : entry.locus === "M" ? { ...entry, alleles: ["M", "m"] as const } : entry) };
 const identifyGenotype = (value: ColorGenotypeV1) => identifyColor(normalizeColorPhenotype(resolveColorPhenotypeWithTickingRoaning(value, context)));
 assert.equal(identifyGenotype(genotype), identifyGenotype(equivalent));
+const yellow = { ...genotype, loci: genotype.loci.map((entry) => entry.locus === "E" ? { ...entry, alleles: ["E", "E"] as const } : entry.locus === "K" ? { ...entry, alleles: ["ky", "ky"] as const } : entry) };
+const hiddenYellowMerle = { ...yellow, loci: yellow.loci.map((entry) => entry.locus === "M" ? { ...entry, alleles: ["M", "m"] as const } : entry.locus === "H" ? { ...entry, alleles: ["H", "h"] as const } : entry) };
+assert.equal(identifyGenotype(yellow), identifyGenotype(hiddenYellowMerle));
+const yellowDouble = { ...yellow, loci: yellow.loci.map((entry) => entry.locus === "M" ? { ...entry, alleles: ["M", "M"] as const } : entry) };
+assert.notEqual(identifyGenotype(yellow), identifyGenotype(yellowDouble));
+assert.equal(JSON.parse(identifyGenotype(yellowDouble))[7], "EXTENSIVE_WHITE");
 console.log("Canonical Color identification checks passed.");
