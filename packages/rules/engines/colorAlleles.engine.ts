@@ -10,11 +10,13 @@ export const COLOR_ALLELES_V1 = {
   M: { gene: "PMEL", alleles: ["M", "m"], states: ["Non-merle", "Single merle", "Double merle"] },
   H: { gene: "PSMB7", alleles: ["H", "h"], states: ["No harlequin modifier", "Harlequin modifier present", "Presumed embryonic-lethal genotype"] },
   S: { gene: "MITF-associated", unorderedPairs: ["S", "si", "sp", "sw"], meanings: { S: "Solid pigmentation potential", si: "Irish spotting potential", sp: "Piebald spotting potential", sw: "Extreme white spotting potential" } },
+  "T/R": { gene: "USH2A-associated", unorderedPairs: ["TR", "T", "t"], meanings: { t: "Clear white areas", T: "Ticking potential", TR: "Roaning potential" } },
 } as const;
 
 export type DefinedColorLocusV1 = keyof typeof COLOR_ALLELES_V1;
 type SpottingAlleleV1 = typeof COLOR_ALLELES_V1.S.unorderedPairs[number];
-export type ColorLocusStateV1 = typeof COLOR_ALLELES_V1.B["dominantState" | "recessiveState"] | typeof COLOR_ALLELES_V1.D["dominantState" | "recessiveState"] | typeof COLOR_ALLELES_V1.A.dominance[number] | typeof COLOR_ALLELES_V1.E.dominance[number] | typeof COLOR_ALLELES_V1.K.dominance[number] | typeof COLOR_ALLELES_V1.M.states[number] | typeof COLOR_ALLELES_V1.H.states[number] | `${SpottingAlleleV1}/${SpottingAlleleV1}`;
+type TickingAlleleV1 = (typeof COLOR_ALLELES_V1)["T/R"]["unorderedPairs"][number];
+export type ColorLocusStateV1 = typeof COLOR_ALLELES_V1.B["dominantState" | "recessiveState"] | typeof COLOR_ALLELES_V1.D["dominantState" | "recessiveState"] | typeof COLOR_ALLELES_V1.A.dominance[number] | typeof COLOR_ALLELES_V1.E.dominance[number] | typeof COLOR_ALLELES_V1.K.dominance[number] | typeof COLOR_ALLELES_V1.M.states[number] | typeof COLOR_ALLELES_V1.H.states[number] | `${SpottingAlleleV1}/${SpottingAlleleV1}` | `${TickingAlleleV1}/${TickingAlleleV1}`;
 
 function definition(version: string, locus: string) {
   if (version !== COLOR_GENOTYPE_V1) throw new Error("Unsupported Color genotype version.");
@@ -46,7 +48,7 @@ export function resolveColorLocusV1(version: string, locus: DefinedColorLocusV1,
   if ("unorderedPairs" in rule) {
     const order: readonly string[] = rule.unorderedPairs;
     const [first, second] = [...alleles].sort((a, b) => order.indexOf(a) - order.indexOf(b));
-    return `${first}/${second}` as `${SpottingAlleleV1}/${SpottingAlleleV1}`;
+    return `${first}/${second}` as ColorLocusStateV1;
   }
   if ("states" in rule) return rule.states[Number(alleles[0] === rule.alleles[0]) + Number(alleles[1] === rule.alleles[0])];
   return alleles.includes(rule.dominant) ? rule.dominantState : rule.recessiveState;

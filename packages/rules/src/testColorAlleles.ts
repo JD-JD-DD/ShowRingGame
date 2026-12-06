@@ -11,6 +11,20 @@ assert.equal(COLOR_ALLELES_V1.A.gene, "ASIP");
 assert.equal(COLOR_ALLELES_V1.M.gene, "PMEL");
 assert.equal(COLOR_ALLELES_V1.H.gene, "PSMB7");
 assert.equal(COLOR_ALLELES_V1.S.gene, "MITF-associated");
+assert.equal(COLOR_ALLELES_V1["T/R"].gene, "USH2A-associated");
+
+const tickingAlleles = ["TR", "T", "t"] as const;
+const tickingStates = new Set<string>();
+for (const first of tickingAlleles) for (const second of tickingAlleles) {
+  const pair = [first, second] as const;
+  const state = resolveColorLocusV1(COLOR_GENOTYPE_V1, "T/R", pair);
+  assert.equal(state, resolveColorLocusV1(COLOR_GENOTYPE_V1, "T/R", [second, first]));
+  assert.equal(state, [first, second].sort((a, b) => tickingAlleles.indexOf(a) - tickingAlleles.indexOf(b)).join("/"));
+  assert.deepEqual(pair, [first, second]);
+  tickingStates.add(state);
+}
+assert.deepEqual([...tickingStates].sort(), ["t/t", "T/t", "T/T", "TR/t", "TR/T", "TR/TR"].sort());
+for (const allele of ["tr", "Tr", "tR", "R", "unknown"]) assert.throws(() => resolveColorLocusV1(COLOR_GENOTYPE_V1, "T/R", ["t", allele]), /Unsupported allele/);
 
 const sAlleles = ["S", "si", "sp", "sw"] as const;
 const sStates = new Set<string>();
@@ -83,11 +97,11 @@ assert.throws(() => resolveColorLocusV1(COLOR_GENOTYPE_V1, "I" as "B", ["B", "b"
 
 const makeParent = (b: readonly [string, string], d: readonly [string, string]): ColorGenotypeV1 => ({
   version: COLOR_GENOTYPE_V1,
-  loci: COLOR_GENOTYPE_V1_LOCI.map((locus) => ({ locus, alleles: locus === "A" ? ["BB", "DY"] : locus === "B" ? b : locus === "D" ? d : locus === "E" ? ["Em", "e"] : locus === "K" ? ["KB", "ky"] : locus === "M" ? ["M", "m"] : locus === "H" ? ["H", "h"] : locus === "S" ? ["sp", "S"] : ["unclassified", "unclassified"] })),
+  loci: COLOR_GENOTYPE_V1_LOCI.map((locus) => ({ locus, alleles: locus === "A" ? ["BB", "DY"] : locus === "B" ? b : locus === "D" ? d : locus === "E" ? ["Em", "e"] : locus === "K" ? ["KB", "ky"] : locus === "M" ? ["M", "m"] : locus === "H" ? ["H", "h"] : locus === "S" ? ["sp", "S"] : locus === "T/R" ? ["t", "TR"] : ["unclassified", "unclassified"] })),
 });
 const sire = makeParent(["B", "b"], ["D", "d"]);
 const damBase = makeParent(["b", "B"], ["d", "D"]);
-const dam: ColorGenotypeV1 = { ...damBase, loci: damBase.loci.map((entry) => entry.locus === "A" ? { ...entry, alleles: ["a", "AG"] } : entry.locus === "E" ? { ...entry, alleles: ["e", "Em"] } : entry.locus === "K" ? { ...entry, alleles: ["ky", "KB"] } : entry.locus === "S" ? { ...entry, alleles: ["si", "sw"] } : entry) };
+const dam: ColorGenotypeV1 = { ...damBase, loci: damBase.loci.map((entry) => entry.locus === "A" ? { ...entry, alleles: ["a", "AG"] } : entry.locus === "E" ? { ...entry, alleles: ["e", "Em"] } : entry.locus === "K" ? { ...entry, alleles: ["ky", "KB"] } : entry.locus === "S" ? { ...entry, alleles: ["si", "sw"] } : entry.locus === "T/R" ? { ...entry, alleles: ["TR", "T"] } : entry) };
 assertDefinedColorAlleles(sire);
 const offspring = inheritColorGenotype({ sire, dam, random01: (_, parent) => parent === "sire" ? 0 : 0 });
 assertDefinedColorAlleles(offspring);
@@ -103,7 +117,7 @@ assertColorGenotype(invalid); // Structural validation remains independent of bi
 assert.throws(() => assertDefinedColorAlleles(invalid), /locus B/);
 assert.throws(() => assertDefinedColorAlleles(makeParent(["B", "b"], ["D", "B"])), /locus D/);
 assert.throws(() => assertDefinedColorAlleles(makeParent(["B", "bb"], ["D", "d"])), /locus B/);
-for (const locus of ["A", "E", "K", "M", "H", "S"] as const) {
+for (const locus of ["A", "E", "K", "M", "H", "S", "T/R"] as const) {
   const bad = { ...sire, loci: sire.loci.map((entry) => entry.locus === locus ? { ...entry, alleles: ["unclassified", "unclassified"] as const } : entry) };
   assertColorGenotype(bad);
   assert.throws(() => assertDefinedColorAlleles(bad), new RegExp(`locus ${locus}`));
@@ -127,4 +141,9 @@ assert.equal(resolveColorLocusV1(COLOR_GENOTYPE_V1, "S", sPair), "si/sp");
 assert.deepEqual(sPair, ["sp", "si"]);
 assert.equal(serializeColorGenotype(offspring), encoded);
 assert.deepEqual(deserializeColorGenotype(encoded).loci.find((entry) => entry.locus === "S")?.alleles, ["sp", "si"]);
-console.log("Color A, B, D, E, H, K, M and S allele checks passed.");
+const tickingPair = offspring.loci.find((entry) => entry.locus === "T/R")!.alleles;
+assert.deepEqual(tickingPair, ["t", "TR"]);
+assert.equal(resolveColorLocusV1(COLOR_GENOTYPE_V1, "T/R", tickingPair), "TR/t");
+assert.equal(serializeColorGenotype(offspring), encoded);
+assert.deepEqual(deserializeColorGenotype(encoded).loci.find((entry) => entry.locus === "T/R")?.alleles, ["t", "TR"]);
+console.log("Color defined-locus allele checks passed.");
