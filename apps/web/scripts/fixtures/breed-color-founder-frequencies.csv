@@ -1,0 +1,4 @@
+dataset_revision,genotype_version,breed_code2,locus,allele,frequency,classification,evidence_ids,population_context,calibration_rationale
+synthetic-v1,showring-color-v1,LR,B,B,0.25,MEASURED,example-1,Sample,Complementary allele estimate
+synthetic-v1,showring-color-v1,LR,B,b,0.75,INFERRED,example-1|example-2,Sample,Synthetic estimate
+synthetic-v2,showring-color-v1,LR,B,B,0,ASSUMED,,,Synthetic zero

@@ -25,9 +25,15 @@ function definition(version: string, locus: string) {
   return COLOR_ALLELES_V1[locus as DefinedColorLocusV1];
 }
 
+/** Canonical case-sensitive allele identifiers for a supported version and locus. */
+export function getColorAlleles(version: string, locus: string): readonly string[] {
+  const rule = definition(version, locus);
+  return "dominance" in rule ? rule.dominance : "unorderedPairs" in rule ? rule.unorderedPairs : "alleleValues" in rule ? Object.keys(rule.alleleValues) : "states" in rule ? rule.alleles : [rule.dominant, rule.recessive];
+}
+
 function validatePair(version: string, locus: string, alleles: unknown) {
   const rule = definition(version, locus);
-  const allowed: readonly string[] = "dominance" in rule ? rule.dominance : "unorderedPairs" in rule ? rule.unorderedPairs : "alleleValues" in rule ? Object.keys(rule.alleleValues) : "states" in rule ? rule.alleles : [rule.dominant, rule.recessive];
+  const allowed = getColorAlleles(version, locus);
   if (!Array.isArray(alleles) || alleles.length !== 2 || !alleles.every((allele) => allowed.includes(allele))) {
     throw new Error(`Unsupported allele pair for Color locus ${locus}.`);
   }

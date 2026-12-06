@@ -12,3 +12,13 @@ Evidence records have a unique stable `evidence_id`, `dataset_revision`, compati
 - **UNKNOWN:** Evidence is insufficient to establish availability; this does not mean absent or impossible.
 
 Retain separate records for independent, supporting, or conflicting observations. Do not automatically reconcile them, assign a missing-evidence default, or infer founder frequencies. Breed-standard acceptance does not establish genetic availability or absence. Founder populations are intended to be unrestricted natural populations with evidence-based calibration, independent of show-standard acceptance. Research, frequencies, and future competition or standard-compliance decisions are separate stages.
+
+## Founder frequency authoring
+
+`breed_color_founder_frequencies.csv` is a separate, initially header-only authoring dataset. Every row has `dataset_revision`, `genotype_version`, `breed_code2`, `locus`, `allele`, `frequency`, `classification`, `evidence_ids`, `population_context`, and `calibration_rationale` headers. All values except `evidence_ids` and `population_context` are required. The stable combination of revision, genotype version, breed, locus, and allele identifies an assignment. Alleles are case-sensitive and come from the Color allele authority.
+
+Frequencies are decimal probabilities from 0 to 1 with at most six decimal places, stored by the validator as exact integer millionths. Zero means not sampled, not biological impossibility; missing is not zero. No equal-frequency default or automatic normalization is applied.
+
+Classifications are **MEASURED** (directly measured allele frequencies), **INFERRED** (estimated from documented population observations), **ESTIMATED** (evidence-informed simulation estimate), and **ASSUMED** (explicit simulation assumption when evidence is insufficient). Each record requires a calibration rationale. MEASURED, INFERRED, and ESTIMATED require one or more evidence IDs; ASSUMED may omit them. Separate multiple IDs with `|`. Every supplied ID must refer to validated evidence for the same breed, genotype version, and locus; evidence for a different allele at that locus can support a complementary or distribution-level estimate. Evidence classifications do not by themselves determine frequencies.
+
+Authoring validation accepts incomplete profiles. Explicit initialization-readiness validation selects one breed, genotype version, and dataset revision and requires every supported allele at every v1 locus, including explicit zeroes, with each locus totaling exactly 1. Revisions remain distinct; a revised profile does not alter existing dogs. This contract neither implements founder sampling nor filters by show-standard acceptance or viability.
