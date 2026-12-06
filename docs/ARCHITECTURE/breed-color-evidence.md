@@ -1,5 +1,7 @@
 # Breed Color evidence and provenance
 
+For archived external source materials and research boundaries, see the [Dreger et al. (2019) research archive](../RESEARCH/canine-genetics/dreger-2019/README.md).
+
 The repository-owned authoring files in `apps/web/prisma/data` are `breed_color_sources.csv` and `breed_color_allele_evidence.csv`. They are initially header-only; incomplete research coverage is valid. The pure validator in `breedColorEvidence.service.ts` consumes these files and the canonical breed catalog without database access or runtime CSV reads.
 
 Sources have a stable `source_id`, `title`, `author_or_organization`, optional `publication_date`, retrievable `reference` (URL, DOI, or other reference), and optional `notes`. All headers are required; the ID, title, author/organization, and reference values must be nonempty. Publication dates are recorded as supplied when known.
