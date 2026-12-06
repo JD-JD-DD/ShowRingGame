@@ -299,6 +299,16 @@ An exact 10 is allowed; all-trait near perfection must be naturally rare, not pr
 
 Fault/DQ and Breed Essential systems are separate future work. Current production may not yet carry the complete post-Invitational model.
 
+**FUTURE — Competition Varieties:** Breed and registration identity, breeding compatibility, and competition identity are distinct concepts. Competition identity must be distinguishable from genetic breed identity; a competition division does not automatically determine breeding compatibility. Variety classification must consume the applicable breed-specific characteristic authority. Current breed codes, registration, breeding eligibility, and populations remain unchanged until separately approved work establishes otherwise.
+
+The owner-approved sequence is to continue Color development now, complete Grooming and Handling, and complete a separate Competition Varieties release before the planned population reset. Coordinate any approved breed identity reconciliation with the reset boundary; the reset does not override Temporal Integrity and Historical Permanence. The future workstreams are:
+
+- **Color-based varieties:** Cocker Spaniel, Bull Terrier, and English Toy Spaniel.
+- **Physical-characteristic varieties:** Beagle, Dachshund, Chihuahua, and Collie.
+- **Existing breed identity reconciliation:** Poodle and Manchester Terrier.
+
+During Color Release 1B, continue using existing `Breed.code2` identities. Color genetics, expression, terminology, standard compliance, and future competition-variety classification remain separate; Release 1B does not implement competition-variety mechanics. The workstream lists do not establish breed-specific classifications, cross-variety breeding rules, or catalog changes.
+
 ### Auditability
 
 Genetics version, phenotype precision, background snapshots, judging-profile versions, and result inputs must support later explanation without recalculating history under newer rules.
@@ -1302,6 +1312,7 @@ Architecture: `data-ownership.md`, `cross-cutting-patterns.md`.
 | DESIGN-TBD-004 | Economy | What mature price policy governs adult rehoming, service pricing, and economy calibration while retaining the no-purchase-of-success principle? | Domain-specific current prices/flows exist. | Economy philosophy is locked; exact values and several future service models are not. | Design decision required |
 | DESIGN-TBD-005 | Time | Which exact time-model wording should become the permanent design contract after resolving historic timestamp/epoch language? | Integer epoch simulation with real audit timestamps. | Architecture audit documents the historical design conflict. | Design decision required |
 | DESIGN-TBD-006 | Conditioning & Handling; Showing; Breeding | How should pregnancy and postpartum recovery affect show participation and competitive presentation? Exact eligibility boundaries, penalty mechanisms, and calibration remain unresolved. | Pregnancy-related entry restrictions and show-day absence rules are intentional existing behavior pending reconsideration; postpartum show rest remains in force. | Owner-approved future direction: revisit during Conditioning & Handling design and replace artificial participation restrictions with realistic competitive consequences where physical participation remains possible. Pregnancy may affect physical presentation according to gestational progression, with substantial penalties in advanced pregnancy. Inattentive campaigning should have natural competitive and economic consequences rather than always being prevented. Immediate postpartum recovery and other genuine physical participation constraints require separate evaluation. Temporary physical condition must remain independent of inherited conformation genetics. | Design decision required; existing rules remain in effect |
+| DESIGN-TBD-007 | Breeds & Catalog; Genetics & Pedigree; Breeding; Showing; Titles & Prestige | What breed-specific inter-variety breeding rules, registration and catalog reconciliation, variety classification, scheduling and entry routing, judging and group advancement, championship and grand championship points, rankings and kennel prestige, and treatment of unreleased catalog records should apply? | Breed codes currently serve breed and competition identity; existing breeding, registration, scheduling, judging, points, and history remain in effect. | Owner-approved separate Competition Varieties release before the planned population reset; see Breed Reference future expansion. Classification and compatibility are distinct and historical competition facts remain immutable. | Design decisions required; no breed-specific rules or reconciliation approved yet |
 
 # Superseded / Historical Design Concepts
 

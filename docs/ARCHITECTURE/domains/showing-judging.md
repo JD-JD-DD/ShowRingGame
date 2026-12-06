@@ -28,6 +28,12 @@ See [domains.md](../domains.md) for the complete boundary map.
 
 Entry-time and judging-time checks are intentional variants: eligibility may change between submission and event finalization. Do not collapse them without an explicit rule change.
 
+## Future Competition Varieties
+
+Current breed-coded scheduling, entries, judging and downstream competition consumers remain authoritative. The owner-approved future direction distinguishes competition identity from genetic breed and registration identity; competition divisions do not automatically define breeding compatibility. Classification must consume the applicable breed-specific characteristic authority. A future implementation must preserve event-time competition facts and must not recompute published outcomes under new variety rules.
+
+Color Release 1B continues to use existing `Breed.code2` identities and does not implement competition varieties. After Color and completion of Grooming and Handling, a separate Competition Varieties release is planned before the population reset; coordinate any approved identity reconciliation with that boundary without changing historical facts. The workstreams and unresolved cross-domain decisions are recorded in the [Master File](../../PRODUCT/master-file.md#unresolved-design-decisions). No current persistence or service authority is changed by this future direction.
+
 ## Cross-Domain Dependencies
 
 - **Upstream:** Calendar & Game Time; Dogs/Lifecycle; Conditioning; Breeds/Genetics; Economy/Ledger.

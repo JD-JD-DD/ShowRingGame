@@ -1,0 +1,3 @@
+source_id,title,author_or_organization,publication_date,reference,notes
+synthetic-1,Example study,Example organization,2020,example:study-1,Synthetic fixture
+synthetic-2,Another example,Example organization,,example:study-2,Synthetic fixture

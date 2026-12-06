@@ -1,0 +1,5 @@
+evidence_id,dataset_revision,genotype_version,breed_code2,locus,allele,classification,source_id,population_context,notes
+example-1,test-v1,showring-color-v1,LR,B,b,CONFIRMED,synthetic-1,Example sample,Direct evidence fixture
+example-2,test-v1,showring-color-v1,LR,B,b,INFERRED,synthetic-2,Example sample,Phenotype inference fixture
+example-3,test-v1,showring-color-v1,LR,B,b,NOT_DETECTED,synthetic-2,Separate sample,Not found in this sample
+example-4,test-v1,showring-color-v1,LR,T/R,TR,UNKNOWN,,,Insufficient evidence
