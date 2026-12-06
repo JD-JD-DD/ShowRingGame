@@ -27,7 +27,7 @@ import {
 } from "@/server/services/kennelRun.service";
 import { createLitterWithCollisionRetry } from "@/server/services/litterPersistence.service";
 import { createPuppyGeneticsRandom01ForLitter } from "@/server/services/puppyGenetics.service";
-import { prepareOrdinaryWhelpColor, selectBreedingColorPolicy } from "@/server/services/ordinaryWhelpColor.service";
+import { prepareWhelpColorForAttempt, selectBreedingColorPolicy } from "@/server/services/ordinaryWhelpColor.service";
 import { finalizeGeneticViabilitySummary } from "@/server/services/geneticViabilityPersistence.service";
 import {
   getValidNegativeBrucellosisTest,
@@ -186,6 +186,12 @@ function seeded01(seed: string): number {
   hash ^= hash >>> 16;
 
   return (hash >>> 0) / 0x100000000;
+}
+
+/** Reconstructs the existing attempt-specific candidate count without consuming another stream. */
+export function rollBreedingCandidateCount(rngSeed: number): number {
+  let index = 0;
+  return rollLitterSize(() => seeded01(`${rngSeed}:pup-count:${index++}`));
 }
 
 export function buildPuppySexes(seed: string, pupCount: number): Array<"M" | "F"> {
@@ -696,12 +702,7 @@ export async function resolveWhelpingAttempt(args: {
     }
 
     const rngSeed = requireRngSeed(fresh.rngSeed);
-    let pupCountNoiseIndex = 0;
-    const pupCount = rollLitterSize(() => {
-      const value = seeded01(`${rngSeed}:pup-count:${pupCountNoiseIndex}`);
-      pupCountNoiseIndex += 1;
-      return value;
-    });
+    const pupCount = rollBreedingCandidateCount(rngSeed);
 
     {
       const trigger = shouldTriggerReproductiveEmergency({
@@ -710,7 +711,8 @@ export async function resolveWhelpingAttempt(args: {
       });
 
       if (trigger.triggered) {
-        if (fresh.colorViabilityPolicy === "PROSPECTIVE") throw new Error("Prospective Color whelping requires emergency integration before this attempt can be resolved.");
+        const emergencyColor = await prepareWhelpColorForAttempt({ tx, attempt: fresh, candidateCount: pupCount });
+        const emergencyPuppyCount = emergencyColor.plan?.survivors.length ?? pupCount;
         try {
           const emergency = await tx.reproductiveEmergencyEvent.create({
             data: {
@@ -724,7 +726,7 @@ export async function resolveWhelpingAttempt(args: {
               responseDeadlineEpoch:
                 currentEpoch + REPRODUCTIVE_EMERGENCY_RESPONSE_WINDOW_HOURS,
               treatmentCost: REPRODUCTIVE_EMERGENCY_TREATMENT_COST,
-              intendedPuppyCount: pupCount,
+              intendedPuppyCount: emergencyPuppyCount,
               rulesetVersion: trigger.rulesetVersion,
               rngSeed,
               triggerRoll: trigger.triggerRoll,
@@ -732,7 +734,7 @@ export async function resolveWhelpingAttempt(args: {
                 triggerRate: trigger.triggerRate,
                 triggerRoll: trigger.triggerRoll,
                 rulesetVersion: trigger.rulesetVersion,
-                intendedPuppyCount: pupCount,
+                intendedPuppyCount: emergencyPuppyCount,
               },
             },
           });
@@ -767,7 +769,7 @@ export async function resolveWhelpingAttempt(args: {
             reproductiveEmergencyEventId: emergency.id,
             breedingAttemptId: fresh.id,
             damId: fresh.damId,
-            intendedPuppyCount: pupCount,
+            intendedPuppyCount: emergencyPuppyCount,
             triggerRoll: trigger.triggerRoll,
             triggerRate: trigger.triggerRate,
             rulesetVersion: trigger.rulesetVersion,
@@ -785,17 +787,7 @@ export async function resolveWhelpingAttempt(args: {
       }
     }
 
-    const breedColorRows = await tx.$queryRaw<Array<{ colorActivationState: "PENDING" | "INITIALIZING" | "ACTIVE"; colorDatasetRevision: string | null }>>`
-      SELECT "colorActivationState", "colorDatasetRevision" FROM "Breed" WHERE "code2" = ${fresh.breedCode2} FOR SHARE
-    `;
-    if (breedColorRows.length !== 1) throw new Error("Whelp Color: breed was not found.");
-    const currentBreedColor = breedColorRows[0];
-    const isProspective = fresh.colorViabilityPolicy === "PROSPECTIVE";
-    const expressionRevision = isProspective ? fresh.colorDatasetRevision : currentBreedColor.colorActivationState === "ACTIVE" ? currentBreedColor.colorDatasetRevision : null;
-    if ((isProspective || currentBreedColor.colorActivationState === "ACTIVE") && !expressionRevision) throw new Error("Whelp Color: required reference revision is missing.");
-    const colorPlan = expressionRevision
-      ? prepareOrdinaryWhelpColor({ attemptId: fresh.id, breedCode2: fresh.breedCode2, revision: expressionRevision, policy: isProspective ? "PROSPECTIVE" : "GRANDFATHERED", candidateCount: pupCount, sire: fresh.sire, dam: fresh.dam })
-      : undefined;
+    const { plan: colorPlan, isProspective } = await prepareWhelpColorForAttempt({ tx, attempt: fresh, candidateCount: pupCount });
     if (colorPlan && colorPlan.survivors.length === 0) {
       await finalizeGeneticViabilitySummary({ tx, attemptId: fresh.id, referenceRevision: fresh.colorDatasetRevision, summary: colorPlan.summary });
       await tx.breedingAttempt.update({ where: { id: fresh.id }, data: { status: "FAILED", whelpedEpoch: null, litterId: null } });

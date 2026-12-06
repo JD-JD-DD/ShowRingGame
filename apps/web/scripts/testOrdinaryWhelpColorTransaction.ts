@@ -72,12 +72,6 @@ async function main() {
   assert.equal(summary.geneticEmbryonicLossCount, summary.candidateCount);
   assert.equal(summary.retainedCandidateCount, 0);
   assert.equal(transactions, 3);
-  const emergencySeed = Array.from({ length: 1000 }, (_, index) => index + 1).find((rngSeed) => shouldTriggerReproductiveEmergency({ rngSeed, rulesetVersion: REPRODUCTIVE_EMERGENCY_RULESET_VERSION }).triggered);
-  assert(emergencySeed);
-  persisted = { ...structuredClone(initial), rngSeed: emergencySeed };
-  await assert.rejects(() => resolveWhelpingAttempt({ attemptId: "attempt-1", currentEpoch: 3 }), /requires emergency integration/);
-  assert.equal(persisted.status, "PREGNANT");
-  assert.equal(persisted.geneticViabilitySummary, null, "emergency path remains unmodified and the transaction rolls back");
   const hColor = (h: readonly [string, string]) => prepareColorPersistence({ breedCode2: "LR", profile, genotype: { version: COLOR_GENOTYPE_V1, loci: COLOR_GENOTYPE_V1_LOCI.map((locus) => ({ locus, alleles: locus === "H" ? h : alleles[locus] })) } });
   const viable = hColor(["h", "h"]), carrier = hColor(["H", "h"]);
   const sampleRoll = (address: string) => { let hash = 2166136261; for (let i = 0; i < address.length; i++) hash = Math.imul(hash ^ address.charCodeAt(i), 16777619); hash ^= hash >>> 16; hash = Math.imul(hash, 0x85ebca6b); hash ^= hash >>> 13; hash = Math.imul(hash, 0xc2b2ae35); hash ^= hash >>> 16; return (hash >>> 0) / 0x100000000; };

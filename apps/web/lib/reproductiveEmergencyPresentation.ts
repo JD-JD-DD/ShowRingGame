@@ -10,7 +10,9 @@ export type ReproductiveEmergencyPresentationInput = {
 
 export function getReproductiveEmergencyPresentation(event: ReproductiveEmergencyPresentationInput) {
   const survived = event.survivingPuppyCount;
-  const puppyOutcome = survived === null ? null : survived === 0
+  const puppyOutcome = survived === null ? null : event.intendedPuppyCount === 0
+    ? "No puppies were delivered."
+    : survived === 0
     ? `None of the ${event.intendedPuppyCount} puppies survived the whelping emergency.`
     : survived === event.intendedPuppyCount
       ? `All ${event.intendedPuppyCount} puppies survived the whelping emergency.`

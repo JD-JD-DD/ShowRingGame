@@ -55,7 +55,7 @@ async function main() {
   const source = readFileSync(resolve(process.cwd(), "server/services/breeding.service.ts"), "utf8");
   const whelp = source.slice(source.indexOf("async function resolveWhelpingAttempt"), source.indexOf("async function resolveDueBreedingProgress"));
   assert.match(whelp, /BreedingAttempt" WHERE "id" = \$\{attemptId\} FOR UPDATE/);
-  assert.match(whelp, /trigger\.triggered[\s\S]*colorViabilityPolicy === "PROSPECTIVE"[\s\S]*throw new Error/);
+  assert.match(whelp, /trigger\.triggered[\s\S]*prepareWhelpColorForAttempt/);
   assert.match(whelp, /survivors\.length === 0[\s\S]*finalizeGeneticViabilitySummary[\s\S]*status: "FAILED"/);
   assert.match(whelp, /tx\.dog\.createMany[\s\S]*\.\.\.\(colorPlan\?\.survivors\[index\]\.persistence \?\? \{\}\)[\s\S]*finalizeGeneticViabilitySummary/);
   assert.match(whelp, /allowSinglePuppy: Boolean\(colorPlan\)/);

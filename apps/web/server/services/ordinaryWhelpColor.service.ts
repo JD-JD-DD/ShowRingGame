@@ -55,3 +55,17 @@ export function prepareOrdinaryWhelpColor(args: {
   if (profile.breed.breedCode2 !== breedCode2 || profile.datasetRevision !== revision) throw new Error("Whelp Color: reference profile mismatch.");
   return filterOffspringColorCandidates({ breedingAttemptId: attemptId, breedCode2, profile, sire: validatedParent({ breedCode2, state: sire, load }), dam: validatedParent({ breedCode2, state: dam, load }), policy: args.policy ?? "PROSPECTIVE", candidateSlots: Array.from({ length: candidateCount }, (_, index) => index + 1) });
 }
+
+/** Resolve the attempt's fixed viability policy against a transactionally locked Breed row. */
+export async function prepareWhelpColorForAttempt(args: { tx: Prisma.TransactionClient; attempt: { id: string; breedCode2: string; colorViabilityPolicy: "PROSPECTIVE" | "GRANDFATHERED" | null; colorDatasetRevision: string | null; sire: PersistedColorState; dam: PersistedColorState }; candidateCount: number }) {
+  const { tx, attempt, candidateCount } = args;
+  const rows = await tx.$queryRaw<Array<{ colorActivationState: "PENDING" | "INITIALIZING" | "ACTIVE"; colorDatasetRevision: string | null }>>`
+    SELECT "colorActivationState", "colorDatasetRevision" FROM "Breed" WHERE "code2" = ${attempt.breedCode2} FOR SHARE
+  `;
+  if (rows.length !== 1) throw new Error("Whelp Color: breed was not found.");
+  const isProspective = attempt.colorViabilityPolicy === "PROSPECTIVE";
+  const revision = isProspective ? attempt.colorDatasetRevision : rows[0].colorActivationState === "ACTIVE" ? rows[0].colorDatasetRevision : null;
+  if ((isProspective || rows[0].colorActivationState === "ACTIVE") && !revision) throw new Error("Whelp Color: required reference revision is missing.");
+  const plan = revision ? prepareOrdinaryWhelpColor({ attemptId: attempt.id, breedCode2: attempt.breedCode2, revision, policy: isProspective ? "PROSPECTIVE" : "GRANDFATHERED", candidateCount, sire: attempt.sire, dam: attempt.dam }) : undefined;
+  return { plan, isProspective };
+}

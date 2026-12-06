@@ -3,7 +3,7 @@ import { randomUUID } from "node:crypto";
 import { db } from "@/lib/db";
 import { toPersistedDogTraits } from "@/server/services/phenotypePersistence.service";
 import { formatDogDisplayName } from "@/lib/dogNames";
-import { buildPuppySexes, loadPedigreeForCoi, mapBreedingTraits } from "@/server/services/breeding.service";
+import { buildPuppySexes, loadPedigreeForCoi, mapBreedingTraits, rollBreedingCandidateCount } from "@/server/services/breeding.service";
 import { ensurePhenotypeHealthTruthsForDogs } from "@/server/services/healthTest.service";
 import { infectPuppiesFromDamBrucellosis } from "@/server/services/infectiousDisease.service";
 import { createKennelNotice } from "@/server/services/kennelNotice.service";
@@ -12,6 +12,8 @@ import {
 } from "@/server/services/kennelRun.service";
 import { createLitterWithCollisionRetry } from "@/server/services/litterPersistence.service";
 import { createPuppyGeneticsRandom01ForLitter } from "@/server/services/puppyGenetics.service";
+import { prepareWhelpColorForAttempt } from "@/server/services/ordinaryWhelpColor.service";
+import { finalizeGeneticViabilitySummary } from "@/server/services/geneticViabilityPersistence.service";
 import { markDogDeceased } from "@/server/services/lifecycle.service";
 import { extinguishStudContractReturnServicesForDog } from "@/server/services/studContractReturnService.service";
 import { calculatePedigreeCoi, resolveReproductiveEmergencyOutcome, resolveWhelp } from "@showring/rules";
@@ -25,7 +27,7 @@ export function getReproductiveEmergencyOutcomeNoticeSourceKey(eventId: string) 
 
 function outcomeNotice(args: { name: string; treated: boolean; intended: number; survived: number; damOutcome: "SURVIVED" | "DIED"; consequence: "NONE" | "EXTENDED_RECOVERY" | "PERMANENT_BREEDING_RESTRICTION" }) {
   const care = args.treated ? "Emergency treatment was authorized." : "The treatment deadline passed before emergency care was authorized.";
-  const pups = args.survived === args.intended ? `All ${args.intended} puppies survived.` : args.survived === 0 ? `None of the ${args.intended} puppies survived.` : `${args.survived} of ${args.intended} puppies survived.`;
+  const pups = args.intended === 0 ? "No puppies were delivered." : args.survived === args.intended ? `All ${args.intended} puppies survived.` : args.survived === 0 ? `None of the ${args.intended} puppies survived.` : `${args.survived} of ${args.intended} puppies survived.`;
   if (args.damOutcome === "DIED") return `${care} ${args.name} died from the whelping complication. ${pups}`;
   const consequence = args.consequence === "EXTENDED_RECOVERY" ? " She requires an extended recovery and cannot be bred for 365 hours from the emergency resolution." : args.consequence === "PERMANENT_BREEDING_RESTRICTION" ? " Veterinary complications mean she cannot safely carry another litter and may not be bred again." : " She has no lasting reproductive restriction and will use the normal 270-hour post-whelp recovery period.";
   return `${care} ${args.name} survived the whelping emergency. ${pups}${consequence}`;
@@ -51,16 +53,25 @@ export async function resolveReproductiveEmergencyEvent(args: { eventId: string;
     }
     const lock = await tx.reproductiveEmergencyEvent.updateMany({ where: { id: event.id, status: event.status }, data: { status: treated ? "RESOLVED_TREATED" : "RESOLVED_UNTREATED", resolvedEpoch: args.currentEpoch } });
     if (lock.count !== 1) throw new Error("Reproductive emergency is being resolved by another request.");
-    const outcome = resolveReproductiveEmergencyOutcome({ rngSeed: event.rngSeed, treatmentAuthorized: treated, intendedPuppyCount: event.intendedPuppyCount, rulesetVersion: event.rulesetVersion });
+    const attempt = event.breedingAttempt;
+    const candidateCount = attempt.colorViabilityPolicy === "PROSPECTIVE" ? rollBreedingCandidateCount(attempt.rngSeed ?? event.rngSeed) : event.intendedPuppyCount;
+    const { plan: colorPlan, isProspective } = await prepareWhelpColorForAttempt({ tx, attempt, candidateCount });
+    if ((colorPlan?.survivors.length ?? candidateCount) !== event.intendedPuppyCount) throw new Error("Reproductive emergency Color candidate count does not match the recorded event.");
+    // The existing engine requires a positive count. With no viable puppies, its
+    // unchanged dam/consequence rolls remain authoritative; puppy results are discarded.
+    const noViablePuppies = event.intendedPuppyCount === 0;
+    const engineOutcome = resolveReproductiveEmergencyOutcome({ rngSeed: event.rngSeed, treatmentAuthorized: treated, intendedPuppyCount: noViablePuppies ? 1 : event.intendedPuppyCount, rulesetVersion: event.rulesetVersion });
+    const outcome = noViablePuppies ? { ...engineOutcome, survivingPuppyCount: 0, puppyOutcome: null } : engineOutcome;
+    const deliveredCandidates = colorPlan?.survivors.slice(0, outcome.survivingPuppyCount);
     let litterId: string | null = null;
     if (outcome.survivingPuppyCount > 0) {
-      const attempt = event.breedingAttempt;
       const pedigree = await loadPedigreeForCoi(tx, [attempt.sireId, attempt.damId]);
       const coi = calculatePedigreeCoi({ sireId: attempt.sireId, damId: attempt.damId, pedigree });
       litterId = randomUUID();
       const puppyIds = Array.from({ length: outcome.survivingPuppyCount }, () => randomUUID());
-      const resolved = resolveWhelp({ attempt: { ...attempt, attemptId: attempt.id, status: "PREGNANT", pregCheckEpoch: attempt.pregCheckEpoch ?? attempt.createdEpoch, dueEpoch: attempt.dueEpoch ?? args.currentEpoch, checkedEpoch: attempt.checkedEpoch ?? attempt.createdEpoch, isPregnant: true, whelpedEpoch: null, litterId: null, rngSeed: attempt.rngSeed ?? event.rngSeed }, currentEpoch: args.currentEpoch, litterId, pupCount: outcome.survivingPuppyCount, puppyDogIds: puppyIds, puppySexes: buildPuppySexes(`${event.rngSeed}:reproductive-emergency`, outcome.survivingPuppyCount), sireTraits: mapBreedingTraits(attempt.sire), damTraits: mapBreedingTraits(attempt.dam), sireGenotype: attempt.sire.genotype ?? (() => { throw new Error(`GEN-08 integrity failure: breeding attempt ${attempt.id} sire ${attempt.sireId} is missing genotype.`); })(), sireGeneticsVersion: attempt.sire.geneticsVersion ?? (() => { throw new Error(`GEN-08 integrity failure: breeding attempt ${attempt.id} sire ${attempt.sireId} is missing geneticsVersion.`); })(), damGenotype: attempt.dam.genotype ?? (() => { throw new Error(`GEN-08 integrity failure: breeding attempt ${attempt.id} dam ${attempt.damId} is missing genotype.`); })(), damGeneticsVersion: attempt.dam.geneticsVersion ?? (() => { throw new Error(`GEN-08 integrity failure: breeding attempt ${attempt.id} dam ${attempt.damId} is missing geneticsVersion.`); })(), coiPercent: coi.coiPercent, coiGenerationDepth: coi.generationDepth, allowSinglePuppy: true, random01: () => 0.5,
-        puppyGeneticsRandom01: createPuppyGeneticsRandom01ForLitter({ breedingAttemptId: attempt.id, litterId, geneticsSeed: attempt.rngSeed ?? event.rngSeed, sire: { id: attempt.sireId, traits: mapBreedingTraits(attempt.sire), genotype: attempt.sire.genotype, geneticsVersion: attempt.sire.geneticsVersion }, dam: { id: attempt.damId, traits: mapBreedingTraits(attempt.dam), genotype: attempt.dam.genotype, geneticsVersion: attempt.dam.geneticsVersion }, coiPercent: coi.coiPercent }),
+      const candidateSexes = buildPuppySexes(`${event.rngSeed}:reproductive-emergency`, candidateCount);
+      const resolved = resolveWhelp({ attempt: { ...attempt, attemptId: attempt.id, status: "PREGNANT", pregCheckEpoch: attempt.pregCheckEpoch ?? attempt.createdEpoch, dueEpoch: attempt.dueEpoch ?? args.currentEpoch, checkedEpoch: attempt.checkedEpoch ?? attempt.createdEpoch, isPregnant: true, whelpedEpoch: null, litterId: null, rngSeed: attempt.rngSeed ?? event.rngSeed }, currentEpoch: args.currentEpoch, litterId, pupCount: outcome.survivingPuppyCount, puppyDogIds: puppyIds, puppySexes: deliveredCandidates ? deliveredCandidates.map((candidate) => candidateSexes[candidate.candidateSlot - 1]) : candidateSexes.slice(0, outcome.survivingPuppyCount), sireTraits: mapBreedingTraits(attempt.sire), damTraits: mapBreedingTraits(attempt.dam), sireGenotype: attempt.sire.genotype ?? (() => { throw new Error(`GEN-08 integrity failure: breeding attempt ${attempt.id} sire ${attempt.sireId} is missing genotype.`); })(), sireGeneticsVersion: attempt.sire.geneticsVersion ?? (() => { throw new Error(`GEN-08 integrity failure: breeding attempt ${attempt.id} sire ${attempt.sireId} is missing geneticsVersion.`); })(), damGenotype: attempt.dam.genotype ?? (() => { throw new Error(`GEN-08 integrity failure: breeding attempt ${attempt.id} dam ${attempt.damId} is missing genotype.`); })(), damGeneticsVersion: attempt.dam.geneticsVersion ?? (() => { throw new Error(`GEN-08 integrity failure: breeding attempt ${attempt.id} dam ${attempt.damId} is missing geneticsVersion.`); })(), coiPercent: coi.coiPercent, coiGenerationDepth: coi.generationDepth, allowSinglePuppy: true, random01: () => 0.5,
+        puppyGeneticsRandom01: ((forLitter) => (order: number) => forLitter(deliveredCandidates?.[order - 1].candidateSlot ?? order))(createPuppyGeneticsRandom01ForLitter({ breedingAttemptId: attempt.id, litterId, geneticsSeed: attempt.rngSeed ?? event.rngSeed, sire: { id: attempt.sireId, traits: mapBreedingTraits(attempt.sire), genotype: attempt.sire.genotype, geneticsVersion: attempt.sire.geneticsVersion }, dam: { id: attempt.damId, traits: mapBreedingTraits(attempt.dam), genotype: attempt.dam.genotype, geneticsVersion: attempt.dam.geneticsVersion }, coiPercent: coi.coiPercent })),
       });
       const persistedLitter = await createLitterWithCollisionRetry({
         client: tx,
@@ -70,15 +81,16 @@ export async function resolveReproductiveEmergencyEvent(args: { eventId: string;
       const litterRun = attempt.createdByKennelId && persistedLitter.puppies.length > 0
         ? await ensureLitterKennelRun({ client: tx, kennelId: attempt.createdByKennelId, litterId, breedCode2: attempt.breedCode2, serial7: persistedLitter.serial7 })
         : null;
-      await tx.dog.createMany({ data: persistedLitter.puppies.map((puppy) => ({ id: puppy.dogId, ownerKennelId: attempt.createdByKennelId, breederKennelId: attempt.createdByKennelId, kennelRunId: litterRun?.id ?? null, callName: null, registeredName: null, regNumber: puppy.regNumber, breedCode2: puppy.breedCode2, sex: puppy.sex, birthEpoch: puppy.birthEpoch, lifecycleState: "ALIVE", marketState: "NOT_FOR_SALE", originType: "PLAYER_BRED", isFoundation: false, sireId: puppy.sireId, damId: puppy.damId, litterId, litterOrder: puppy.litterOrder, coiPercent: coi.coiPercent, coiGenerationDepth: coi.generationDepth, genotype: puppy.genotype, geneticsVersion: puppy.geneticsVersion, ...toPersistedDogTraits(puppy.traits) })) });
+      await tx.dog.createMany({ data: persistedLitter.puppies.map((puppy, index) => ({ id: puppy.dogId, ownerKennelId: attempt.createdByKennelId, breederKennelId: attempt.createdByKennelId, kennelRunId: litterRun?.id ?? null, callName: null, registeredName: null, regNumber: puppy.regNumber, breedCode2: puppy.breedCode2, sex: puppy.sex, birthEpoch: puppy.birthEpoch, lifecycleState: "ALIVE", marketState: "NOT_FOR_SALE", originType: "PLAYER_BRED", isFoundation: false, sireId: puppy.sireId, damId: puppy.damId, litterId, litterOrder: puppy.litterOrder, coiPercent: coi.coiPercent, coiGenerationDepth: coi.generationDepth, genotype: puppy.genotype, geneticsVersion: puppy.geneticsVersion, ...(deliveredCandidates?.[index].persistence ?? {}), ...toPersistedDogTraits(puppy.traits) })) });
       await ensurePhenotypeHealthTruthsForDogs(tx, puppyIds);
       await infectPuppiesFromDamBrucellosis(tx, { damId: attempt.damId, puppyDogIds: puppyIds, currentEpoch: args.currentEpoch, breedingAttemptId: attempt.id });
     }
+    if (isProspective && colorPlan) await finalizeGeneticViabilitySummary({ tx, attemptId: attempt.id, referenceRevision: attempt.colorDatasetRevision, summary: colorPlan.summary });
     const terminalStatus = litterId ? "WHELPED" : "FAILED";
     await tx.breedingAttempt.update({ where: { id: event.breedingAttemptId }, data: { status: terminalStatus, whelpedEpoch: litterId ? args.currentEpoch : null, litterId } });
     const consequence = outcome.damOutcome === "DIED" ? "NONE" : outcome.reproductiveConsequence;
     const recoveryUntilEpoch = consequence === "EXTENDED_RECOVERY" ? args.currentEpoch + outcome.recoveryHours : null;
-    await tx.reproductiveEmergencyEvent.update({ where: { id: event.id }, data: { litterId, survivingPuppyCount: outcome.survivingPuppyCount, damOutcome: outcome.damOutcome, puppyOutcome: outcome.puppyOutcome, reproductiveConsequence: consequence, recoveryUntilEpoch, damOutcomeRoll: outcome.rolls.damSurvivalRoll, puppyOutcomeRoll: outcome.rolls.puppyOutcomeRoll, reproductiveConsequenceRoll: outcome.rolls.reproductiveConsequenceRoll, outcomeMetadataJson: { ...outcome, resolutionMode: args.resolutionMode, untreatedReason: args.untreatedReason ?? null } } });
+    await tx.reproductiveEmergencyEvent.update({ where: { id: event.id }, data: { litterId, survivingPuppyCount: outcome.survivingPuppyCount, damOutcome: outcome.damOutcome, puppyOutcome: outcome.puppyOutcome, reproductiveConsequence: consequence, recoveryUntilEpoch, damOutcomeRoll: outcome.rolls.damSurvivalRoll, puppyOutcomeRoll: noViablePuppies ? null : outcome.rolls.puppyOutcomeRoll, reproductiveConsequenceRoll: outcome.rolls.reproductiveConsequenceRoll, outcomeMetadataJson: noViablePuppies ? { damOutcome: outcome.damOutcome, reproductiveConsequence: consequence, rulesetVersion: outcome.rulesetVersion, resolutionMode: args.resolutionMode, untreatedReason: args.untreatedReason ?? null } : { ...outcome, resolutionMode: args.resolutionMode, untreatedReason: args.untreatedReason ?? null } } });
     if (consequence === "PERMANENT_BREEDING_RESTRICTION") {
       await extinguishStudContractReturnServicesForDog({
         client: tx,

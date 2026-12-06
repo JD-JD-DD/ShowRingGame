@@ -14,4 +14,5 @@ assert.match(none.treatmentLabel, /deadline passed/);
 assert.equal(none.damOutcomeLabel, "Dam died");
 assert.equal(none.puppyOutcome, "None of the 5 puppies survived the whelping emergency.");
 assert.equal(none.consequenceMessage, null);
+assert.equal(getReproductiveEmergencyPresentation({ ...base, intendedPuppyCount: 0, survivingPuppyCount: 0 }).puppyOutcome, "No puppies were delivered.");
 console.log("Reproductive emergency presentation checks passed.");

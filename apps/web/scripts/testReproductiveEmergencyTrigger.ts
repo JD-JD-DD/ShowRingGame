@@ -28,7 +28,7 @@ assertIncludes(
 );
 assertIncludes(
   breedingService,
-  "const pupCount = rollLitterSize",
+  "const pupCount = rollBreedingCandidateCount(rngSeed)",
   "whelp transaction retains seeded intended litter-size generation"
 );
 assertIncludes(
