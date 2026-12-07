@@ -363,6 +363,7 @@ export default async function DogPage({ params, searchParams }: PageProps) {
                 <div><dt className="theme-label text-xs font-semibold uppercase tracking-[0.14em]">Kennel Run</dt><dd className="theme-heading mt-1 text-base font-semibold">{profile.currentRun?.name ?? "Unassigned"}</dd></div>
                 <div><dt className="theme-label text-xs font-semibold uppercase tracking-[0.14em]">Health</dt><dd className="theme-heading mt-1 text-base font-semibold">{profile.healthTesting.summaryLabel}</dd></div>
                 <div><dt className="theme-label text-xs font-semibold uppercase tracking-[0.14em]">Coat Profile</dt><dd className="theme-heading mt-1 text-base font-semibold">{header.coatProfile ?? "Not assigned"}</dd></div>
+                <div><dt className="theme-label text-xs font-semibold uppercase tracking-[0.14em]">Color</dt><dd className="theme-heading mt-1 text-base font-semibold">{header.colorLabel ?? "Color unavailable"}</dd><p className="theme-copy mt-1 text-xs">Color is determined by inherited genetics.</p><Link href={`/feedback?dog=${encodeURIComponent(header.dogId)}`} className="theme-copy mt-1 inline-block text-xs underline">Report a Color Concern</Link></div>
               </dl>
             </div>
         </section>

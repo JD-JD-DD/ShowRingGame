@@ -16,29 +16,29 @@ assert.equal(describeColor(other, first), "Example name");
 assert.notEqual(identifyColor(other), id);
 
 const examples = [
-  [{ ...phenotype, pattern: "RECESSIVE_RED", visibleEumelaninPigment: null }, "Red coat, medium red-yellow pigment intensity"],
+  [{ ...phenotype, pattern: "RECESSIVE_RED", visibleEumelaninPigment: null }, "Red, medium red or yellow shading"],
   [{ ...phenotype, pattern: "SOLID_EUMELANIN", phaeomelaninIntensity: null }, "Solid black"],
-  [{ ...phenotype, pattern: "DOMINANT_YELLOW", visibleEumelaninPigment: null }, "Yellow coat, medium red-yellow pigment intensity"],
-  [{ ...phenotype, pattern: "SHADED_YELLOW" }, "Shaded yellow coat with black pigment, medium red-yellow pigment intensity"],
-  [phenotype, "Agouti coat with black pigment, medium red-yellow pigment intensity"],
-  [{ ...phenotype, pattern: "BLACK_SADDLE", visibleEumelaninPigment: "BROWN" }, "Saddle pattern with brown pigment, medium red-yellow pigment intensity"],
-  [{ ...phenotype, pattern: "BLACK_BACK", visibleEumelaninPigment: "DILUTED_BROWN" }, "Back and tan-point pattern with diluted brown pigment, medium red-yellow pigment intensity"],
+  [{ ...phenotype, pattern: "DOMINANT_YELLOW", visibleEumelaninPigment: null }, "Yellow, medium red or yellow shading"],
+  [{ ...phenotype, pattern: "SHADED_YELLOW" }, "Shaded yellow with black markings, medium red or yellow shading"],
+  [phenotype, "Agouti with black markings, medium red or yellow shading"],
+  [{ ...phenotype, pattern: "BLACK_SADDLE", visibleEumelaninPigment: "BROWN" }, "Saddle and tan with brown markings, medium red or yellow shading"],
+  [{ ...phenotype, pattern: "BLACK_BACK", visibleEumelaninPigment: "DILUTED_BROWN" }, "Dark-backed and tan with dilute brown markings, medium red or yellow shading"],
 ] as const;
 for (const [value, expected] of examples) assert.equal(describeColor(value, empty), expected);
 const modifiers: NormalizedColorPhenotypeV1 = { ...phenotype, visibleEumelaninPigment: "DILUTED_BLACK", maskApplicable: true, brindleApplicable: true, merlePattern: "HARLEQUIN", merleDepigmentation: "HARLEQUIN_PATTERN", whiteSpotting: "IRISH", tickingRoaning: "ROANING" };
-assert.equal(describeColor(modifiers, empty), "Agouti coat with diluted black pigment, medium red-yellow pigment intensity, mask, brindle, harlequin pattern, Irish spotting, roaning");
-assert.match(describeColor({ ...modifiers, merlePattern: "MERLE", merleDepigmentation: "EXTENSIVE_WHITE", whiteSpotting: "PIEBALD", tickingRoaning: "TICKING" }, empty), /merle pattern, extensive white depigmentation, piebald spotting, ticking/);
-for (const value of ["MINIMAL", "EXTREME_WHITE"] as const) assert.ok(describeColor({ ...phenotype, whiteSpotting: value }, empty).includes(value === "MINIMAL" ? "minimal white spotting" : "extreme white spotting"));
+assert.equal(describeColor(modifiers, empty), "Agouti with blue markings, medium red or yellow shading, mask, brindle, harlequin pattern, white markings, roaning");
+assert.match(describeColor({ ...modifiers, merlePattern: "MERLE", merleDepigmentation: "EXTENSIVE_WHITE", whiteSpotting: "PIEBALD", tickingRoaning: "TICKING" }, empty), /merle pattern, extensive white, piebald white markings, ticking/);
+for (const value of ["MINIMAL", "EXTREME_WHITE"] as const) assert.ok(describeColor({ ...phenotype, whiteSpotting: value }, empty).includes(value === "MINIMAL" ? "small white markings" : "mostly white"));
 
 const hiddenExpression: ColorPhenotypeWithTickingRoaning = { eumelaninPigment: "DILUTED_BROWN", pattern: "RECESSIVE_RED", maskApplicable: false, brindleApplicable: false, phaeomelaninIntensity: "MEDIUM", merleExpression: "NONE", doubleMerlePotential: false, harlequinApplicable: false, whiteSpotting: "NONE", tickingRoaning: "NONE" };
 const hiddenDescription = describeColor(normalizeColorPhenotype(hiddenExpression), empty);
-assert.equal(hiddenDescription, "Red coat, medium red-yellow pigment intensity");
+assert.equal(hiddenDescription, "Red, medium red or yellow shading");
 assert.doesNotMatch(hiddenDescription, /brown|diluted|allele|genotype/i);
 for (const doubleMerlePotential of [false, true]) for (const harlequinApplicable of [false, true]) {
   const expression = { ...hiddenExpression, pattern: "DOMINANT_YELLOW" as const, merleExpression: doubleMerlePotential ? "DOUBLE_MERLE" as const : "MERLE" as const, doubleMerlePotential, harlequinApplicable };
   const description = describeColor(normalizeColorPhenotype(expression), empty);
   assert.doesNotMatch(description, /merle pattern|harlequin pattern/i);
-  assert.equal(description.includes("extensive white depigmentation"), doubleMerlePotential);
+  assert.equal(description.includes("extensive white"), doubleMerlePotential);
 }
 for (const bad of ["", "  ", " bad ", "line\nbreak", 42]) assert.throws(() => describeColor(phenotype, { namesByColorId: { [id]: bad } } as unknown as ColorTerminologyContext), /name/);
 for (const badKey of ["not-json", "[]", JSON.stringify(["future"]), ` ${id}`, id.replace('"AGOUTI"', '"UNKNOWN"')]) assert.throws(() => describeColor(phenotype, { namesByColorId: { [badKey]: "Bad" } }), /identifier/);

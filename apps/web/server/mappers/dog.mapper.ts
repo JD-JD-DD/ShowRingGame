@@ -33,6 +33,7 @@ export type DogProfileHeaderDto = {
   visibleTitleSuffix: string | null;
   breedName: string;
   coatProfile: string | null;
+  colorLabel?: string;
   regNumber: string;
   sex: "M" | "F";
   sexLabel: string;
@@ -365,7 +366,7 @@ export type DogProfilePedigreeDogDto = {
     badgeStatus: "green" | "yellow" | "red" | null;
     hasFullClearance: boolean;
   };
-  colorLabel: "Color: Pending";
+  colorLabel: string;
   detailedHealthResults: DogProfilePedigreeHealthResultDto[];
   healthSeverityCounts: DogProfilePedigreeHealthCountsDto | null;
 };
@@ -374,7 +375,7 @@ export type DogProfilePedigreeDto = {
   coiValue: number | null;
   coiLabel: string;
   generationDepth: number | null;
-  colorLabel: "Color: Pending";
+  colorLabel: string;
   healthTestsSummary: string;
   ancestors: DogProfilePedigreeDogDto[];
 };
@@ -480,6 +481,7 @@ export function mapDogProfile(input: DogProfileMapperInput): DogProfileDto {
       visibleTitleSuffix: input.header.visibleTitleSuffix,
       breedName: input.header.breedName,
       coatProfile: input.header.coatProfile,
+      colorLabel: input.header.colorLabel,
       regNumber: input.header.regNumber,
       sex: input.header.sex,
       sexLabel: input.header.sexLabel,

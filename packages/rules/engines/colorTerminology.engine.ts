@@ -3,10 +3,10 @@ import type { NormalizedColorPhenotypeV1 } from "./colorNormalization.engine";
 
 export type ColorTerminologyContext = { namesByColorId: Readonly<Record<string, string>> };
 
-const pigmentLabels: Record<NonNullable<NormalizedColorPhenotypeV1["visibleEumelaninPigment"]>, string> = { BLACK: "black", BROWN: "brown", DILUTED_BLACK: "diluted black", DILUTED_BROWN: "diluted brown" };
-const patternLabels: Record<NormalizedColorPhenotypeV1["pattern"], string> = { RECESSIVE_RED: "red coat", SOLID_EUMELANIN: "solid pigmented coat", DOMINANT_YELLOW: "yellow coat", SHADED_YELLOW: "shaded yellow coat", AGOUTI: "agouti coat", BLACK_SADDLE: "saddle pattern", BLACK_BACK: "back and tan-point pattern" };
-const intensityLabels: Record<NonNullable<NormalizedColorPhenotypeV1["phaeomelaninIntensity"]>, string> = { VERY_LOW: "very low", LOW: "low", MEDIUM: "medium", HIGH: "high", VERY_HIGH: "very high" };
-const spottingLabels: Record<NormalizedColorPhenotypeV1["whiteSpotting"], string | null> = { NONE: null, MINIMAL: "minimal white spotting", IRISH: "Irish spotting", PIEBALD: "piebald spotting", EXTREME_WHITE: "extreme white spotting" };
+const pigmentLabels: Record<NonNullable<NormalizedColorPhenotypeV1["visibleEumelaninPigment"]>, string> = { BLACK: "black", BROWN: "brown", DILUTED_BLACK: "blue", DILUTED_BROWN: "dilute brown" };
+const patternLabels: Record<NormalizedColorPhenotypeV1["pattern"], string> = { RECESSIVE_RED: "red", SOLID_EUMELANIN: "solid", DOMINANT_YELLOW: "yellow", SHADED_YELLOW: "shaded yellow", AGOUTI: "agouti", BLACK_SADDLE: "saddle and tan", BLACK_BACK: "dark-backed and tan" };
+const intensityLabels: Record<NonNullable<NormalizedColorPhenotypeV1["phaeomelaninIntensity"]>, string> = { VERY_LOW: "very pale", LOW: "pale", MEDIUM: "medium", HIGH: "rich", VERY_HIGH: "very rich" };
+const spottingLabels: Record<NormalizedColorPhenotypeV1["whiteSpotting"], string | null> = { NONE: null, MINIMAL: "small white markings", IRISH: "white markings", PIEBALD: "piebald white markings", EXTREME_WHITE: "mostly white" };
 
 /** Check that every supplied key is the exact canonical identifier and every name is usable. */
 export function validateTerminologyContext(context: ColorTerminologyContext): void {
@@ -28,13 +28,13 @@ function genericColorDescription(phenotype: NormalizedColorPhenotypeV1): string 
   const parts: string[] = [];
   const pigment = phenotype.visibleEumelaninPigment === null ? null : pigmentLabels[phenotype.visibleEumelaninPigment];
   const pattern = patternLabels[phenotype.pattern];
-  parts.push(phenotype.pattern === "SOLID_EUMELANIN" && pigment ? `solid ${pigment}` : pigment ? `${pattern} with ${pigment} pigment` : pattern);
-  if (phenotype.phaeomelaninIntensity !== null) parts.push(`${intensityLabels[phenotype.phaeomelaninIntensity]} red-yellow pigment intensity`);
+  parts.push(phenotype.pattern === "SOLID_EUMELANIN" && pigment ? `solid ${pigment}` : pigment ? `${pattern} with ${pigment} markings` : pattern);
+  if (phenotype.phaeomelaninIntensity !== null) parts.push(`${intensityLabels[phenotype.phaeomelaninIntensity]} red or yellow shading`);
   if (phenotype.maskApplicable) parts.push("mask");
   if (phenotype.brindleApplicable) parts.push("brindle");
   if (phenotype.merlePattern === "MERLE") parts.push("merle pattern");
   if (phenotype.merlePattern === "HARLEQUIN") parts.push("harlequin pattern");
-  if (phenotype.merleDepigmentation === "EXTENSIVE_WHITE") parts.push("extensive white depigmentation");
+  if (phenotype.merleDepigmentation === "EXTENSIVE_WHITE") parts.push("extensive white");
   if (phenotype.merleDepigmentation === "HARLEQUIN_PATTERN" && phenotype.merlePattern !== "HARLEQUIN") parts.push("harlequin depigmentation");
   const white = spottingLabels[phenotype.whiteSpotting];
   if (white) parts.push(white);

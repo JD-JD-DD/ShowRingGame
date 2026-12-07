@@ -3,8 +3,8 @@
 import Link from "next/link";
 import { useState, type FormEvent } from "react";
 
-export default function FeedbackForm() {
-  const [body, setBody] = useState("");
+export default function FeedbackForm({ initialBody = "" }: { initialBody?: string }) {
+  const [body, setBody] = useState(initialBody);
   const [pending, setPending] = useState(false);
   const [error, setError] = useState("");
   const [sent, setSent] = useState(false);
