@@ -19,8 +19,9 @@ assert.throws(() => normalizeKennelMessageBody(`[Player Feedback]\n${"x".repeat(
 const route = readFileSync("app/api/feedback/route.ts", "utf8");
 assert.match(route, /getSessionUserId\(\)/);
 assert.match(route, /getKennelForUser\(userId\)/);
-assert.match(route, /process\.env\.FEEDBACK_OWNER_KENNEL_ID/);
-assert.match(route, /senderKennelId: sender\.id, recipientKennelId: recipient/);
+assert.match(route, /FEEDBACK_RECIPIENT_KENNEL_ID = "cmmpdot7n00023wtx51pnje0t"/);
+assert.doesNotMatch(route, /process\.env\.FEEDBACK_OWNER_KENNEL_ID/);
+assert.match(route, /senderKennelId: sender\.id, recipientKennelId: FEEDBACK_RECIPIENT_KENNEL_ID/);
 assert.match(route, /await sendKennelMessage/);
 const component = readFileSync("components/messages/FeedbackForm.tsx", "utf8");
 assert.match(component, /disabled=\{pending\}/);

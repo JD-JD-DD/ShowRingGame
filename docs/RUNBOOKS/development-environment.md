@@ -40,7 +40,7 @@ Prisma Client and application scripts use `DATABASE_URL`; Prisma CLI direct oper
 
 ## Build and deployment
 
-The minimal Send Feedback feature requires the owner to set server-only `FEEDBACK_OWNER_KENNEL_ID` to the designated owner's existing active, messageable kennel ID in each intended deployment environment. It is not an arbitrary administrator selection and must not be exposed to the browser. Without it, submissions fail closed with a temporary-unavailable response. Existing messaging block and moderation rules still apply; changing production configuration and deploying remain owner operations.
+The minimal Send Feedback feature routes messages server-side to the owner-designated DevTest kennel using its verified kennel ID. No feedback recipient environment setting is required. Existing messaging block and moderation rules still apply; deployment remains an owner operation.
 
 For the separately authorized Color population procedure and activation prerequisites, see [Color population initialization and activation](color-population-initialization.md). That runbook does not authorize deployment, population initialization, or activation by itself.
 
