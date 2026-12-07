@@ -23,6 +23,8 @@ import { isChampionOfRecordDog } from "@/lib/dogTitles";
 import { processGrandChampionCreditsForShowDay } from "@/server/services/grandChampion.service";
 import { getBreedConformationProfileForJudging } from "@/server/services/breedConformationWeightsForJudging.service";
 import { createBreedJudgingResultAudit } from "@/server/services/judgingAudit.service";
+import { loadColorComplianceReference } from "@/server/services/colorComplianceReference.service";
+import { colorJudgingInputsAreCurrent, makeColorDqResult, partitionBreedJudgingColor } from "@/server/services/breedJudgingColor.service";
 import {
   BREED_WEIGHTED_JUDGING_SCORING_VERSION,
   canEnterShows,
@@ -998,6 +1000,11 @@ export async function judgeShowBlock(args: {
     .map((entry) => ({ entry, disposition: getBlockJudgingEntryDisposition(entry, block) }))
     .filter((candidate): candidate is { entry: EntryForJudging; disposition: Extract<BlockJudgingEntryDisposition, { isEligible: true }> } => candidate.disposition.isEligible)
     .map((candidate) => candidate.entry);
+  const colorReference = loadColorComplianceReference();
+  const colorBreed = await db.breed.findUnique({ where: { code2: block.breedCode2 }, select: { colorActivationState: true } });
+  if (!colorBreed) throw new Error("Breed missing during Color judging preparation.");
+  const preparedColor = { activationState: colorBreed.colorActivationState, dogs: preparedEligibleEntries.map(({ dog }) => ({ id: dog.id, breedCode2: dog.breedCode2, colorPhenotype: dog.colorPhenotype, colorDatasetRevision: dog.colorDatasetRevision })) };
+  const colorPartition = partitionBreedJudgingColor(preparedEligibleEntries, preparedColor.activationState, colorReference);
   const preparedHealthTruthsByDogId = await ensureAndLoadBreedJudgingHealthTruths(db, preparedEligibleEntries.map((entry) => entry.dogId));
   const preparedEngineJudge = toEngineJudge(block.judge);
   const preparedShouldAwardChampionshipPoints = awardsChampionshipPoints(block.showDay.cluster.id);
@@ -1009,7 +1016,7 @@ export async function judgeShowBlock(args: {
   }
   const preparedBreedConformationProfile = await getBreedConformationProfileForJudging({ client: db, breedCode2: block.breedCode2 });
   const preparedConformationCategoryWeights = combineBreedAndJudgeConformationWeights({ breedWeights: preparedBreedConformationProfile.conformationWeights, judgeWeights: { TYPE_EXPRESSION: preparedEngineJudge.categoryWeights.TYPE_EXPRESSION, STRUCTURE_BALANCE: preparedEngineJudge.categoryWeights.STRUCTURE_BALANCE, MOVEMENT: preparedEngineJudge.categoryWeights.MOVEMENT, COAT_PRESENTATION: preparedEngineJudge.categoryWeights.COAT_PRESENTATION, TEMPERAMENT_RING_BEHAVIOR: preparedEngineJudge.categoryWeights.TEMPERAMENT_RING_BEHAVIOR } });
-  const preparedJudgedBlock = judgeBreedBlock({ judge: preparedEngineJudge, conformationCategoryWeights: preparedConformationCategoryWeights, showEpoch: block.startEpoch, entries: preparedEligibleEntries.map((entry) => ({ showEntryId: entry.id, dog: toEngineDog(entry, preparedHealthTruthsByDogId.get(entry.dogId)), isChampion: isChampionEntry(entry) })), championshipPointThresholds: preparedChampionshipPointThresholds });
+  const preparedJudgedBlock = judgeBreedBlock({ judge: preparedEngineJudge, conformationCategoryWeights: preparedConformationCategoryWeights, showEpoch: block.startEpoch, entries: colorPartition.competitive.map((entry) => ({ showEntryId: entry.id, dog: toEngineDog(entry, preparedHealthTruthsByDogId.get(entry.dogId)), isChampion: isChampionEntry(entry) })), championshipPointThresholds: preparedChampionshipPointThresholds });
 
   return await db.$transaction(async (tx) => {
     const currentBlock = await tx.showJudgingBlock.findUnique({
@@ -1039,6 +1046,12 @@ export async function judgeShowBlock(args: {
     if (!preparationIsCurrent) {
       throw new Error("Show judging block changed during preparation; retry judging.");
     }
+
+    // Match the activation barrier, then lock and refresh all relevant Dog Color inputs.
+    const currentBreed = await tx.$queryRaw<Array<{ colorActivationState: string }>>`SELECT "colorActivationState" FROM "Breed" WHERE "code2" = ${block.breedCode2} FOR SHARE`;
+    const dogIds = [...new Set(preparedColor.dogs.map((dog) => dog.id))];
+    const currentDogs = dogIds.length ? await tx.$queryRaw<Array<{ id: string; breedCode2: string; colorPhenotype: unknown; colorDatasetRevision: string | null }>>(Prisma.sql`SELECT "id", "breedCode2", "colorPhenotype", "colorDatasetRevision" FROM "Dog" WHERE "id" IN (${Prisma.join(dogIds)}) ORDER BY "id" FOR SHARE`) : [];
+    if (currentBreed.length !== 1 || !colorJudgingInputsAreCurrent(preparedColor, { activationState: currentBreed[0].colorActivationState, dogs: currentDogs })) throw new Error("Color judging inputs changed during preparation; retry judging.");
 
     if (block.showDay.cluster.status === "CANCELLED") {
       throw new Error("Blocks in cancelled clusters cannot be judged.");
@@ -1189,7 +1202,7 @@ export async function judgeShowBlock(args: {
     }
 
     const uniqueKennelsInCompetition = new Set(
-      eligibleEntries.map((entry) => entry.kennelId)
+      colorPartition.competitive.map((entry) => entry.kennelId)
     ).size;
     const healthTruthsByDogId = preparedHealthTruthsByDogId;
     const engineJudge = preparedEngineJudge;
@@ -1221,6 +1234,10 @@ export async function judgeShowBlock(args: {
     }
 
     const resultsToCreate: Prisma.ShowResultCreateManyInput[] = [];
+    for (const { entry, outcome } of colorPartition.disqualified) {
+      judgedEntryIds.push(entry.id);
+      resultsToCreate.push(makeColorDqResult({ entry, outcome, showDayId: block.showDayId, judgingBlockId, breedCode2: block.breedCode2, judgeId: block.judgeId, uniqueKennelsInCompetition, currentEpoch, scoringVersion: BREED_WEIGHTED_JUDGING_SCORING_VERSION, profileId: breedConformationProfile.profileId, rulesVersion: breedConformationProfile.rulesVersion }));
+    }
     for (const result of judgedBlock.results) {
       if (!result.showEntryId) {
         continue;

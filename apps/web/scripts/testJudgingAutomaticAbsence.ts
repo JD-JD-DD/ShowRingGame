@@ -266,7 +266,7 @@ assertIncludes(
 );
 assert.match(
   judgingService,
-  /const preparedEligibleEntries = block\.showEntries[\s\S]*?getBlockJudgingEntryDisposition\(entry, block\)[\s\S]*?candidate\.disposition\.isEligible[\s\S]*?judgeBreedBlock\(\{[^\n]*entries: preparedEligibleEntries\.map\(/,
+  /const preparedEligibleEntries = block\.showEntries[\s\S]*?getBlockJudgingEntryDisposition\(entry, block\)[\s\S]*?candidate\.disposition\.isEligible[\s\S]*?partitionBreedJudgingColor\(preparedEligibleEntries[\s\S]*?judgeBreedBlock\(\{[^\n]*entries: colorPartition\.competitive\.map\(/,
   "only eligible entries are sent into breed judging"
 );
 assertIncludes(

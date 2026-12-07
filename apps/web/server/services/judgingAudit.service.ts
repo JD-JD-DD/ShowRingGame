@@ -94,15 +94,23 @@ export function createBreedJudgingResultAudit(args: {
 
 export type PersistedJudgingAudit =
   | { kind: "LEGACY" }
+  | { kind: "COLOR_DQ"; dqCode: string; ruleId: string; reason: string }
   | { kind: "BREED_WEIGHTED_V1"; profileId: string; rulesVersion: string; audit: BreedJudgingResultAudit };
 
 /** Reads only the immutable result-time snapshot; it never consults active profiles. */
 export function readPersistedJudgingAudit(result: {
   scoringVersion: string;
+  dqCode?: string | null;
   breedJudgingProfileId: string | null;
   breedJudgingRulesVersion: string | null;
   breedJudgingAudit: Prisma.JsonValue | null;
 }): PersistedJudgingAudit {
+  if (result.dqCode) {
+    const value = result.breedJudgingAudit as { colorDisqualification?: { ruleId?: unknown; reason?: unknown } } | null;
+    const dq = value?.colorDisqualification;
+    if (!dq || typeof dq.ruleId !== "string" || !dq.ruleId || typeof dq.reason !== "string" || !dq.reason) throw new Error("Incomplete persisted Color disqualification audit.");
+    return { kind: "COLOR_DQ", dqCode: result.dqCode, ruleId: dq.ruleId, reason: dq.reason };
+  }
   if (!result.breedJudgingAudit && !result.breedJudgingProfileId && !result.breedJudgingRulesVersion) return { kind: "LEGACY" };
   if (!result.breedJudgingAudit || !result.breedJudgingProfileId || !result.breedJudgingRulesVersion) {
     throw new Error("Incomplete persisted breed judging audit snapshot.");
@@ -126,6 +134,7 @@ export async function getJudgingAuditForResult(args: {
     where: { id: args.resultId },
     select: {
       scoringVersion: true,
+      dqCode: true,
       breedJudgingProfileId: true,
       breedJudgingRulesVersion: true,
       breedJudgingAudit: true,
