@@ -490,7 +490,7 @@ async function processGrandChampionCreditsForShowDayWithClient(args: {
 
   const [results, awards] = await Promise.all([
     args.client.showResult.findMany({
-      where: { showDayId: args.showDayId },
+      where: { showDayId: args.showDayId, dqCode: null },
       select: {
         dogId: true,
         breedCode2: true,

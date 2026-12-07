@@ -18,6 +18,7 @@ const judge: Judge = { judgeId: "judge", name: "Judge", style: "BALANCED", categ
 const judged = judgeBreedBlock({ entries: mixed.competitive.map((e) => ({ showEntryId: e.id, dog: engineDog(e.id) })), judge, random01: () => 0.5 });
 assert.equal(judged.results.length, 1); assert.ok(judged.awards.every((a) => a.showEntryId === "allowed"));
 assert.ok(judged.awards.every((a) => (a.dogsInCompetition ?? 1) <= 1));
+assert.equal(judged.awards.find((a) => a.awardCode === "WD")?.dogsInCompetition, 1, "DQ class entries do not inflate the persisted Winners Dog competition count");
 const allDq = partitionBreedJudgingColor([dq], "ACTIVE", reference);
 assert.deepEqual(judgeBreedBlock({ entries: allDq.competitive.map((e) => ({ showEntryId: e.id, dog: engineDog(e.id) })), judge }).awards, []);
 const result = makeColorDqResult({ entry: dq, outcome: mixed.disqualified[0].outcome, showDayId: "day", judgingBlockId: "block", breedCode2: "EX", judgeId: "judge", uniqueKennelsInCompetition: 1, currentEpoch: 1, scoringVersion: "v", profileId: "p", rulesVersion: "r" });
