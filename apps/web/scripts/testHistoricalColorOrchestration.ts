@@ -21,6 +21,16 @@ async function main() {
   assert.throws(() => buildHistoricalColorUnits([child, a], "LR"), /missing parent/);
   assert.throws(() => buildHistoricalColorUnits([a, b, { ...child, sireId: "c" }], "LR"), /cycle/);
   assert.throws(() => buildHistoricalColorUnits([child, b, a], "LR", 2), /exceeds/);
+  // Preparation-only boundary diagnostic: even valid initialized ancestors
+  // count toward a new descendant's complete ancestry work unit.
+  const alreadyInitialized = { colorGenotype: "present", colorPhenotype: {}, colorDatasetRevision: profile.datasetRevision };
+  const longPedigree: HistoricalColorDog[] = [{ ...a, ...alreadyInitialized }, { ...b, ...alreadyInitialized }];
+  for (let index = 0; index < 99; index++) {
+    const parent = index === 0 ? "a" : `chain-${index - 1}`;
+    longPedigree.push({ ...child, id: `chain-${index}`, sireId: parent, damId: "b", litterId: `litter-${index}`, ...alreadyInitialized });
+  }
+  longPedigree.push({ ...child, id: "new-descendant", sireId: "chain-98", damId: "b", litterId: "new-litter" });
+  assert.throws(() => buildHistoricalColorUnits(longPedigree, "LR"), /ancestry exceeds/, "initialized ancestry still counts toward the 100-dog unit limit");
   let state: "PENDING" | "INITIALIZING" = "PENDING", revision: string | null = null, writes = 0, addNew = false;
   const rows = new Map([a, b, child].map((dog) => [dog.id, { ...dog, litter: dog.litterId ? { id: "l", breedCode2: "LR", sireId: "a", damId: "b", breedingAttempt: { id: "attempt", litterId: "l", breedCode2: "LR", sireId: "a", damId: "b" } } : null }]));
   const tx: any = { $queryRaw: async (sql: TemplateStringsArray) => sql.join("?").includes("current_setting") ? [{ isolation: "read committed" }] : [{ colorActivationState: state, colorDatasetRevision: revision }], breed: { findUnique: async () => ({ colorActivationState: state, colorDatasetRevision: revision }), update: async ({ data: next }: any) => { state = next.colorActivationState; revision = next.colorDatasetRevision; writes++; } }, dog: {
