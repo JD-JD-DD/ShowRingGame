@@ -78,10 +78,13 @@ export function orderHistoricalColorWorkUnit(dogs: readonly HistoricalColorDog[]
 }
 
 /** The caller owns the transaction and supplies a bounded unit including all ancestors. */
-export async function initializeHistoricalColorWorkUnit(args: Context & { dogs: readonly HistoricalColorDog[]; maxDogs: number }) {
+export async function initializeHistoricalColorWorkUnit(args: Context & { dogs: readonly HistoricalColorDog[]; maxDogs: number; previouslyValidatedIds?: ReadonlySet<string> }) {
   const ordered = orderHistoricalColorWorkUnit(args.dogs, args.profile.breed.breedCode2, args.maxDogs);
   const results: Array<{ id: string; status: "INITIALIZED" | "ALREADY_INITIALIZED" }> = [];
   for (const dog of ordered) {
+    // The caller must have validated these tuples in this run; direct parents are
+    // still reread and validated by the offspring authority before use.
+    if (args.previouslyValidatedIds?.has(dog.id)) { results.push({ id: dog.id, status: "ALREADY_INITIALIZED" }); continue; }
     const status = dog.isFoundation ? await initializeHistoricalFounderColor({ ...args, dog }) : await initializeHistoricalOffspringColor({ ...args, dog });
     results.push({ id: dog.id, status });
   }
