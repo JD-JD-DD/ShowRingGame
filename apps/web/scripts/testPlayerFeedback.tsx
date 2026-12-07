@@ -1,0 +1,25 @@
+import assert from "node:assert/strict";
+import { readFileSync } from "node:fs";
+import { renderToStaticMarkup } from "react-dom/server";
+import FeedbackForm from "../components/messages/FeedbackForm";
+import { MAX_KENNEL_MESSAGE_LENGTH, normalizeKennelMessageBody } from "../server/services/kennelMessaging.service";
+
+const form = renderToStaticMarkup(<FeedbackForm />);
+assert.match(form, /<label[^>]+for="feedback-body"/);
+assert.match(form, /<textarea[^>]+required/);
+assert.match(form, /Send Feedback/);
+assert.match(form, /Cancel/);
+assert.throws(() => normalizeKennelMessageBody("   "));
+assert.throws(() => normalizeKennelMessageBody(`[Player Feedback]\n${"x".repeat(MAX_KENNEL_MESSAGE_LENGTH)}`));
+const route = readFileSync("app/api/feedback/route.ts", "utf8");
+assert.match(route, /getSessionUserId\(\)/);
+assert.match(route, /getKennelForUser\(userId\)/);
+assert.match(route, /process\.env\.FEEDBACK_OWNER_KENNEL_ID/);
+assert.match(route, /senderKennelId: sender\.id, recipientKennelId: recipient/);
+assert.match(route, /await sendKennelMessage/);
+const component = readFileSync("components/messages/FeedbackForm.tsx", "utf8");
+assert.match(component, /disabled=\{pending\}/);
+assert.ok(component.indexOf("setBody(\"\")") > component.indexOf("!response.ok"));
+assert.match(component, /role="alert"/);
+assert.match(component, /role="status"/);
+console.log("Player feedback form, authorization boundaries and message validation checks passed.");

@@ -213,7 +213,7 @@ function createFakeClient(seed: { kennels: FakeKennel[]; raceOnFirstCreate?: boo
         const message: FakeMessage = {
           id: `message-${nextId++}`,
           ...args.data,
-          createdAt: new Date(nextId * 1000),
+          createdAt: args.data.body.startsWith("[Player Feedback]\n") ? new Date() : new Date(nextId * 1000),
         };
         state.messages.push(message);
         return {
@@ -223,9 +223,9 @@ function createFakeClient(seed: { kennels: FakeKennel[]; raceOnFirstCreate?: boo
           senderKennel: state.kennels.find((kennel) => kennel.id === message.senderKennelId)!,
         };
       },
-      async findFirst(args: { where: { conversationId: string } }) {
+      async findFirst(args: { where: { conversationId?: string; senderKennelId?: string; body?: { startsWith: string }; createdAt?: { gte: Date } } }) {
         return state.messages
-          .filter((message) => message.conversationId === args.where.conversationId)
+          .filter((message) => (args.where.conversationId === undefined || message.conversationId === args.where.conversationId) && (args.where.senderKennelId === undefined || message.senderKennelId === args.where.senderKennelId) && (!args.where.body || message.body.startsWith(args.where.body.startsWith)) && (!args.where.createdAt || message.createdAt >= args.where.createdAt.gte))
           .sort((left, right) =>
             right.createdAt.getTime() - left.createdAt.getTime() || right.id.localeCompare(left.id)
           )[0] ?? null;
@@ -258,6 +258,7 @@ function createFakeClient(seed: { kennels: FakeKennel[]; raceOnFirstCreate?: boo
         return { id: `report-${nextId++}` };
       },
     },
+    async $executeRaw() { return 1; },
     async $transaction<T>(callback: (tx: never) => Promise<T>) {
       return callback(client as never);
     },
@@ -279,6 +280,14 @@ async function main() {
   const activeB: FakeKennel = { id: "kennel-b", name: "Birch", slug: "birch", userId: "user-b", isNpc: false, moderationStatus: "ACTIVE", user: { moderationStatus: "ACTIVE" } };
   const activeC: FakeKennel = { id: "kennel-c", name: "Cedar", slug: "cedar", userId: "user-c", isNpc: false, moderationStatus: "ACTIVE", user: { moderationStatus: "ACTIVE" } };
   const fake = createFakeClient({ kennels: [activeA, activeB, activeC] });
+
+  const feedbackFake = createFakeClient({ kennels: [activeA, activeB] });
+  const feedback = await sendKennelMessage({ senderKennelId: "kennel-a", recipientKennelId: "kennel-b", body: "[Player Feedback]\nTest", feedback: true, client: feedbackFake.client as never });
+  assert.equal(feedback.message.body, "[Player Feedback]\nTest");
+  assert.ok(feedback.message.createdAt instanceof Date);
+  assert.equal(await getUnreadKennelConversationCount({ kennelId: "kennel-b", client: feedbackFake.client as never }), 1);
+  await expectMessagingError(() => sendKennelMessage({ senderKennelId: "kennel-a", recipientKennelId: "kennel-b", body: "[Player Feedback]\nTest", feedback: true, client: feedbackFake.client as never }), "FEEDBACK_TOO_FREQUENT");
+  assert.equal(feedbackFake.state.messages.length, 1, "rapid repeated feedback does not create a second message");
 
   assert.deepEqual(canonicalizeKennelPair("kennel-a", "kennel-b"), canonicalizeKennelPair("kennel-b", "kennel-a"));
   await expectMessagingError(() => Promise.resolve().then(() => canonicalizeKennelPair("kennel-a", "kennel-a")), "SELF_CONVERSATION");

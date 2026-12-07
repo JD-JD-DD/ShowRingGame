@@ -1,4 +1,5 @@
 import { db } from "@/lib/db";
+import type { Prisma } from "@prisma/client";
 import {
   KENNEL_COMMUNICATION_REPORT_REASONS,
   MAX_KENNEL_REPORT_DETAIL_LENGTH,
@@ -13,6 +14,7 @@ export type KennelMessagingErrorCode =
   | "SELF_CONVERSATION"
   | "INVALID_MESSAGE"
   | "MESSAGE_TOO_LONG"
+  | "FEEDBACK_TOO_FREQUENT"
   | "KENNEL_NOT_MESSAGEABLE"
   | "MESSAGING_UNAVAILABLE"
   | "INVALID_REPORT_REASON"
@@ -549,6 +551,7 @@ export async function sendKennelMessage(args: {
   senderKennelId: string;
   recipientKennelId: string;
   body: unknown;
+  feedback?: boolean;
   client?: MessagingRootClient;
 }): Promise<KennelConversationDto & { message: KennelConversationMessageDto }> {
   const pair = canonicalizeKennelPair(args.senderKennelId, args.recipientKennelId);
@@ -559,6 +562,17 @@ export async function sendKennelMessage(args: {
     client,
     pair,
     operation: async (tx, conversation) => {
+      if (args.feedback) {
+        // Serialize feedback submissions for this sender across all server instances.
+        const lockKey = JSON.stringify(["player-feedback-v1", args.senderKennelId]);
+        const sql = tx as unknown as Prisma.TransactionClient;
+        await sql.$executeRaw`SELECT pg_advisory_xact_lock(hashtextextended(${lockKey}, 0))`;
+        const recent = await tx.kennelConversationMessage.findFirst({
+          where: { senderKennelId: args.senderKennelId, body: { startsWith: "[Player Feedback]\n" }, createdAt: { gte: new Date(Date.now() - 30_000) } },
+          select: { id: true, createdAt: true },
+        });
+        if (recent) throw new KennelMessagingError("FEEDBACK_TOO_FREQUENT", "Please wait 30 seconds before sending more feedback.");
+      }
       await tx.kennelConversationParticipant.updateMany({
         where: {
           conversationId: conversation.id,
