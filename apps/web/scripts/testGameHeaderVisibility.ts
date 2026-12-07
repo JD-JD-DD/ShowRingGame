@@ -19,6 +19,12 @@ function main() {
   const headerNavigationSource = source(
     "apps/web/components/layout/GameHeaderNav.tsx"
   );
+  const footerSource = source("apps/web/components/layout/GameFooter.tsx");
+  assert.ok(!headerNavigationSource.includes("Send Feedback"), "feedback is absent from desktop and mobile header navigation");
+  assert.ok(rootLayoutSource.indexOf("{children}") < rootLayoutSource.indexOf("<GameHeaderVisibility><GameFooter /></GameHeaderVisibility>"), "footer follows page content");
+  assert.match(footerSource, /if \(!await peekSessionUserId\(\)\) return null/);
+  assert.match(footerSource, /href="\/feedback"/);
+  assert.ok(!/\bfixed\b/.test(footerSource), "footer remains in normal flow");
 
   assert.ok(
     visibilitySource.includes('"/signup", "/login", "/onboarding"'),

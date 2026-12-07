@@ -1133,6 +1133,8 @@ Historical player content is preserved according to moderation/privacy policy; s
 
 District/club/cooperative service designs are not implicitly active.
 
+**FUTURE — Player information and policies:** Develop Help, About, and Privacy resources, along with copyright and intellectual-property documentation. Their content, presentation, and implementation remain future work.
+
 **FUTURE — Player support and feedback ticketing (DESIGN-TBD-009):** Evaluate a centralized in-game system for bug reports, simulation realism and calibration feedback, feature suggestions, and terminology or breed-standard concerns. Objectives include individual ticket tracking, player and administrator communication, administrative investigation and resolution, and association with relevant game entities. Evaluate contextual ticket creation from dog profiles, litters, show results, and other appropriate pages.
 
 For Color investigations, authorized administrators should be able to identify relevant dogs, parents, litter, genetic model version, reference dataset revision, and underlying genetic state where available and appropriate. Preserve hidden genetic information and authorization boundaries. Ticket classifications, status workflows, assignment, prioritization, duplicate handling, notifications, privacy, retention, and administrative tools remain TBD. A full ticket management system is future work and is not a prerequisite for Color Release 1B.

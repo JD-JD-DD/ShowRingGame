@@ -166,8 +166,6 @@ export default function GameHeaderNav({
             </Link>
           ))}
 
-          {isAuthenticated ? <Link href="/feedback" className={navClass(isActivePath(pathname, "/feedback"))}>Send Feedback</Link> : null}
-
           {primaryNavMenus.map((menu) => {
             const isOpen = openMenu === menu.label;
             const active =
@@ -278,7 +276,6 @@ export default function GameHeaderNav({
 
         {mobileCollapsed ? (
           <div className="game-header__utilities ml-auto flex min-w-0 flex-1 flex-wrap items-center gap-1 lg:hidden">
-            {isAuthenticated ? <Link href="/feedback" className="game-header__link rounded-xl px-2 py-1.5 text-xs font-semibold">Send Feedback</Link> : null}
             <Link
               href="/kennel"
               className="game-header__link rounded-xl px-2 py-1.5 text-xs font-semibold transition"

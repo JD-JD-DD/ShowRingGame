@@ -3,6 +3,7 @@ import { Geist, Geist_Mono } from "next/font/google";
 import "./globals.css";
 // import { SpeedInsights } from "@vercel/speed-insights/next"; // Disabled to avoid ongoing Vercel usage costs; may be re-enabled later.
 import GameHeader from "@/components/layout/GameHeader";
+import GameFooter from "@/components/layout/GameFooter";
 import GameHeaderVisibility from "@/components/layout/GameHeaderVisibility";
 import ReturnToTopButton from "@/components/ReturnToTopButton";
 
@@ -45,6 +46,7 @@ export default function RootLayout({
           <GameHeader />
         </GameHeaderVisibility>
         {children}
+        <GameHeaderVisibility><GameFooter /></GameHeaderVisibility>
         <ReturnToTopButton />
         {/* <SpeedInsights /> */}
       </body>
