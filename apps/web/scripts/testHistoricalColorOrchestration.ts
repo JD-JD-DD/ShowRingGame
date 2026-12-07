@@ -72,6 +72,20 @@ async function main() {
   assert.equal(rows.get("b")!.colorGenotype, null, "failed unit rolled back");
   const retry = await initializeHistoricalBreed({ db, profile, mode: "execute", maxUnit: 1 });
   assert.equal(retry.newlyInitialized, 2); assert.equal(retry.remainingUninitialized, 0);
+  const expectedGenotypes = ["a", "b", "c"].map((id) => rows.get(id)!.colorGenotype);
+  for (const id of ["a", "b", "c"]) Object.assign(rows.get(id)!, { colorGenotype: null, colorPhenotype: null, colorDatasetRevision: null });
+  state = "PENDING"; revision = null; let transactionAttempt = 0;
+  const conflictDb = { ...tx, $transaction: async (fn: (client: Prisma.TransactionClient) => Promise<unknown>) => {
+    transactionAttempt++;
+    if (transactionAttempt === 1) throw { code: "P2034" };
+    const snapshot = structuredClone([...rows.entries()]); const result = await fn(tx);
+    if (transactionAttempt === 3) { rows.clear(); for (const [id, row] of snapshot) rows.set(id, row); throw { code: "P2010", meta: { code: "40001" } }; }
+    return result;
+  } } as unknown as PrismaClient;
+  const recovered = await initializeHistoricalBreed({ db: conflictDb, profile, mode: "execute", maxUnit: 1 });
+  assert.equal(recovered.retryMetrics.retryCount, 2); assert.equal(recovered.retryMetrics.successfulRecoveries, 2);
+  assert.equal(recovered.newlyInitialized, 3); assert.equal(recovered.batches, 3, "rolled-back attempts do not count as progress");
+  assert.deepEqual(["a", "b", "c"].map((id) => rows.get(id)!.colorGenotype), expectedGenotypes, "retry preserves deterministic identities");
   const deepRows = new Map(uninitialized.map((dog) => [dog.id, { ...dog, litter: dog.litterId ? { id: dog.litterId, breedCode2: "LR", sireId: dog.sireId!, damId: dog.damId!, breedingAttempt: { id: `attempt-${dog.id}`, litterId: dog.litterId, breedCode2: "LR", sireId: dog.sireId!, damId: dog.damId! } } : null }]));
   const deepWrites: string[] = [];
   const deepTx: any = { $queryRaw: tx.$queryRaw, breed: tx.breed, litter: { findUnique: async ({ where }: any) => [...deepRows.values()].find((row) => row.litterId === where.id)?.litter ?? null }, dog: {

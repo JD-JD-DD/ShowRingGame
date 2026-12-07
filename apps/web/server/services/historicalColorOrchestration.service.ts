@@ -10,6 +10,56 @@ export const HISTORICAL_COLOR_MAX_UNIT = 100;
 export const HISTORICAL_COLOR_READ_PAGE = 200;
 const MAX_BREED_DOGS = 100_000;
 
+type ConflictCode = "P2034" | "40001" | "40P01";
+export type HistoricalColorRetryMetrics = { retryCount: number; conflicts: Record<ConflictCode, number>; exhaustedAttempts: number; exhaustedTransactions: number; successfulRecoveries: number };
+export function newHistoricalColorRetryMetrics(): HistoricalColorRetryMetrics {
+  return { retryCount: 0, conflicts: { P2034: 0, "40001": 0, "40P01": 0 }, exhaustedAttempts: 0, exhaustedTransactions: 0, successfulRecoveries: 0 };
+}
+function conflictCode(error: unknown, seen = new Set<object>()): ConflictCode | null {
+  if (!error || typeof error !== "object") return null;
+  if (seen.has(error)) return null;
+  seen.add(error);
+  const item = error as { code?: unknown; meta?: unknown; cause?: unknown };
+  if (item.code === "P2034" || item.code === "40001" || item.code === "40P01") return item.code;
+  // Prisma raw queries can wrap PostgreSQL SQLSTATE in P2010 metadata.
+  if (item.code === "P2010" && item.meta && typeof item.meta === "object") {
+    const code = (item.meta as { code?: unknown }).code;
+    return code === "40001" || code === "40P01" ? code : null;
+  }
+  // A wrapper with no code can preserve the original driver's structured cause.
+  if (item.code === undefined && item.cause) return conflictCode(item.cause, seen);
+  return null;
+}
+export class HistoricalColorRetriesExhausted extends Error {
+  constructor(readonly classification: ConflictCode, readonly metrics: HistoricalColorRetryMetrics) {
+    super("Historical Color: transient transaction conflicts exhausted; rerun the same selection to resume.");
+    this.name = "HistoricalColorRetriesExhausted";
+  }
+}
+/** The callback must start a fresh transaction; delays occur after it has rejected. */
+export async function runHistoricalColorTransaction<T>(operation: () => Promise<T>, metrics: HistoricalColorRetryMetrics, options: { sleep?: (ms: number) => Promise<void>; random?: () => number } = {}): Promise<T> {
+  const sleep = options.sleep ?? ((ms) => new Promise<void>((resolve) => setTimeout(resolve, ms)));
+  const random = options.random ?? Math.random;
+  for (let attempt = 1; attempt <= 3; attempt++) {
+    try {
+      const result = await operation();
+      if (attempt > 1) metrics.successfulRecoveries++;
+      return result;
+    } catch (error) {
+      const code = conflictCode(error);
+      if (!code) throw error;
+      metrics.conflicts[code]++;
+      if (attempt === 3) {
+        metrics.exhaustedAttempts += attempt; metrics.exhaustedTransactions++;
+        throw new HistoricalColorRetriesExhausted(code, structuredClone(metrics));
+      }
+      metrics.retryCount++;
+      await sleep(attempt * 25 + Math.floor(random() * 26));
+    }
+  }
+  throw new Error("Historical Color: unreachable retry state.");
+}
+
 /** Validate the full breed pedigree, then schedule only uninitialized targets. */
 export function buildHistoricalColorUnits(dogs: readonly HistoricalColorDog[], breedCode2: string, maxUnit = HISTORICAL_COLOR_MAX_UNIT): HistoricalColorDog[][] {
   if (!Number.isSafeInteger(maxUnit) || maxUnit < 1 || maxUnit > HISTORICAL_COLOR_MAX_UNIT) throw new Error("Historical Color: invalid unit size.");
@@ -82,26 +132,27 @@ export async function verifyHistoricalColorUnderActivationBarrier(tx: Prisma.Tra
 
 export async function initializeHistoricalBreed(args: { db: PrismaClient; profile: Profile; mode: "inspect" | "execute"; maxUnit?: number }) {
   const { db, profile, mode } = args; const breedCode2 = profile.breed.breedCode2; const start = Date.now();
+  const retryMetrics = newHistoricalColorRetryMetrics();
   if (mode !== "inspect" && mode !== "execute") throw new Error("Historical Color: explicit mode required.");
   const initial = await inspectHistoricalColorCompleteness(db, profile);
-  if (initial.invalid) return { breedCode2, mode, totalObserved: initial.totalObserved, previouslyInitialized: initial.initialized, newlyInitialized: 0, remainingUninitialized: initial.uninitialized, invalidOrBlocked: initial.invalid, batches: 0, elapsedMs: Date.now() - start };
+  if (initial.invalid) return { breedCode2, mode, totalObserved: initial.totalObserved, previouslyInitialized: initial.initialized, newlyInitialized: 0, remainingUninitialized: initial.uninitialized, invalidOrBlocked: initial.invalid, batches: 0, elapsedMs: Date.now() - start, retryMetrics };
   const units = buildHistoricalColorUnits(initial.dogs, breedCode2, args.maxUnit);
   if (mode === "execute") {
-    await db.$transaction(async (tx) => {
+    await runHistoricalColorTransaction(() => db.$transaction(async (tx) => {
       const rows = await tx.$queryRaw<Array<{ colorActivationState: string; colorDatasetRevision: string | null }>>`SELECT "colorActivationState", "colorDatasetRevision" FROM "Breed" WHERE "code2" = ${breedCode2} FOR UPDATE`;
       if (rows.length !== 1) throw new Error("Historical Color: breed missing.");
       if (rows[0].colorActivationState === "PENDING" && rows[0].colorDatasetRevision === null) await tx.breed.update({ where: { code2: breedCode2 }, data: { colorActivationState: "INITIALIZING", colorDatasetRevision: profile.datasetRevision } });
       else if (rows[0].colorActivationState !== "INITIALIZING" || rows[0].colorDatasetRevision !== profile.datasetRevision) throw new Error("Historical Color: conflicting breed state or revision.");
-    });
+    }), retryMetrics);
   } else {
     const breed = await db.breed.findUnique({ where: { code2: breedCode2 }, select: { colorActivationState: true, colorDatasetRevision: true } });
     if (!breed || (breed.colorActivationState !== "PENDING" && (breed.colorActivationState !== "INITIALIZING" || breed.colorDatasetRevision !== profile.datasetRevision))) throw new Error("Historical Color: conflicting breed state or revision.");
   }
   let newlyInitialized = 0, batches = 0;
   if (mode === "execute") for (const unit of units) {
-    const results = await db.$transaction((tx) => initializeHistoricalColorWorkUnit({ tx, dogs: unit, profile, maxDogs: args.maxUnit ?? HISTORICAL_COLOR_MAX_UNIT }), { timeout: 60_000 });
+    const results = await runHistoricalColorTransaction(() => db.$transaction((tx) => initializeHistoricalColorWorkUnit({ tx, dogs: unit, profile, maxDogs: args.maxUnit ?? HISTORICAL_COLOR_MAX_UNIT }), { timeout: 60_000 }), retryMetrics);
     newlyInitialized += results.filter((x) => x.status === "INITIALIZED").length; batches++;
   }
   const after = mode === "execute" ? await inspectHistoricalColorCompleteness(db, profile) : initial;
-  return { breedCode2, mode, totalObserved: after.totalObserved, previouslyInitialized: initial.initialized, newlyInitialized, remainingUninitialized: after.uninitialized, invalidOrBlocked: after.invalid, batches, elapsedMs: Date.now() - start };
+  return { breedCode2, mode, totalObserved: after.totalObserved, previouslyInitialized: initial.initialized, newlyInitialized, remainingUninitialized: after.uninitialized, invalidOrBlocked: after.invalid, batches, elapsedMs: Date.now() - start, retryMetrics };
 }

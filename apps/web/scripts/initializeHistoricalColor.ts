@@ -1,6 +1,6 @@
 import { db } from "../lib/db";
 import { loadBreedColorProfile } from "../server/services/foundationColor.service";
-import { HISTORICAL_COLOR_MAX_UNIT, initializeHistoricalBreed } from "../server/services/historicalColorOrchestration.service";
+import { HISTORICAL_COLOR_MAX_UNIT, HistoricalColorRetriesExhausted, initializeHistoricalBreed } from "../server/services/historicalColorOrchestration.service";
 
 async function main() {
   const args = process.argv.slice(2); const modes = args.filter((arg) => arg === "--inspect" || arg === "--execute");
@@ -19,4 +19,4 @@ async function main() {
     if (result.invalidOrBlocked > 0) process.exitCode = 1;
   }
 }
-main().catch((error) => { console.error("Historical Color initialization stopped:", error instanceof Error ? error.message : "unknown failure"); process.exitCode = 1; }).finally(() => db.$disconnect());
+main().catch((error) => { if (error instanceof HistoricalColorRetriesExhausted) console.error(JSON.stringify({ error: error.message, classification: error.classification, retryMetrics: error.metrics })); else console.error("Historical Color initialization stopped. Review the selected breed, reference revision, and database state before resuming."); process.exitCode = 1; }).finally(() => db.$disconnect());
