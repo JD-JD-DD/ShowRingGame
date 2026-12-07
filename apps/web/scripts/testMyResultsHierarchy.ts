@@ -28,6 +28,7 @@ function entry(overrides: Partial<MyResultsQueryEntry> = {}): MyResultsQueryEntr
       groupJudgeAssignments: [{ groupCode: "SPORTING", judge: { name: "Scheduled Judge", judgeCode: "SCHEDULED" } }],
     },
     showResult: {
+      dqCode: null,
       pointsAwarded: 4,
       isMajor: true,
       judge: { name: "Result Judge", judgeCode: "RESULT" },
@@ -67,6 +68,7 @@ const zeroPointAward = entry({
   id: "entry-zero-point-award",
   dog: { id: "dog-zero", callName: "Zero", registeredName: "Zero Point Dog", regNumber: "ZERO-1", visibleTitlePrefix: null, visibleTitleSuffix: null },
   showResult: {
+    dqCode: null,
     pointsAwarded: 0,
     isMajor: false,
     judge: { name: "Result Judge", judgeCode: "RESULT" },
@@ -77,6 +79,7 @@ const multiAward = entry({
   id: "entry-multi-award",
   dog: { id: "dog-multi", callName: "Multi", registeredName: "Multiple Award Dog", regNumber: "MULTI-1", visibleTitlePrefix: null, visibleTitleSuffix: null },
   showResult: {
+    dqCode: null,
     pointsAwarded: 3,
     isMajor: true,
     judge: { name: "Result Judge", judgeCode: "RESULT" },
@@ -104,6 +107,9 @@ assert.equal(hierarchy[0].showDays[1].groups[1].breeds[0].name, "Toy Poodle");
 assert.equal(hierarchy[0].showDays[1].bisJudge?.judgeCode, "BIS");
 const dayTwoLabradors = hierarchy[0].showDays[1].groups[0].breeds[0].dogResults;
 const resultJudgeRow = dayTwoLabradors.find((row) => row.showEntryId === "entry-labrador-day-2");
+const dqHierarchy = buildMyResultsHierarchy([entry({ showResult: { ...entry().showResult!, dqCode: "PRIVATE_DQ", showAwards: [] } })]);
+assert.equal(dqHierarchy[0].showDays[0].groups[0].breeds[0].dogResults[0].result?.isDisqualified, true);
+assert.equal(resultJudgeRow?.result?.isDisqualified, false);
 const blockJudgeRow = dayTwoLabradors.find((row) => row.showEntryId === "entry-block");
 const scheduledJudgeRow = dayTwoLabradors.find((row) => row.showEntryId === "entry-scheduled");
 assert.equal(resultJudgeRow?.result?.championshipPointsAwarded, 4);
@@ -225,6 +231,8 @@ assert.ok(accordion.includes("Multiple judges"), "mixed judge attribution has a 
 assert.ok(accordion.includes("showDogJudge"), "mixed breed attribution is shown at the dog-result level");
 assert.equal(accordion.includes("group.judge?.judge"), false, "accordion does not display a representative group judge as universal attribution");
 assert.ok(accordion.includes('replaceAll(", ", " / ")'), "multiple stored awards render on one slash-separated line");
+assert.ok(accordion.includes('formatShowResultLabel(entry.result.isDisqualified'), "DQ uses the shared public result label");
+assert.equal(accordion.includes('dqCode'), false, "internal DQ reason codes do not reach presentation");
 assert.ok(accordion.includes("formatTitlePointsDisplay(buildTitlePointsDisplay"), "point display retains the existing title-point helper semantics");
 assert.ok(accordion.includes('replace(" major", " · Major")'), "major status is communicated in text");
 assert.equal(accordion.includes("No title points"), false, "zero-point results do not manufacture point text");

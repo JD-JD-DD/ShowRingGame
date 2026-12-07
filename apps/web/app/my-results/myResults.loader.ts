@@ -47,6 +47,7 @@ export type MyResultsQueryEntry = {
     groupJudgeAssignments: Array<{ groupCode: ShowGroupCode; judge: MyResultsJudge }>;
   };
   showResult: {
+    dqCode: string | null;
     pointsAwarded: number;
     isMajor: boolean;
     judge: MyResultsJudge;
@@ -155,6 +156,7 @@ export function buildMyResultsHierarchy(entries: readonly MyResultsQueryEntry[])
                       absenceReason: entry.absenceReason,
                       result: entry.showResult
                         ? {
+                            isDisqualified: entry.showResult.dqCode !== null,
                             awardCodes: entry.showResult.showAwards.map((award) => award.awardCode),
                             championshipPointsAwarded: entry.showResult.pointsAwarded,
                             isChampionshipMajor: entry.showResult.isMajor,
@@ -303,6 +305,7 @@ export async function loadMyResultsPage(args: {
       },
       showResult: {
         select: {
+          dqCode: true,
           pointsAwarded: true,
           isMajor: true,
           judge: { select: { name: true, judgeCode: true } },

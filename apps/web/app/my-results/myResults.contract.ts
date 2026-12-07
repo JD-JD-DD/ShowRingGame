@@ -70,6 +70,7 @@ export type MyResultsDogResult = {
 };
 
 export type MyResultsStoredResult = {
+  isDisqualified: boolean;
   awardCodes: readonly string[];
   championshipPointsAwarded: number;
   isChampionshipMajor: boolean;

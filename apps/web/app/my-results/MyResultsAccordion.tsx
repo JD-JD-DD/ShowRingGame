@@ -4,7 +4,7 @@ import Link from "next/link";
 import { useState, type ReactNode } from "react";
 
 import { epochToDate } from "@/lib/gameClock";
-import { formatShowAwardLabels } from "@/lib/showAwards";
+import { formatShowResultLabel } from "@/lib/showResultPresentation";
 import { formatShowEntryAbsenceReason } from "@/lib/showEntryAbsence";
 import { buildTitlePointsDisplay, formatTitlePointsDisplay } from "@/lib/titlePoints";
 
@@ -74,9 +74,7 @@ function formatResult(entry: MyResultsDogResult): string {
     return "Pending";
   }
 
-  return entry.result.awardCodes.length > 0
-    ? formatShowAwardLabels([...entry.result.awardCodes]).replaceAll(", ", " / ")
-    : "DNP";
+  return formatShowResultLabel(entry.result.isDisqualified, [...entry.result.awardCodes], "DNP").replaceAll(", ", " / ");
 }
 
 function formatTitlePoints(entry: MyResultsDogResult): string | null {
