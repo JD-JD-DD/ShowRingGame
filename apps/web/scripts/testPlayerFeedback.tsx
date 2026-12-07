@@ -3,12 +3,17 @@ import { readFileSync } from "node:fs";
 import { renderToStaticMarkup } from "react-dom/server";
 import FeedbackForm from "../components/messages/FeedbackForm";
 import { MAX_KENNEL_MESSAGE_LENGTH, normalizeKennelMessageBody } from "../server/services/kennelMessaging.service";
+import { feedbackPrefill } from "../lib/feedbackPrefill";
 
 const form = renderToStaticMarkup(<FeedbackForm />);
 assert.match(form, /<label[^>]+for="feedback-body"/);
 assert.match(form, /<textarea[^>]+required/);
 assert.match(form, /Send Feedback/);
 assert.match(form, /Cancel/);
+assert.equal(feedbackPrefill(undefined, undefined), "");
+assert.match(feedbackPrefill("dog123", "color-name"), /Color Name Suggestion\nDog profile: \/dogs\/dog123\nSuggested color name: \nOptional information or references:/);
+assert.match(feedbackPrefill("dog123", "color-concern"), /Color Concern\nDog profile: \/dogs\/dog123\nDescription of concern: \nExpected color or outcome: \nOptional information or references:/);
+assert.equal(feedbackPrefill("../bad", "color-name"), "");
 assert.throws(() => normalizeKennelMessageBody("   "));
 assert.throws(() => normalizeKennelMessageBody(`[Player Feedback]\n${"x".repeat(MAX_KENNEL_MESSAGE_LENGTH)}`));
 const route = readFileSync("app/api/feedback/route.ts", "utf8");

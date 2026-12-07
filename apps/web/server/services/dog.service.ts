@@ -1,5 +1,5 @@
 import { db } from "@/lib/db";
-import { presentDogColor, presentPedigreeColor } from "@/server/services/colorPresentation.service";
+import { presentDogColor, presentDogColorDetails, presentPedigreeColor } from "@/server/services/colorPresentation.service";
 import { toPersistedDogTraits } from "@/server/services/phenotypePersistence.service";
 import {
   getPhenotypeHealthBadgeStatus,
@@ -1668,6 +1668,7 @@ export async function getDogProfile(args: {
     })) ?? [];
   const primaryPlannerTag = ownerData?.plannerTags[0] ?? null;
 
+  const publicColor = presentDogColorDetails({ breedCode2: dog.breedCode2, activationState: dog.breed.colorActivationState, phenotype: dog.colorPhenotype, datasetRevision: dog.colorDatasetRevision });
   const profile = mapDogProfile({
     header: {
       dogId: dog.id,
@@ -1678,7 +1679,8 @@ export async function getDogProfile(args: {
       visibleTitleSuffix: dog.visibleTitleSuffix,
       breedName: dog.breed.name,
       coatProfile: dog.breed.coatProfile,
-      colorLabel: presentDogColor({ breedCode2: dog.breedCode2, activationState: dog.breed.colorActivationState, phenotype: dog.colorPhenotype, datasetRevision: dog.colorDatasetRevision }),
+      colorLabel: publicColor.label,
+      colorUsesGenericFallback: publicColor.usesGenericFallback,
       regNumber: dog.regNumber,
       sex: dog.sex,
       sexLabel: formatSexLabel(dog.sex),

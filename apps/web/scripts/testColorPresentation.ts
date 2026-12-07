@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { presentDogColor, presentPedigreeColor } from "../server/services/colorPresentation.service";
+import { presentDogColor, presentDogColorDetails, presentPedigreeColor } from "../server/services/colorPresentation.service";
 import { loadBreedColorProfile } from "../server/services/foundationColor.service";
 
 const profile = loadBreedColorProfile("WV", "release-1b-initial-v1");
@@ -9,9 +9,12 @@ const [version, visibleEumelaninPigment, pattern, phaeomelaninIntensity, maskApp
 const phenotype = { version, visibleEumelaninPigment, pattern, phaeomelaninIntensity, maskApplicable, brindleApplicable, merlePattern, merleDepigmentation, whiteSpotting, tickingRoaning };
 const args = { breedCode2: "WV", activationState: "ACTIVE", datasetRevision: "release-1b-initial-v1", phenotype };
 assert.equal(presentDogColor(args), expected);
+assert.equal(presentDogColorDetails(args).usesGenericFallback, false);
 assert.equal(presentDogColor({ ...args, activationState: "INITIALIZING" }), "Color pending");
 assert.equal(presentDogColor({ ...args, activationState: "PENDING" }), "Color pending");
 assert.equal(presentDogColor({ ...args, phenotype: null }), "Color unavailable");
+assert.equal(presentDogColorDetails({ ...args, phenotype: null }).usesGenericFallback, false);
+assert.equal(presentDogColorDetails({ ...args, activationState: "PENDING" }).usesGenericFallback, false);
 assert.equal(presentDogColor({ ...args, phenotype: { ...phenotype, extra: true } }), "Color unavailable");
 assert.equal(presentDogColor({ ...args, datasetRevision: "missing" }), "Color unavailable");
 assert.equal(presentDogColor({ ...args, phenotype: { ...phenotype, version: "future" } }), "Color unavailable");
@@ -22,6 +25,7 @@ assert.notEqual(historical, "Color unavailable");
 assert.equal(presentPedigreeColor(expected), `Color: ${expected}`);
 assert.equal(presentPedigreeColor("Color pending"), "Color pending");
 const generic = presentDogColor({ ...args, phenotype: { ...phenotype, whiteSpotting: "EXTREME_WHITE" } });
+assert.equal(presentDogColorDetails({ ...args, phenotype: { ...phenotype, whiteSpotting: "EXTREME_WHITE" } }).usesGenericFallback, true);
 assert.notEqual(generic, "Color unavailable");
 assert.match(generic, /mostly white/i);
 console.log("Public Color presentation checks passed.");

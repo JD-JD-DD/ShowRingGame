@@ -34,6 +34,7 @@ export type DogProfileHeaderDto = {
   breedName: string;
   coatProfile: string | null;
   colorLabel?: string;
+  colorUsesGenericFallback?: boolean;
   regNumber: string;
   sex: "M" | "F";
   sexLabel: string;
@@ -482,6 +483,7 @@ export function mapDogProfile(input: DogProfileMapperInput): DogProfileDto {
       breedName: input.header.breedName,
       coatProfile: input.header.coatProfile,
       colorLabel: input.header.colorLabel,
+      colorUsesGenericFallback: input.header.colorUsesGenericFallback,
       regNumber: input.header.regNumber,
       sex: input.header.sex,
       sexLabel: input.header.sexLabel,
