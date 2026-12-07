@@ -194,6 +194,7 @@ export const exampleDogProfile: DogProfileDto = {
     recentShowResults: [
       {
         resultId: "guide-result-3",
+        isDisqualified: false,
         showId: "guide-show-3",
         showUrl: "/shows",
         showName: "Copper Valley Kennel Club",
@@ -218,6 +219,7 @@ export const exampleDogProfile: DogProfileDto = {
       },
       {
         resultId: "guide-result-2",
+        isDisqualified: false,
         showId: "guide-show-2",
         showUrl: "/shows",
         showName: "Pine Ridge All-Breed",
@@ -242,6 +244,7 @@ export const exampleDogProfile: DogProfileDto = {
       },
       {
         resultId: "guide-result-1",
+        isDisqualified: false,
         showId: "guide-show-1",
         showUrl: "/shows",
         showName: "Desert Classic",

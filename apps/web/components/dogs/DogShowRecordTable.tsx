@@ -1,6 +1,6 @@
 import Link from "next/link";
 
-import { formatShowAwardLabels } from "@/lib/showAwards";
+import { formatShowResultLabel } from "@/lib/showResultPresentation";
 import type { DogProfileShowResultDto } from "@/server/mappers/dog.mapper";
 
 type DogShowRecordTableProps = {
@@ -55,7 +55,7 @@ export default function DogShowRecordTable({
                   {result.judgeName}
                 </Link>
               </td>
-              <td className="px-3 py-3">{formatShowAwardLabels(result.awardCodes) || "None"}</td>
+              <td className="px-3 py-3">{formatShowResultLabel(result.isDisqualified, result.awardCodes, "None")}</td>
               <td className="dog-heading rounded-r-2xl px-3 py-3 text-right font-semibold">
                 {result.titlePointsDisplay.value}{" "}
                 {result.titlePointsDisplay.label}

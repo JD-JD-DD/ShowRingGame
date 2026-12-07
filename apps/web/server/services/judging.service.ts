@@ -1,4 +1,5 @@
 import { db } from "@/lib/db";
+import { compareCompetitiveResults } from "@/lib/showResultPresentation";
 import {
   toRulesDogTraits,
   type PersistedDogTraitRecord,
@@ -729,6 +730,7 @@ function mapPersistedResult(result: {
   placementCode: string | null;
   baseScore: number;
   finalScore: number;
+  dqCode: string | null;
 }): JudgedShowResultDto {
   return {
     showEntryId: result.showEntryId,
@@ -749,7 +751,7 @@ async function listPersistedBlockResults(
 ): Promise<JudgedShowResultDto[]> {
   const results = await tx.showResult.findMany({
     where: { judgingBlockId },
-    orderBy: [{ finalRank: "asc" }, { finalScore: "desc" }],
+    orderBy: [{ finalRank: "asc" }],
     select: {
       showEntryId: true,
       showDayId: true,
@@ -760,10 +762,11 @@ async function listPersistedBlockResults(
       placementCode: true,
       baseScore: true,
       finalScore: true,
+      dqCode: true,
     },
   });
 
-  return results.map(mapPersistedResult);
+  return results.sort(compareCompetitiveResults).map(mapPersistedResult);
 }
 
 async function repairPublishedBlockState(args: {

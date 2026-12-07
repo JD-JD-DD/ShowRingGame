@@ -140,6 +140,7 @@ export type DogProfilePointWinDto = {
 
 export type DogProfileShowResultDto = {
   resultId: string;
+  isDisqualified: boolean;
   showId: string;
   showUrl: string;
   showName: string;
@@ -905,6 +906,7 @@ export function mapDogProfileShowResult(
 ): DogProfileShowResultDto {
   return {
     resultId: result.resultId,
+    isDisqualified: result.isDisqualified,
     showId: result.showId,
     showUrl: result.showUrl,
     showName: result.showName,

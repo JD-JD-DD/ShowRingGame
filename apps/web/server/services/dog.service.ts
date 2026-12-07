@@ -542,6 +542,7 @@ async function listPublishedDogShowResults(args: {
     ...(args.take ? { take: args.take } : {}),
     select: {
       id: true,
+      dqCode: true,
       pointsAwarded: true,
       isMajor: true,
       breed: {
@@ -591,6 +592,7 @@ async function listPublishedDogShowResults(args: {
 
     return {
       resultId: result.id,
+      isDisqualified: result.dqCode !== null,
       showId,
       showUrl: `/shows/${showId}`,
       showName: result.showDay.cluster.name,

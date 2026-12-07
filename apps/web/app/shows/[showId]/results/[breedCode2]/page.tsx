@@ -6,6 +6,7 @@ import { db } from "@/lib/db";
 import { formatDogDisplayName } from "@/lib/dogNames";
 import { epochToDate } from "@/lib/gameClock";
 import { formatShowAwardLabel } from "@/lib/showAwards";
+import { compareCompetitiveResults } from "@/lib/showResultPresentation";
 import { formatShowEntryAbsenceReason } from "@/lib/showEntryAbsence";
 import { formatShowCalendarLabel } from "@/lib/showCalendarLabels";
 import type { ShowEntryAbsenceReason } from "@prisma/client";
@@ -70,6 +71,8 @@ function statusTone(status: string): string {
 type ResultRow = {
   id: string;
   finalRank: number | null;
+  finalScore: number;
+  dqCode: string | null;
   publishedAtEpoch: number;
   dog: {
     id: string;
@@ -122,6 +125,7 @@ type EntryRow = {
   showResult: {
     id: string;
     finalRank: number | null;
+    dqCode: string | null;
     publishedAtEpoch: number;
     showAwards: Array<{
       awardCode: string;
@@ -160,7 +164,7 @@ function ResultSection({
 }) {
   const sectionResults = results.filter((result) =>
     hasSectionAwards(result, awardGroups)
-  );
+  ).sort(compareCompetitiveResults);
 
   if (sectionResults.length === 0) {
     return null;
@@ -238,6 +242,10 @@ function ResultSection({
 
 function AllEntriesTable({ entries }: { entries: EntryRow[] }) {
   const sortedEntries = [...entries].sort((a, b) => {
+    const aDq = a.showResult != null && a.showResult.dqCode !== null;
+    const bDq = b.showResult != null && b.showResult.dqCode !== null;
+    if (aDq !== bDq) return aDq ? 1 : -1;
+    if (aDq) return formatDogDisplayName(a.dog).localeCompare(formatDogDisplayName(b.dog));
     const rankDifference =
       (a.showResult?.finalRank ?? 9999) - (b.showResult?.finalRank ?? 9999);
 
@@ -276,7 +284,7 @@ function AllEntriesTable({ entries }: { entries: EntryRow[] }) {
                   className="border border-[var(--dog-border)] bg-[var(--dog-card)] shadow-[var(--dog-shadow)]"
                 >
                   <td className="theme-heading rounded-l-2xl px-3 py-3 font-semibold">
-                    {entry.showResult?.finalRank ?? "-"}
+                    {entry.showResult?.dqCode != null ? "DQ" : entry.showResult?.finalRank ?? "-"}
                   </td>
                   <td className="px-3 py-3">
                     {awards.length > 0 ? (
@@ -407,7 +415,7 @@ export default async function BreedResultsPage({
               },
               showResults: {
                 where: visibleShowResultWhere,
-                orderBy: [{ finalRank: "asc" }, { finalScore: "desc" }],
+                orderBy: [{ finalRank: "asc" }],
                 include: {
                   dog: {
                     select: {

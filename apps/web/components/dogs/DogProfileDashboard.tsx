@@ -5,7 +5,7 @@ import {
   type DogActionWindowCard as DogActionWindowCardDto,
   type DogActionWindowTone,
 } from "@/lib/dogActionWindows";
-import { formatShowAwardLabels } from "@/lib/showAwards";
+import { formatShowResultLabel } from "@/lib/showResultPresentation";
 import type { DogProfileDto } from "@/server/mappers/dog.mapper";
 import { BRUCELLOSIS_TEST_FEE } from "@showring/rules";
 
@@ -304,7 +304,7 @@ export default function DogProfileDashboard(props: Props) {
                   </div>
                   <div className="dog-copy mt-1 flex flex-wrap gap-x-2">
                     <span>{result.showDateLabel}</span>
-                    <span>{formatShowAwardLabels(result.awardCodes) || "No placement"}</span>
+                    <span>{formatShowResultLabel(result.isDisqualified, result.awardCodes, "No placement")}</span>
                     <Link href={result.judgeProfileUrl} className="hover:underline">{result.judgeName}</Link>
                   </div>
                 </div>
