@@ -49,6 +49,11 @@ async function main() {
   rows.set("d", { ...prior, colorPhenotype: null }); await assert.rejects(() => initializeHistoricalOffspringColor({ tx, dog: d, profile }), /partial|invalid/); rows.set("d", prior);
   const savedA = { ...rows.get("a")! };
   rows.delete("a"); await assert.rejects(() => initializeHistoricalOffspringColor({ tx, dog: d, profile }), /missing parent/); rows.set("a", savedA);
+  rows.set("a", { ...savedA, colorGenotype: null, colorPhenotype: null, colorDatasetRevision: null });
+  await assert.rejects(() => initializeHistoricalColorWorkUnit({ tx, dogs: [d], profile, maxDogs: 1 }), /initialized parent required/);
+  rows.set("a", { ...savedA, colorPhenotype: null });
+  await assert.rejects(() => initializeHistoricalColorWorkUnit({ tx, dogs: [d], profile, maxDogs: 1 }), /partial|invalid/);
+  rows.set("a", savedA);
   const oldProfile = assembleBreedColorProfile(data, { breedCode2: "LR", genotypeVersion: COLOR_GENOTYPE_V1, phenotypeVersion: COLOR_PHENOTYPE_V1, datasetRevision: "pilot-11-v1" });
   rows.set("a", { ...savedA, ...sampleFounderColor({ founderId: savedA.regNumber, breedCode2: "LR", profile: oldProfile, purpose: "HISTORICAL" }).persistence });
   assert.equal(await initializeHistoricalOffspringColor({ tx, dog: d, profile, profileLoader: (_breed, revision) => { assert.equal(revision, "pilot-11-v1"); return oldProfile; } }), "ALREADY_INITIALIZED");

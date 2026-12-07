@@ -55,7 +55,7 @@ export async function initializeHistoricalOffspringColor(args: Context & { dog: 
 }
 
 /** A complete bounded ancestry work unit: absent parents block rather than becoming founders. */
-export function orderHistoricalColorWorkUnit(dogs: readonly HistoricalColorDog[], breedCode2: string, maxDogs: number): HistoricalColorDog[] {
+export function orderHistoricalColorWorkUnit(dogs: readonly HistoricalColorDog[], breedCode2: string, maxDogs: number, allowPersistedParents = false): HistoricalColorDog[] {
   if (!Number.isSafeInteger(maxDogs) || maxDogs < 1 || dogs.length > maxDogs || maxDogs > 1000) throw new Error("Historical Color traversal: invalid work-unit bound.");
   const byId = new Map<string, HistoricalColorDog>(), slots = new Set<string>();
   for (const dog of dogs) {
@@ -68,7 +68,7 @@ export function orderHistoricalColorWorkUnit(dogs: readonly HistoricalColorDog[]
   function visit(id: string) {
     if (visited.has(id)) return;
     if (visiting.has(id)) throw new Error("Historical Color traversal: pedigree cycle.");
-    const dog = byId.get(id); if (!dog) throw new Error("Historical Color traversal: missing parent.");
+    const dog = byId.get(id); if (!dog) { if (allowPersistedParents) return; throw new Error("Historical Color traversal: missing parent."); }
     visiting.add(id);
     if (!dog.isFoundation) { visit(dog.sireId!); visit(dog.damId!); }
     visiting.delete(id); visited.add(id); result.push(dog);
@@ -77,14 +77,11 @@ export function orderHistoricalColorWorkUnit(dogs: readonly HistoricalColorDog[]
   return result;
 }
 
-/** The caller owns the transaction and supplies a bounded unit including all ancestors. */
-export async function initializeHistoricalColorWorkUnit(args: Context & { dogs: readonly HistoricalColorDog[]; maxDogs: number; previouslyValidatedIds?: ReadonlySet<string> }) {
-  const ordered = orderHistoricalColorWorkUnit(args.dogs, args.profile.breed.breedCode2, args.maxDogs);
+/** Parents outside the unit must already be persisted and are validated by the offspring authority. */
+export async function initializeHistoricalColorWorkUnit(args: Context & { dogs: readonly HistoricalColorDog[]; maxDogs: number }) {
+  const ordered = orderHistoricalColorWorkUnit(args.dogs, args.profile.breed.breedCode2, args.maxDogs, true);
   const results: Array<{ id: string; status: "INITIALIZED" | "ALREADY_INITIALIZED" }> = [];
   for (const dog of ordered) {
-    // The caller must have validated these tuples in this run; direct parents are
-    // still reread and validated by the offspring authority before use.
-    if (args.previouslyValidatedIds?.has(dog.id)) { results.push({ id: dog.id, status: "ALREADY_INITIALIZED" }); continue; }
     const status = dog.isFoundation ? await initializeHistoricalFounderColor({ ...args, dog }) : await initializeHistoricalOffspringColor({ ...args, dog });
     results.push({ id: dog.id, status });
   }
