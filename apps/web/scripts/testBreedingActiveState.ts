@@ -12,6 +12,8 @@ const breedingEligibility = source(
 );
 const planner = source("apps/web/components/breeding/BreedingPlannerPage.tsx");
 const studsPage = source("apps/web/app/studs/page.tsx");
+const studContractPage = source("apps/web/app/stud-contract/page.tsx");
+const publicStudService = source("apps/web/server/services/publicStud.service.ts");
 const marketService = source("apps/web/server/services/market.service.ts");
 const foundationService = source("apps/web/server/services/foundationDog.service.ts");
 const dogService = source("apps/web/server/services/dog.service.ts");
@@ -70,19 +72,17 @@ assert.equal(
   "owner participation is not folded into biological/reproductive eligibility"
 );
 
-for (const expected of [
-  "id: initialDogId,",
-  "id: initialStudListingId,",
-  "ownerKennelId: kennel.id,",
-  "dog: {\n              lifecycleState: \"ALIVE\",\n              isPlayerVisible: true,\n              isBreedingActive: true,",
-]) {
-  assert.ok(planner.includes(expected), `planner retains active-only candidate contract: ${expected}`);
-}
+const ownedAnchor = section(planner, "db.dog.findFirst({", "select: {");
+assert.match(ownedAnchor, /id: initialDogId,[\s\S]*ownerKennelId: kennel\.id,[\s\S]*isPlayerVisible: true,[\s\S]*isBreedingActive: true/);
+const publicCandidates = section(planner, "const loadPublicStudListings =", "const [dogs, publicStudListings");
+assert.match(publicCandidates, /where: \{\s*lifecycleState: "ALIVE",\s*isPlayerVisible: true,\s*isBreedingActive: true,\s*sex: "M",/);
+assert.match(publicCandidates, /resolvePublicStudInventory\(dogs\.map\(\(dog\) => dog\.id\)\)/);
+assert.match(publicCandidates, /publicStud\.ownerKennelId === dog\.ownerKennelId/);
+assert.match(publicStudService, /sireDogId: \{ in: uniqueSireDogIds \}, status: "PUBLISHED"/);
 assert.ok(
   planner.includes("isBreedingActive: true,") &&
-    planner.includes("This dog is not available for breeding.") &&
-    planner.includes("This stud is not available for breeding."),
-  "inactive direct owned and public anchors are excluded into existing unavailable behavior"
+    planner.includes("This dog is not available for breeding."),
+  "inactive owned anchors and public candidates are excluded"
 );
 
 const publicStudQuery = section(studsPage, "const dogs =", "const dogIds =");
@@ -102,16 +102,22 @@ assert.match(
   /!dog\.isBreedingActive\s*\?\s*"Breeding Inactive"\s*:\s*breedingEligibility\.isEligible\s*\?\s*"Available"\s*:\s*"Recovery"/,
   "Breeding Inactive takes primary status precedence over Stud Recovery"
 );
-const inactiveStudAction = section(
-  studsPage,
-  "{!dog.isBreedingActive ? (",
-  ") : breedingEligibility.isEligible ? ("
-);
-assert.ok(
-  inactiveStudAction.includes("aria-disabled=\"true\"") &&
-    !inactiveStudAction.includes("href={`/breed?studListingId=${listing.id}`}"),
-  "inactive visible public studs have no Use At Stud action"
-);
+assert.ok(studsPage.includes("href={`/stud-contract?sireDogId=${dog.id}&source=public-stud`}"), "public offer links to contract review");
+const actionExpression = section(studContractPage, "const actionAvailable =", ";").replace("const actionAvailable =", "").trim();
+const actionAvailable = new Function("sire", "dam", "offer", "mismatch", "contractEligibility", "damAvailability", "availability", `return Boolean(${actionExpression});`) as (...args: any[]) => boolean;
+const availableArgs = [{ isBreedingActive: true }, { isBreedingActive: true }, {}, false, { eligible: true }, { isEligible: true }, { isEligible: true }];
+assert.equal(actionAvailable(...availableArgs), true, "eligible active dogs retain contract actions");
+for (const [sireActive, damActive] of [[false, true], [true, false], [false, false]]) {
+  assert.equal(actionAvailable({ isBreedingActive: sireActive }, { isBreedingActive: damActive }, ...availableArgs.slice(2)), false, "inactive participants cannot use contract actions");
+}
+for (const [index, value] of [[2, null], [3, true], [4, { eligible: false }], [5, { isEligible: false }], [6, { isEligible: false }]] as const) {
+  const args = [...availableArgs]; args[index] = value as never;
+  assert.equal(actionAvailable(...args), false, "existing contract eligibility conditions remain required");
+}
+assert.match(studContractPage, /dam && actionAvailable && offer\?\.approvalMode === "AUTOMATIC" \? <AutomaticStudContractConfirmation/);
+assert.match(studContractPage, /pendingManualRequest \?[\s\S]*Stud approval pending[\s\S]*: dam && actionAvailable && offer\?\.approvalMode === "MANUAL" \? <ManualStudContractRequest/);
+assert.match(studContractPage, /!sire\.isBreedingActive\s*\? "Breeding Inactive"/);
+assert.match(studContractPage, /!dam\.isBreedingActive\s*\? "Breeding Inactive"/);
 assert.ok(
   studsPage.includes("href={`/dogs/${dog.id}`}"),
   "inactive public studs retain View Dog navigation"
@@ -176,8 +182,7 @@ for (const expected of [
   assert.ok(control.includes(expected), `segmented control includes ${expected}`);
 }
 assert.ok(
-  dogPage.includes("viewerContext.canManage ? (") &&
-    dogPage.includes("<BreedingActiveControl"),
+  /breedingParticipation=\{viewerContext\.canManage \?\s*<BreedingActiveControl[\s\S]*?\/>\s*:\s*null\}/.test(dogPage),
   "Dog Profile renders the control only for the server-authorized manager"
 );
 assert.match(

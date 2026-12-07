@@ -163,7 +163,7 @@ export default async function StudContractPage({ searchParams }: PageProps) {
         ? "/breed"
         : "/studs";
   const actionAvailable =
-    dam && offer && !mismatch && contractEligibility?.eligible && damAvailability?.isEligible && availability.isEligible;
+    dam && sire.isBreedingActive && dam.isBreedingActive && offer && !mismatch && contractEligibility?.eligible && damAvailability?.isEligible && availability.isEligible;
 
   return (
     <main className="min-h-screen px-6 py-8">
