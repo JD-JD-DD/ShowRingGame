@@ -4,11 +4,12 @@ import { parseCsvRows, type CanonicalBreedReference } from "./breedJudgingProfil
 import type { ColorSource } from "./breedColorEvidence.service";
 
 const FILE = "breed_color_compliance.csv";
-const components = {
+export const BREED_COLOR_COMPLIANCE_COMPONENTS = {
   pattern: "pattern", visible_eumelanin_pigment: "visibleEumelaninPigment", phaeomelanin_intensity: "phaeomelaninIntensity",
   mask_applicable: "maskApplicable", brindle_applicable: "brindleApplicable", merle_pattern: "merlePattern",
   merle_depigmentation: "merleDepigmentation", white_spotting: "whiteSpotting", ticking_roaning: "tickingRoaning",
 } as const;
+const components = BREED_COLOR_COMPLIANCE_COMPONENTS;
 type ComponentColumn = keyof typeof components;
 type Condition = Partial<Record<ComponentColumn, string | boolean | null>>;
 export type BreedColorComplianceRecord = { ruleId: string; breedCode2: string; phenotypeVersion: string; conditions: Condition; dqReasonCode: string; playerReason: string; sourceIds: string[] };
