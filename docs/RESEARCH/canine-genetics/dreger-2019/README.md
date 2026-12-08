@@ -1,5 +1,7 @@
 # Dreger et al. (2019): canine genetics research archive
 
+For breed-specific observable Color terminology and breed-standard assessment research, start with the separate [Canine Color Terminology and Breed Assessment Research README](canine-color-terminology/README.md). Its approved assessment architecture and Color-only breed template do not replace this archive's genetic evidence or authorize calibration changes.
+
 This directory preserves external research sources for provenance. These files are immutable research materials, not authoritative ShowRing simulation reference data.
 
 ## Publication
